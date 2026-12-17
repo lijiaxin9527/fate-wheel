@@ -72,6 +72,13 @@ async function suite(name, fn) {
 
 // ---------------------------------------------------------------- helpers
 const fmt = (n) => Math.round(Number(n)).toLocaleString('en-US');
+function fmtRate(rate) {
+  if (!Number.isFinite(rate) || rate <= 0) return '0';
+  if (rate >= 1000) return fmt(rate);
+  if (rate >= 100) return String(Math.round(rate));
+  if (rate >= 10) return rate.toFixed(0);
+  return rate.toFixed(1).replace(/\.0$/, '');
+}
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const WHEEL = CFG.WHEEL;
 const sliceOf = (key) => WHEEL.find((s) => s.key === key);
@@ -139,7 +146,7 @@ async function openPage(browser, { width = 1440, height = 900, mobile = false, i
   // 不再手动 clear+reload，避免首次加载中的字体/图片请求被 reload 中断（ERR_ABORTED 误报）。
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !!window.__FATE__, null, { timeout: 25000 });
-  await page.waitForTimeout(520);
+  await page.waitForTimeout(420);
   return { ctx, page, mon };
 }
 
@@ -349,8 +356,8 @@ await suite('load', async () => {
     const fams = [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/["']/g, '')))];
     return { status: document.fonts.status, loaded: [...document.fonts].filter((f) => f.status === 'loaded').length, fams, titleFont: getComputedStyle(document.querySelector('.title-cn')).fontFamily, enFont: getComputedStyle(document.querySelector('.brand-en')).fontFamily };
   });
-  const hasFonts = fonts.loaded > 10 && fonts.fams.some((f) => /Cinzel/i.test(f)) && fonts.fams.some((f) => /ZCOOL/i.test(f)) && fonts.fams.some((f) => /Noto Sans SC/i.test(f));
-  check('LOAD-06', 'bundled fonts loaded (Cinzel / ZCOOL XiaoWei / Noto Sans SC)', hasFonts, { status: fonts.status, loaded: fonts.loaded, fams: fonts.fams.filter((f) => /Cinzel|ZCOOL|Noto/i.test(f)), titleFont: fonts.titleFont });
+  const hasFonts = fonts.loaded >= 3 && fonts.fams.some((f) => /Cinzel/i.test(f)) && fonts.fams.some((f) => /ZCOOL/i.test(f)) && fonts.fams.some((f) => /Noto Sans SC/i.test(f));
+  check('LOAD-06', 'bundled self-hosted font subsets loaded (Cinzel / ZCOOL XiaoWei / Noto Sans SC; ≥3 faces)', hasFonts, { status: fonts.status, loaded: fonts.loaded, fams: fonts.fams.filter((f) => /Cinzel|ZCOOL|Noto/i.test(f)), titleFont: fonts.titleFont });
 
   // LOAD-07 title no overflow
   check('LOAD-07', 'title 1440x900: no horizontal overflow, CTA within first screen', title.scrollW <= title.innerW && rectInFirst(title.start, title.innerH, title.innerW), { scrollW: title.scrollW, innerW: title.innerW, start: title.start });
@@ -712,7 +719,7 @@ await suite('logic', async () => {
 
   // SUMMON-01/02: summon to max, then max-level double payout
   await resetIdle(page);
-  await page.evaluate(() => window.__FATE__.debug.setFamiliars({ cat: CFG.FAMILIAR_MAX_LEVEL - 1, rabbit: 1 }));
+  await page.evaluate(() => window.__FATE__.debug.setFamiliars({ cat: 8, rabbit: 1 }));
   await sleep(120);
   await page.evaluate(() => window.__FATE__.debug.forceNext('cat'));
   await page.click('[data-testid="btn-spin"]');
@@ -902,24 +909,25 @@ await suite('shop', async () => {
       { coins: st.coins, beforeCost: before.cost, nextCost: after.cost, lvl: after.lvl, desc: after.desc, toast: after.toast.slice(-60) });
   }
 
-  // effects of upgrades
+  // effects of upgrades (use the actually selected stake; chip switching itself is covered by SHOP-02)
   await page.evaluate(() => window.__FATE__.debug.setFamiliars({ cat: 2 }));
   await sleep(250);
   const eff = await snap(page);
+  const shopStake = eff.stake; // 10 or 50 depending on prior chip click; formulas below are stake-driven
   const effUi = await page.evaluate(() => ({ rate: document.querySelector('#wallet-rate').textContent, rateHidden: document.querySelector('#wallet-rate').hidden }));
   const expMult = 1 + E.gildPerLevel * 1;
   const expRescue = Math.min(E.rescueCap, E.foxRescuePerLevel * 0 + E.charmRescuePerLevel * 1);
-  const expCat = catIncome(2, 10, 1);
-  check('SHOP-06', 'upgrade effects: payoutMultiplier 1.08, rescueChance 2.5%, catIncome ×1.25 with incense (wallet rate updates)',
-    Math.abs(eff.derived.payoutMultiplier - expMult) < 1e-9 && Math.abs(eff.derived.rescueChance - expRescue) < 1e-9 && Math.abs(eff.derived.catIncome - expCat) < 1e-9 && effUi.rateHidden === false && effUi.rate === '+1.5/秒',
-    { mult: eff.derived.payoutMultiplier, rescue: eff.derived.rescueChance, cat: eff.derived.catIncome, rate: effUi.rate });
+  const expCat = catIncome(2, shopStake, 1);
+  check('SHOP-06', `upgrade effects: payoutMultiplier 1.08, rescueChance 2.5%, catIncome(${shopStake}) ×1.25 with incense (wallet rate updates)`,
+    Math.abs(eff.derived.payoutMultiplier - expMult) < 1e-9 && Math.abs(eff.derived.rescueChance - expRescue) < 1e-9 && Math.abs(eff.derived.catIncome - expCat) < 1e-9 && effUi.rateHidden === false && effUi.rate === `+${fmtRate(expCat)}/秒`,
+    { stake: shopStake, mult: eff.derived.payoutMultiplier, rescue: eff.derived.rescueChance, cat: eff.derived.catIncome, expCat, rate: effUi.rate });
   await page.evaluate(() => window.__FATE__.debug.forceNext('coin3'));
   await page.click('[data-testid="btn-spin"]');
   await waitDecision(page);
   await sleep(320);
   const gildSpin = await snap(page);
-  const expGildPot = coinPot(10, sliceOf('coin3').mult, { gild: 1, lantern: 0 });
-  check('SHOP-07', 'gild effect in play: forced coin3 payout includes +8% (pot = round(10×3×1.08))', gildSpin.pot === expGildPot, { pot: gildSpin.pot, expected: expGildPot });
+  const expGildPot = coinPot(shopStake, sliceOf('coin3').mult, { gild: 1, lantern: 0 });
+  check('SHOP-07', `gild effect in play: forced coin3 payout includes +8% (pot = round(${shopStake}×3×1.08))`, gildSpin.pot === expGildPot, { pot: gildSpin.pot, expected: expGildPot });
   await page.click('[data-testid="btn-bank"]');
   await waitIdle(page);
   await sleep(380);
@@ -1056,6 +1064,22 @@ await suite('help', async () => {
   await sleep(400);
   const c4 = await page.evaluate(() => ({ hidden: document.querySelector('#help-modal').hidden }));
   check('HELP-03', 'help closes via Esc, backdrop click, and 知道了，去转盘 button', c2.hidden && c2.focus === 'btn-help' && c3.hidden && c4.hidden, { esc: c2, backdrop: c3, footer: c4 });
+
+  // HELP-04: closing an overlay must hold the 转动命运 button (closeOverlay -> holdSpin + renderAll)
+  await page.click('[data-testid="btn-help"]');
+  await sleep(500);
+  const holdAfterClose = await page.evaluate(() => {
+    document.querySelector('#btn-close-help').click();
+    const b = document.querySelector('#btn-spin');
+    return { disabled: b.disabled, holding: b.classList.contains('is-holding'), hidden: b.hidden, title: b.title, spins: window.__FATE__.state.stats.spins };
+  });
+  await page.evaluate(() => document.querySelector('#btn-spin').click());
+  await sleep(160);
+  const spinsDuringHold = await page.evaluate(() => window.__FATE__.state.stats.spins);
+  await waitSpinEnabled(page);
+  check('HELP-04', 'overlay-close hold: closing help immediately disables 转动命运 with is-holding (title 稍等片刻), click during hold ignored, re-enabled after hold',
+    holdAfterClose.disabled === true && holdAfterClose.holding === true && holdAfterClose.hidden === false && /稍等/.test(holdAfterClose.title) && holdAfterClose.spins === 0 && spinsDuringHold === 0,
+    { holdAfterClose, spinsDuringHold });
   await ctx.close();
 });
 
@@ -2030,7 +2054,7 @@ await suite('edge', async () => {
     { coins: natural.coins, bailouts: natural.stats.bailouts, toast: natUi.toast.slice(-40), banner: natUi.banner, spinDisabled: natUi.spinDisabled });
 
   // EDGE-09 corrupt save is ignored gracefully (fresh context-like via save override then reload)
-  await page.evaluate(() => { window.__FATE__.engine.save = () => false; localStorage.setItem(CFG.SAVE_KEY, '{broken json'); });
+  await page.evaluate((k) => { window.__FATE__.engine.save = () => false; localStorage.setItem(k, '{broken json'); }, CFG.SAVE_KEY);
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !!window.__FATE__, null, { timeout: 20000 });
   await sleep(600);

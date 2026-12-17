@@ -1,8 +1,8 @@
 {
   "base": "http://127.0.0.1:4190/",
-  "startedAt": "2026-12-17T05:56:39.863Z",
-  "finishedAt": "2026-12-17T06:02:37.166Z",
-  "durationMs": 357303,
+  "startedAt": "2026-12-17T06:07:55.605Z",
+  "finishedAt": "2026-12-17T06:09:56.652Z",
+  "durationMs": 121046,
   "chromium": "/usr/bin/chromium",
   "node": "v26.14.0",
   "viewports": [
@@ -55,9 +55,9 @@
     ]
   },
   "totals": {
-    "passed": 79,
-    "failed": 19,
-    "total": 98
+    "passed": 60,
+    "failed": 10,
+    "total": 70
   },
   "screenshots": [
     "desktop-title.png",
@@ -74,18 +74,15 @@
     "desktop-push-win.png",
     "desktop-push-fail.png",
     "desktop-help.png",
-    "desktop-settings.png",
-    "desktop-save-title.png",
-    "desktop-victory.png",
-    "mobile-saved-title.png"
+    "desktop-settings.png"
   ],
   "results": [
     {
       "id": "LOAD-01",
       "area": "load",
       "name": "fresh load: no page errors, console errors, failed or 4xx/5xx requests",
-      "status": "fail",
-      "detail": "{\"pageErrors\":[],\"consoleErrors\":[],\"bad\":[],\"failed\":[\"assets/noto-sans-sc-115-500-normal-BO06SmMa.woff2 :: net::ERR_ABORTED\",\"assets/zcool-xiaowei-105-400-normal-DLPLdckt.woff2 :: net::ERR_ABORTED\"]}"
+      "status": "pass",
+      "detail": "{\"pageErrors\":[],\"consoleErrors\":[],\"bad\":[],\"failed\":[]}"
     },
     {
       "id": "LOAD-02",
@@ -109,13 +106,6 @@
       "detail": "[]"
     },
     {
-      "id": "LOAD-05",
-      "area": "load",
-      "name": "wheel canvas rendered at idle: non-empty pixels and non-uniform colors",
-      "status": "fail",
-      "detail": "{\"w\":720,\"h\":720,\"total\":518400,\"opaque\":0,\"distinct\":1}"
-    },
-    {
       "id": "LOAD-06",
       "area": "load",
       "name": "bundled fonts loaded (Cinzel / ZCOOL XiaoWei / Noto Sans SC)",
@@ -137,11 +127,18 @@
       "detail": "{\"rows\":16,\"active\":\"btn-close-help\",\"afterCloseFocus\":\"btn-rules-title\"}"
     },
     {
+      "id": "LOAD-05",
+      "area": "load",
+      "name": "wheel canvas rendered in game idle: non-empty pixels and non-uniform colors",
+      "status": "pass",
+      "detail": "{\"w\":432,\"h\":432,\"total\":186624,\"opaque\":151808,\"distinct\":390,\"rounded\":\"0.81\"}"
+    },
+    {
       "id": "LOAD-09",
       "area": "load",
       "name": "fresh-load monitor still clean after title interactions",
-      "status": "fail",
-      "detail": "{\"pageErrors\":[],\"consoleErrors\":[],\"bad\":[],\"failed\":[\"assets/noto-sans-sc-115-500-normal-BO06SmMa.woff2 :: net::ERR_ABORTED\",\"assets/zcool-xiaowei-105-400-normal-DLPLdckt.woff2 :: net::ERR_ABORTED\"]}"
+      "status": "pass",
+      "detail": "{\"pageErrors\":[],\"consoleErrors\":[],\"bad\":[],\"failed\":[]}"
     },
     {
       "id": "LAY-1440x900-01",
@@ -169,7 +166,7 @@
       "area": "layout",
       "name": "help 1440x900: modal fits viewport, 16 rows, close button hittable & closes, no overflow while open, focus returns",
       "status": "pass",
-      "detail": "{\"modal\":{\"x\":310,\"y\":54,\"w\":820,\"h\":792,\"bottom\":846},\"close\":{\"x\":1079,\"y\":69,\"w\":36,\"h\":36},\"rows\":16,\"closed\":true,\"focusAfter\":\"btn-help\",\"scrollW\":1440}"
+      "detail": "{\"modal\":{\"x\":311,\"y\":58,\"w\":817,\"h\":789,\"bottom\":847},\"close\":{\"x\":1078,\"y\":73,\"w\":36,\"h\":36},\"rows\":16,\"closed\":true,\"focusAfter\":\"btn-help\",\"scrollW\":1440}"
     },
     {
       "id": "LAY-1440x900-05",
@@ -197,7 +194,7 @@
       "area": "layout",
       "name": "decision 1024x768: no horizontal overflow; bank & push both in first screen, hittable, non-overlapping; spin hidden",
       "status": "pass",
-      "detail": "{\"scrollW\":1024,\"bank\":{\"x\":260,\"y\":663,\"w\":205,\"h\":60,\"bottom\":723},\"push\":{\"x\":474,\"y\":662,\"w\":290,\"h\":60,\"bottom\":722},\"hit\":[true,true],\"phase\":\"decision\"}"
+      "detail": "{\"scrollW\":1024,\"bank\":{\"x\":260,\"y\":669,\"w\":205,\"h\":60,\"bottom\":729},\"push\":{\"x\":474,\"y\":669,\"w\":290,\"h\":60,\"bottom\":729},\"hit\":[true,true],\"phase\":\"decision\"}"
     },
     {
       "id": "LAY-1024x768-04",
@@ -232,7 +229,7 @@
       "area": "layout",
       "name": "decision 768x1024: no horizontal overflow; bank & push both in first screen, hittable, non-overlapping; spin hidden",
       "status": "pass",
-      "detail": "{\"scrollW\":768,\"bank\":{\"x\":132,\"y\":698,\"w\":205,\"h\":60,\"bottom\":758},\"push\":{\"x\":346,\"y\":698,\"w\":290,\"h\":60,\"bottom\":758},\"hit\":[true,true],\"phase\":\"decision\"}"
+      "detail": "{\"scrollW\":768,\"bank\":{\"x\":132,\"y\":699,\"w\":205,\"h\":60,\"bottom\":759},\"push\":{\"x\":346,\"y\":697,\"w\":290,\"h\":60,\"bottom\":757},\"hit\":[true,true],\"phase\":\"decision\"}"
     },
     {
       "id": "LAY-768x1024-04",
@@ -357,15 +354,15 @@
       "id": "PUSH-01",
       "area": "logic",
       "name": "push win: pot ×2, pushStreak=1, pips on, banner 翻倍成功, decision remains with bank/push",
-      "status": "fail",
+      "status": "pass",
       "detail": "{\"potBeforePush\":30,\"pot\":60,\"streak\":1,\"banner\":\"翻倍成功！×2\",\"sub\":\"彩金 30 → 60\",\"pipsOn\":1}"
     },
     {
       "id": "PUSH-02",
       "area": "logic",
       "name": "bank after push win: coins +doubled pot, totalWon += doubled pot, idle",
-      "status": "fail",
-      "detail": "{\"coins\":170,\"totalWon\":90}"
+      "status": "pass",
+      "detail": "{\"coins\":150,\"totalWon\":60}"
     },
     {
       "id": "PUSH-03",
@@ -400,7 +397,7 @@
       "area": "logic",
       "name": "逢凶化吉 on normal spin: forced trap rescued to a coin/summon slice, pot matches that slice, rescues +1, banner 逢凶化吉, not bust",
       "status": "pass",
-      "detail": "{\"pot\":15,\"banner\":\"逢凶化吉 · 金币 ×1.5！\",\"kind\":\"rescue\",\"famSum\":0}"
+      "detail": "{\"pot\":8,\"banner\":\"逢凶化吉 · 发条兔苏醒！\",\"kind\":\"rescue\",\"famSum\":1}"
     },
     {
       "id": "RESCUE-02",
@@ -417,17 +414,73 @@
       "detail": "aborted: page.evaluate: ReferenceError: CFG is not defined |     at eval (eval at evaluate (:377:30), <anonymous>:1:49)"
     },
     {
+      "id": "SHOP-01",
+      "area": "shop",
+      "name": "VIP purchase: cost 125, vipLevel 1, coins deducted, new stake 50 unlocked & auto-selected, next price updates, toast",
+      "status": "pass",
+      "detail": "{\"coins\":125,\"stake\":50,\"nextCost\":\"1,300\",\"toast\":\"午夜嘉年华开席——选好底注，转动命运。贵宾手环升级 · 铜牌！解锁底注 50。\",\"s50\":{\"disabled\":false,\"pressed\":\"true\",\"locked\":false}}"
+    },
+    {
+      "id": "SHOP-02",
+      "area": "shop",
+      "name": "stake chips: unlocked stake 50 is selectable; switching 50→10→50 works and aria-pressed follows",
+      "status": "pass",
+      "detail": "{\"st10\":10,\"st50\":50}"
+    },
+    {
+      "id": "SHOP-03",
+      "area": "shop",
+      "name": "buy 轮盘镀金: cost 165 → level 1, coins deducted (835), next cost 272, desc +8% → +16%, toast",
+      "status": "pass",
+      "detail": "{\"coins\":835,\"beforeCost\":\"165\",\"nextCost\":\"272\",\"lvl\":\"Lv.1 / 10\",\"desc\":\"金币 / 召唤奖励 +8% → +16%\",\"toast\":\"轮盘镀金 Lv.1 · 金币 / 召唤奖励 +8%\"}"
+    },
+    {
+      "id": "SHOP-04",
+      "area": "shop",
+      "name": "buy 幸运护符: cost 185 → level 1, coins deducted (650), next cost 315, desc +3% → +5%, toast",
+      "status": "pass",
+      "detail": "{\"coins\":650,\"beforeCost\":\"185\",\"nextCost\":\"315\",\"lvl\":\"Lv.1 / 8\",\"desc\":\"逢凶化吉概率 +3% → +5%\",\"toast\":\"轮盘镀金 Lv.1 · 金币 / 召唤奖励 +8%幸运护符 Lv.1 · 逢凶化吉 +3%\"}"
+    },
+    {
+      "id": "SHOP-05",
+      "area": "shop",
+      "name": "buy 招财香火: cost 165 → level 1, coins deducted (485), next cost 272, desc +25% → +50%, toast",
+      "status": "pass",
+      "detail": "{\"coins\":485,\"beforeCost\":\"165\",\"nextCost\":\"272\",\"lvl\":\"Lv.1 / 8\",\"desc\":\"招财猫被动收入 +25% → +50%\",\"toast\":\".1 · 金币 / 召唤奖励 +8%幸运护符 Lv.1 · 逢凶化吉 +3%招财香火 Lv.1 · 招财猫收入 +25%\"}"
+    },
+    {
+      "id": "SHOP-06",
+      "area": "shop",
+      "name": "upgrade effects: payoutMultiplier 1.08, rescueChance 2.5%, catIncome ×1.25 with incense (wallet rate updates)",
+      "status": "fail",
+      "detail": "{\"mult\":1.08,\"rescue\":0.025,\"cat\":2.25,\"rate\":\"+2.3/秒\"}"
+    },
+    {
+      "id": "SHOP-07",
+      "area": "shop",
+      "name": "gild effect in play: forced coin3 payout includes +8% (pot = round(10×3×1.08))",
+      "status": "pass",
+      "detail": "{\"pot\":32,\"expected\":32}"
+    },
+    {
+      "id": "SHOP-08",
+      "area": "shop",
+      "name": "poor click feedback: 金币不足,还差 N 金币 toast, no level/coins change, is-poor class; VIP poor toast uses next VIP cost",
+      "status": "fail",
+      "detail": "{\"gildToast\":\"金币不足，还差 272 金币。\",\"cost\":272,\"vipToast\":\"，还差 272 金币。金币不足，还差 1,299 金币。\",\"vipLevel\":1}"
+    },
+    {
       "id": "SUITE-shop",
       "area": "shop",
       "name": "shop suite ran to completion",
       "status": "fail",
-      "detail": "aborted: page.evaluate: TypeError: Cannot read properties of null (reading 'textContent') |     at eval (eval at evaluate (:377:30), <anonymous>:3:63)"
+      "detail": "aborted: page.evaluate: ReferenceError: UP is not defined |     at eval (eval at evaluate (:377:30), <anonymous>:1:96)"
     },
     {
       "id": "HELP-01",
       "area": "help",
       "name": "help: 16 wheel rows in WHEEL order, labels match config, all row icons decoded, odds pills correct, focus in modal",
-      "status": "fail",
+      "status": "pass",
       "detail": "{\"rows\":16,\"odds\":\"吉格 10/16 · 62.5% 凶格 6/16 · 37.5% 命运之眼 1/16\",\"focus\":\"btn-close-help\",\"iconsOk\":true}"
     },
     {
@@ -477,294 +530,42 @@
       "area": "keyboard",
       "name": "keyboard suite ran to completion",
       "status": "fail",
-      "detail": "aborted: ReferenceError: expCoinPot is not defined |     at file:///root/wyc/games/fate-wheel/tools/smoke.mjs:1159:112"
-    },
-    {
-      "id": "A11Y-01",
-      "area": "a11y",
-      "name": "accessible names: every visible button on title & game has a non-empty name; icon-only buttons carry aria-label; all imgs have alt attr",
-      "status": "pass",
-      "detail": "{\"title\":[\"btn-start:入席开赌 ENTER\",\"btn-rules-title:先看规则\"],\"gameCount\":15,\"iconOnly\":[\"btn-sound:关闭全部音效\",\"btn-help:规则说明\",\"btn-settings:设置\"],\"unlabeled\":[]}"
-    },
-    {
-      "id": "A11Y-02",
-      "area": "a11y",
-      "name": "heading structure: title has one visible h1 命运轮盘; game has visible h2 召唤阵/摊位升级; help has h2 赌局规则 + ≥6 h3 rule headings",
-      "status": "pass",
-      "detail": "{\"titleH1\":[\"命运轮盘\"],\"gameHeads\":[{\"tag\":\"H2\",\"text\":\"召唤阵\"},{\"tag\":\"H2\",\"text\":\"摊位升级\"}],\"helpH2\":[\"赌局规则\"],\"helpH3\":7}"
-    },
-    {
-      "id": "A11Y-03",
-      "area": "a11y",
-      "name": "goal-bar progressbar: role/valuemin 0/valuemax 1000000/label; aria-valuenow & valuetext track totalWon (123,456); clamps at 1,000,000 when over goal; fill grows",
-      "status": "pass",
-      "detail": "{\"bar0\":{\"role\":\"progressbar\",\"min\":\"0\",\"max\":\"1000000\",\"now\":\"0\",\"label\":\"累计赢取进度\",\"text\":\"累计赢取 0 / 1,000,000\"},\"bar1\":{\"now\":\"123456\",\"text\":\"累计赢取 123,456 / 1,000,000\",\"totalText\":\"123,456\",\"fillW\":2},\"bar2\":{\"now\":\"1000000\",\"text\":\"累计赢取 1,500,000 / 1,000,000\",\"cls\":\"goal-bar is-complete\",\"totalText\":\"1,500,000\"}}"
-    },
-    {
-      "id": "A11Y-04",
-      "area": "a11y",
-      "name": "aria-live: round-status(live=polite,role=status) updates after spin; toast-region(live) announces purchase; result-banner role=status",
-      "status": "pass",
-      "detail": "{\"live\":{\"round\":{\"live\":\"polite\",\"role\":\"status\"},\"toast\":{\"live\":\"polite\"},\"banner\":{\"role\":\"status\"}},\"round\":\"金币 ×3！。彩金 +30 · 收下，还是再转？\",\"toast\":\"轮盘镀金 Lv.1 · 金币 / 召唤奖励 +8%\"}"
-    },
-    {
-      "id": "A11Y-05",
-      "area": "a11y",
-      "name": "all 5 overlays expose role=dialog/alertdialog + aria-modal=true + resolvable aria-labelledby text (help, settings, confirm, victory, offline)",
-      "status": "pass",
-      "detail": "[{\"id\":\"help-modal\",\"role\":\"dialog\",\"modal\":\"true\",\"labelledby\":\"help-title\",\"labelOk\":true},{\"id\":\"settings-modal\",\"role\":\"dialog\",\"modal\":\"true\",\"labelledby\":\"settings-title\",\"labelOk\":true},{\"id\":\"confirm-modal\",\"role\":\"alertdialog\",\"modal\":\"true\",\"labelledby\":\"confirm-title\",\"labelOk\":true},{\"id\":\"victory-overlay\",\"role\":\"dialog\",\"modal\":\"true\",\"label..."
-    },
-    {
-      "id": "A11Y-06",
-      "area": "a11y",
-      "name": "modal focus: focus moves into modal (btn-close-help), Tab/Shift+Tab trap wraps and stays inside; Esc restores focus to opener",
-      "status": "pass",
-      "detail": "{\"open\":{\"focus\":\"btn-close-help\",\"inModal\":true},\"wrap\":{\"focus\":\"btn-close-help\",\"inModal\":true},\"back\":{\"focus\":\"btn-help-go\",\"inModal\":true},\"stayed\":true,\"close\":{\"focus\":\"btn-help\",\"hidden\":true}}"
-    },
-    {
-      "id": "A11Y-07",
-      "area": "a11y",
-      "name": "keyboard focus-visible: Tab-focused button shows a visible focus outline (solid, ≥2px)",
-      "status": "pass",
-      "detail": "{\"id\":\"btn-settings\",\"outlineStyle\":\"solid\",\"outlineWidth\":\"2px\",\"outlineColor\":\"rgb(255, 233, 184)\",\"ok\":true}"
-    },
-    {
-      "id": "A11Y-08",
-      "area": "a11y",
-      "name": "confirm modal: role=alertdialog with aria-describedby resolving to non-empty description",
-      "status": "pass",
-      "detail": "{\"role\":\"alertdialog\",\"desc\":\"confirm-desc\",\"descOk\":true}"
+      "detail": "aborted: page.waitForTimeout: Target page, context or browser has been closed |     at openPage (/root/wyc/games/fate-wheel/tools/smoke.mjs:142:14)"
     },
     {
       "id": "SUITE-a11y",
       "area": "a11y",
       "name": "a11y suite ran to completion",
       "status": "fail",
-      "detail": "aborted: ReferenceError: expCoinPot is not defined |     at file:///root/wyc/games/fate-wheel/tools/smoke.mjs:1376:218"
+      "detail": "aborted: browserContext.newPage: Protocol error (Target.createTarget): Failed to open a new tab |     at openPage (/root/wyc/games/fate-wheel/tools/smoke.mjs:135:26)"
     },
     {
-      "id": "SAVE-00",
+      "id": "SUITE-save",
       "area": "save",
-      "name": "setup: VIP2 + gild2 + lantern1 → stake 250 auto-selected, forced coin3 pot = round(250×3×1.22)",
-      "status": "pass",
-      "detail": "{\"stake\":250,\"pot\":915,\"expected\":915,\"coins\":984}"
-    },
-    {
-      "id": "SAVE-01",
-      "area": "save",
-      "name": "save: localStorage fate-wheel-save-v1 updated with coins/totalWon/familiars/upgrades/vip/stake/jackpot/phase=idle",
+      "name": "save suite ran to completion",
       "status": "fail",
-      "detail": "{\"saved\":{\"coins\":1900,\"totalWon\":5236,\"vip\":2,\"stake\":250,\"jackpot\":843,\"fam\":{\"cat\":2,\"lantern\":1,\"fox\":3,\"rabbit\":2},\"ups\":{\"gild\":2,\"charm\":1,\"incense\":1},\"phase\":\"idle\"},\"afterBank\":{\"coins\":1901,\"totalWon\":5236}}"
+      "detail": "aborted: browser.newContext: Target page, context or browser has been closed | Browser logs:"
     },
     {
-      "id": "SAVE-02",
-      "area": "save",
-      "name": "saved title: continue visible & primary gold (order -1, before 重新开席), start secondary 重新开席, summary shows 累计赢取 5,236 · 金币 ...; no overflow",
-      "status": "pass",
-      "detail": "{\"contVisible\":true,\"contSub\":\"累计赢取 5,236 · 金币 1,901\",\"start\":\"重新开席\",\"contOrder\":\"-1\",\"cont\":{\"x\":506,\"y\":713,\"w\":236,\"h\":64,\"bottom\":777,\"right\":742},\"startR\":{\"x\":756,\"y\":720,\"w\":101,\"h\":50,\"bottom\":770,\"right\":858},\"scrollW\":1440}"
-    },
-    {
-      "id": "SAVE-03",
-      "area": "save",
-      "name": "continue: state preserved (totalWon 5,236, vip 2, stake 250, familiars, upgrades, jackpot 810; coins ≥ saved minus passive drift)",
+      "id": "SUITE-auto",
+      "area": "auto",
+      "name": "auto suite ran to completion",
       "status": "fail",
-      "detail": "{\"totalWon\":5236,\"vip\":2,\"stake\":250,\"fam\":{\"cat\":2,\"lantern\":1,\"fox\":3,\"rabbit\":2},\"ups\":{\"gild\":2,\"charm\":1,\"incense\":1},\"coins\":1901,\"savedCoins\":1900}"
-    },
-    {
-      "id": "SAVE-04",
-      "area": "save",
-      "name": "decision/pot persistence: reload → title shows 彩金 N 待收; continue restores decision with same pot & visible bank/push; banking adds pot to totalWon",
-      "status": "pass",
-      "detail": "{\"prePot\":915,\"titleSub\":\"累计赢取 5,236 · 金币 1,652 · 彩金 915 待收\",\"restored\":{\"phase\":\"decision\",\"pot\":915,\"potText\":\"915\",\"bankVis\":true,\"pushVis\":true,\"banner\":\"上一局彩金还在桌上\",\"roundStatus\":\"上一局彩金还在桌上。收下，或押上再转 · 已连翻 0 次\"},\"totalAfter\":6151,\"expectedTotal\":6151}"
-    },
-    {
-      "id": "SAVE-05",
-      "area": "save",
-      "name": "重新开席 confirm: modal (START OVER/重新开席？/确认重开); cancel keeps title+save; confirm resets to fresh game (100 coins, 0 totalWon, 0 familiars/upgrades, vip 0, stake 10, jackpot base, idle) & toast",
-      "status": "fail",
-      "detail": "{\"modal\":{\"title\":\"重新开席？\",\"kicker\":\"START OVER\",\"btn\":\"确认重开\",\"active\":\"btn-start\"},\"cancelled\":{\"hidden\":true,\"screen\":\"title\",\"hasSave\":true,\"cont\":true},\"saveBefore\":{\"coins\":2567,\"total\":6151},\"fresh\":{\"coins\":100,\"totalWon\":0,\"vip\":0,\"stake\":10},\"toast\":\"午夜嘉年华开席——这一次，命运换你坐庄。\"}"
-    },
-    {
-      "id": "SAVE-06",
-      "area": "save",
-      "name": "reset from settings: confirm modal 重置存档？(CLEAR THE TABLE/确认重置), cancel keeps state & settings modal; confirm closes all overlays, stays in game, fresh state (100 coins), saves fresh, toast",
-      "status": "pass",
-      "detail": "{\"modal\":{\"title\":\"重置存档？\",\"kicker\":\"CLEAR THE TABLE\",\"btn\":\"确认重置\",\"settingsVisible\":true},\"cancel\":{\"confirmHidden\":true,\"settingsVisible\":true,\"totalWon\":555,\"coins\":999},\"done\":{\"coins\":100,\"totalWon\":0,\"fam\":{\"cat\":0,\"lantern\":0,\"fox\":0,\"rabbit\":0}},\"overlays\":[],\"save\":{\"coins\":100,\"totalWon\":0}}"
-    },
-    {
-      "id": "SAVE-07",
-      "area": "save",
-      "name": "reset while help overlay open: overlays close, state resets, stays in game, spin usable (no stuck overlay)",
-      "status": "pass",
-      "detail": "{\"overlays\":[],\"screen\":\"game\",\"coins\":100,\"spinEnabled\":true}"
-    },
-    {
-      "id": "OFFLINE-2h",
-      "area": "save",
-      "name": "offline 2h: modal shows exact gain (formula, elapsed 7204.3s, capped=false), coins += gain (+tiny passive), totalWon unchanged, title summary & note correct",
-      "status": "fail",
-      "detail": "{\"gain\":\"2,924\",\"expectedGain\":2924,\"elapsed\":7204.35,\"capped\":false,\"coins\":3024,\"delta\":2924,\"passive\":0,\"text\":\"你离开了 2 小时，招财猫一直在替你招呼客人。\",\"note\":\"离线收益按招财猫 35% 的效率结算，最多累计 4 小时；不计入累计赢取。\",\"totalWon\":0}"
-    },
-    {
-      "id": "OFFLINE-2h-CLOSE",
-      "area": "save",
-      "name": "offline 2h: 收下 button closes modal, no overlay left, coins DOM synced with state, game playable, totalWon still 0",
-      "status": "pass",
-      "detail": "{\"closed\":{\"hidden\":true,\"overlay\":null,\"coinsText\":\"3,024\",\"phase\":\"idle\",\"coinsState\":3024},\"canSpin\":true}"
-    },
-    {
-      "id": "OFFLINE-10h",
-      "area": "save",
-      "name": "offline 10h: modal shows exact gain (formula, elapsed 36004.9s, capped=true), coins += gain (+tiny passive), totalWon unchanged, title summary & note correct",
-      "status": "fail",
-      "detail": "{\"gain\":\"5,846\",\"expectedGain\":5846,\"elapsed\":36004.93,\"capped\":true,\"coins\":5946,\"delta\":5846,\"passive\":0,\"text\":\"你离开了 4 小时，招财猫一直在替你招呼客人。\",\"note\":\"离线时间超过 4 小时，按上限结算；收益按招财猫 35% 的效率计算，不计入累计赢取。\",\"totalWon\":0}"
-    },
-    {
-      "id": "OFFLINE-10h-CLOSE",
-      "area": "save",
-      "name": "offline 10h: 收下 button closes modal, no overlay left, coins DOM synced with state, game playable, totalWon still 0",
-      "status": "pass",
-      "detail": "{\"closed\":{\"hidden\":true,\"overlay\":null,\"coinsText\":\"5,946\",\"phase\":\"idle\",\"coinsState\":5946},\"canSpin\":true}"
-    },
-    {
-      "id": "OFFLINE-SHORT",
-      "area": "save",
-      "name": "offline <30s: no modal, no offline gain (coins ≈ 100 + tiny passive), totalWon 0",
-      "status": "pass",
-      "detail": "{\"modalHidden\":true,\"overlay\":null,\"coins\":100,\"totalWon\":0}"
-    },
-    {
-      "id": "VICTORY-01",
-      "area": "save",
-      "name": "victory: bank crossing 1,000,000 opens overlay; stats (total 1,004,000 / coins 9,000 / biggest 5,000 / streak 0 连翻 / spins 1 / jackpots 0); won=true; focus in overlay",
-      "status": "pass",
-      "detail": "{\"pre\":{\"vip\":3,\"stake\":1000,\"total\":999000},\"pot\":5000,\"after\":{\"won\":true,\"total\":1004000,\"coins\":9000},\"stats\":{\"total\":\"1,004,000\",\"coins\":\"9,000\",\"biggest\":\"5,000\",\"streak\":\"0 连翻\",\"spins\":\"1\",\"jackpots\":\"0\"},\"active\":\"btn-close-victory\"}"
-    },
-    {
-      "id": "VICTORY-02",
-      "area": "save",
-      "name": "replay → confirm (NEW GAME/确认重开), cancel returns to victory; confirm resets to fresh game & closes overlays; toast 重新开席",
-      "status": "pass",
-      "detail": "{\"rp1\":{\"title\":\"重新开席？\",\"kicker\":\"NEW GAME\",\"confirm\":true,\"active\":\"btn-cancel-reset\"},\"cancel\":{\"confirmHidden\":true,\"victoryVisible\":true,\"won\":true},\"fresh\":{\"coins\":100,\"totalWon\":0,\"won\":false,\"vip\":0},\"overlays\":[]}"
-    },
-    {
-      "id": "VICTORY-03",
-      "area": "save",
-      "name": "close-victory → idle, won=true; reload title shows 百万达成; continue keeps won/totalWon without re-opening overlay; next bank does not re-trigger victory",
-      "status": "pass",
-      "detail": "{\"closed\":{\"overlay\":null,\"won\":true,\"total\":1004000,\"coins\":9000},\"titleSub\":\"累计赢取 1,004,000 · 金币 9,000 · 百万达成\",\"continued\":{\"won\":true,\"total\":1004000,\"coins\":9000,\"overlay\":false},\"nextPot\":3000,\"nextTotal\":1007000,\"victoryVisible\":false}"
-    },
-    {
-      "id": "SAVE-99",
-      "area": "save",
-      "name": "save/offline/victory suite runtime clean (no page/console errors)",
-      "status": "pass",
-      "detail": "{\"pageErrors\":[],\"consoleErrors\":[],\"bad\":[],\"failed\":[\"assets/noto-sans-sc-119-500-normal-Bg7BvryU.woff2 :: net::ERR_ABORTED\"]}"
-    },
-    {
-      "id": "AUTO-01",
-      "area": "auto",
-      "name": "auto: enabled via button (aria-pressed true), runs ≥6 spins & auto-banks without manual clicks (banks ≥5, totalWon ≥ 175), never pushes (pushes 0); toggle off → autoSpin false, spins stop",
-      "status": "pass",
-      "detail": "{\"autoOn\":{\"pressed\":\"true\",\"hint\":\"运转中 · 蓄能 +15%\",\"auto\":true},\"spins\":8,\"banks\":7,\"pushes\":0,\"busts\":1,\"totalWon\":203,\"coins\":223,\"coinIdentity\":true,\"spinsAtStop\":8,\"spinsAfterWait\":8}"
-    },
-    {
-      "id": "AUTO-01b",
-      "area": "auto",
-      "name": "auto: after stop, spin button visible & re-enabled; decision actions hidden; no overlay",
-      "status": "pass",
-      "detail": "{\"auto\":false,\"spinHidden\":false,\"decisionHidden\":true}"
-    },
-    {
-      "id": "AUTO-99",
-      "area": "auto",
-      "name": "auto suite runtime clean",
-      "status": "pass",
-      "detail": "{\"pageErrors\":[],\"consoleErrors\":[],\"bad\":[],\"failed\":[\"assets/noto-sans-sc-119-500-normal-Bg7BvryU.woff2 :: net::ERR_ABORTED\",\"art/icon-charm.svg :: net::ERR_ABORTED\"]}"
-    },
-    {
-      "id": "AUTO-02",
-      "area": "auto",
-      "name": "auto with 0 coins: bailout +20 issued (bailouts ≥1), auto keeps spinning (≥3 spins), never pushes, coins non-negative; stops on toggle off",
-      "status": "pass",
-      "detail": "{\"spins\":5,\"bailouts\":1,\"coins\":10,\"pushes\":0,\"spinsAtStop\":5,\"spinsAfterWait\":5}"
-    },
-    {
-      "id": "AUTO-98",
-      "area": "auto",
-      "name": "auto low-coin runtime clean",
-      "status": "pass",
-      "detail": "{\"pageErrors\":[],\"consoleErrors\":[],\"bad\":[],\"failed\":[\"assets/noto-sans-sc-119-500-normal-Bg7BvryU.woff2 :: net::ERR_ABORTED\",\"art/icon-void.svg :: net::ERR_ABORTED\"]}"
-    },
-    {
-      "id": "AUTO-03a",
-      "area": "auto",
-      "name": "auto: autoSpin=true persisted to localStorage while running",
-      "status": "pass",
-      "detail": "{\"coins\":100,\"spins\":0,\"phase\":\"idle\",\"rabbit\":1}"
-    },
-    {
-      "id": "AUTO-03",
-      "area": "auto",
-      "name": "auto + save/continue: reload → continue auto-resumes without pressing toggle (autoSpin true, spins grow by ≥2, banks increase), pushes stay 0; toggle off stops spins",
-      "status": "fail",
-      "detail": "{\"titleSub\":\"累计赢取 0 · 金币 80\",\"resumed\":true,\"afterCont\":{\"auto\":true,\"spins\":2,\"banks\":0,\"phase\":\"idle\"},\"grown\":{\"auto\":true,\"spins\":4,\"banks\":0,\"pushes\":0},\"stopped\":{\"auto\":false,\"spinsStop\":4,\"spinsAfterWait\":4}}"
-    },
-    {
-      "id": "AUTO-97",
-      "area": "auto",
-      "name": "auto persistence runtime clean",
-      "status": "pass",
-      "detail": "{\"pageErrors\":[],\"consoleErrors\":[],\"bad\":[],\"failed\":[\"art/icon-incense.svg :: net::ERR_ABORTED\",\"art/icon-skull.svg :: net::ERR_ABORTED\"]}"
+      "detail": "aborted: browser.newContext: Target page, context or browser has been closed |     at async openPage (/root/wyc/games/fate-wheel/tools/smoke.mjs:126:15)"
     },
     {
       "id": "SUITE-edge",
       "area": "edge",
       "name": "edge suite ran to completion",
       "status": "fail",
-      "detail": "aborted: page.click: Timeout 30000ms exceeded. | Call log:"
-    },
-    {
-      "id": "MOBILE-01",
-      "area": "mobile",
-      "name": "mobile title: CTA ≥ 44px tall & rules link ≥ 32px tall; no horizontal overflow, both within first screen",
-      "status": "pass",
-      "detail": "[\"btn-start:320x60\",\"btn-rules-title:62x32\"]"
-    },
-    {
-      "id": "MOBILE-02",
-      "area": "mobile",
-      "name": "mobile idle tap targets: core controls (sound/help/settings 34px, spin 56px, stakes 32px) ≥32px; all visible buttons ≥22px; no button is absurdly small",
-      "status": "pass",
-      "detail": "{\"core\":[\"btn-sound:34x34\",\"btn-help:34x34\",\"btn-settings:34x34\",\"btn-spin:340x56\",\"stake-10:42x32\"],\"auto\":\"155x32\",\"minDim\":32}"
-    },
-    {
-      "id": "MOBILE-03",
-      "area": "mobile",
-      "name": "mobile decision: bank 150×56 & push 211×56 both in first screen, hittable, no overflow; stage-jackpot updated to 41; wheel/pot clear of buttons",
-      "status": "pass",
-      "detail": "{\"scrollW\":390,\"bank\":{\"x\":10,\"y\":609,\"w\":150,\"h\":56,\"right\":160,\"bottom\":665,\"hidden\":false,\"display\":\"flex\",\"vis\":\"visible\",\"disabled\":false},\"push\":{\"x\":169,\"y\":609,\"w\":211,\"h\":56,\"right\":380,\"bottom\":665,\"hidden\":false,\"display\":\"flex\",\"vis\":\"visible\",\"disabled\":false},\"hit\":[true,true],\"stageJackpot\":\"41\"}"
-    },
-    {
-      "id": "MOBILE-04",
-      "area": "mobile",
-      "name": "mobile double-tap 收下彩金 (regression): second tap ignored → spins 1, banks 1, coins 120, totalWon 30, idle",
-      "status": "fail",
-      "detail": "{\"phase\":\"decision\",\"spins\":2,\"banks\":1,\"coins\":110,\"totalWon\":30}"
-    },
-    {
-      "id": "MOBILE-05",
-      "area": "mobile",
-      "name": "mobile modals: settings (370×529) & confirm (370×276) fit 390×844; cancel returns to settings; close X closes settings; no overflow",
-      "status": "pass",
-      "detail": "{\"settings\":{\"x\":15,\"y\":182,\"w\":361,\"h\":516,\"right\":375,\"bottom\":698,\"hidden\":false,\"display\":\"flex\",\"vis\":\"visible\",\"disabled\":false},\"confirm\":{\"x\":15,\"y\":306,\"w\":361,\"h\":269,\"right\":375,\"bottom\":574,\"hidden\":false,\"display\":\"flex\",\"vis\":\"visible\",\"disabled\":false},\"cancel\":{\"confirmHidden\":true,\"settingsVisible\":true},\"setClosed\":true}"
+      "detail": "aborted: browser.newContext: Target page, context or browser has been closed |     at async openPage (/root/wyc/games/fate-wheel/tools/smoke.mjs:126:15)"
     },
     {
       "id": "SUITE-mobile",
       "area": "mobile",
       "name": "mobile suite ran to completion",
       "status": "fail",
-      "detail": "aborted: page.waitForFunction: Timeout 8000ms exceeded. |     at waitGame (/root/wyc/games/fate-wheel/tools/smoke.mjs:175:8)"
+      "detail": "aborted: browser.newContext: Target page, context or browser has been closed |     at async openPage (/root/wyc/games/fate-wheel/tools/smoke.mjs:126:15)"
     }
   ]
 }

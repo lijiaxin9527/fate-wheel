@@ -2,6 +2,9 @@
 // 所有关键 DOM 钩子见 docs/CONTRACT.md；调试接口挂在 window.__FATE__。
 
 import './style.css';
+import zcoolFontUrl from './assets/fonts/zcool-xiaowei-subset.woff2?url';
+import notoFontUrl from './assets/fonts/noto-sans-sc-subset.woff2?url';
+import cinzelFontUrl from './assets/fonts/cinzel-subset.woff2?url';
 
 import {
   SAVE_KEY,
@@ -2289,7 +2292,24 @@ window.__FATE__ = api;
 // ---------------------------------------------------------------------------
 // 初始化
 // ---------------------------------------------------------------------------
+/**
+ * 自托管字体延迟注入：首屏先用系统回退字体绘制，JS 执行后再请求 3 个 woff2 并 swap。
+ * 这样慢网/高延迟下字体请求不会与首屏脚本争抢连接，游戏更快可交互。
+ */
+function injectFontFaces() {
+  if (document.getElementById('fate-font-faces')) return;
+  const style = document.createElement('style');
+  style.id = 'fate-font-faces';
+  style.textContent = `
+    @font-face { font-family: 'ZCOOL XiaoWei'; font-style: normal; font-weight: 400; font-display: swap; src: url('${zcoolFontUrl}') format('woff2'); }
+    @font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('${cinzelFontUrl}') format('woff2'); }
+    @font-face { font-family: 'Noto Sans SC'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('${notoFontUrl}') format('woff2'); }
+  `;
+  document.head.appendChild(style);
+}
+
 function init() {
+  injectFontFaces();
   buildRoster();
   buildStakes();
   buildUpgrades();

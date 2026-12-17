@@ -1,33 +1,5 @@
-/* -------------------------------------------------------------------------
-   自托管字体（按本作用字子集化，3 个 woff2；不依赖在线字体 CDN）
-   授权：SIL Open Font License 1.1，全文见 docs/licenses/
-   - ZCOOL XiaoWei：标题 / 展示字（缺省符号回退到 Noto/衬线）
-   - Cinzel：拉丁 / 数字（可变字重 400–900）
-   - Noto Sans SC：中文正文 / UI（可变字重 100–900）
-   ------------------------------------------------------------------------- */
-@font-face {
-  font-family: 'ZCOOL XiaoWei';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('./assets/fonts/zcool-xiaowei-subset.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Cinzel';
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url('./assets/fonts/cinzel-subset.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Noto Sans SC';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('./assets/fonts/noto-sans-sc-subset.woff2') format('woff2');
-}
+/* 字体由 src/main.js 在启动时注入 @font-face（仅 3 个 woff2，font-display: swap）。
+   不放在 CSS 里，避免慢网下字体请求先占满连接、阻塞首屏 JS；源码文件在 src/assets/fonts/。 */
 
 /* =========================================================================
    命运轮盘：百万召唤 — 视觉系统
