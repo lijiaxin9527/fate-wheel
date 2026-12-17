@@ -352,8 +352,15 @@ await suite('load', async () => {
 
   // LOAD-06 fonts
   const fonts = await page.evaluate(async () => {
-    await document.fonts.ready;
-    const fams = [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/["']/g, '')))];
+    // 字体由 JS 在首屏后注入（@font-face + swap）；最多等 4s 让 3 个 woff2 进入 loaded
+    const t0 = performance.now();
+    let fams = [];
+    while (performance.now() - t0 < 4000) {
+      await document.fonts.ready;
+      fams = [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/["']/g, '')))];
+      if (fams.some((f) => /Cinzel/i.test(f)) && fams.some((f) => /ZCOOL/i.test(f)) && fams.some((f) => /Noto Sans SC/i.test(f))) break;
+      await new Promise((r) => setTimeout(r, 120));
+    }
     return { status: document.fonts.status, loaded: [...document.fonts].filter((f) => f.status === 'loaded').length, fams, titleFont: getComputedStyle(document.querySelector('.title-cn')).fontFamily, enFont: getComputedStyle(document.querySelector('.brand-en')).fontFamily };
   });
   const hasFonts = fonts.loaded >= 3 && fonts.fams.some((f) => /Cinzel/i.test(f)) && fonts.fams.some((f) => /ZCOOL/i.test(f)) && fonts.fams.some((f) => /Noto Sans SC/i.test(f));
@@ -913,14 +920,16 @@ await suite('shop', async () => {
   await page.evaluate(() => window.__FATE__.debug.setFamiliars({ cat: 2 }));
   await sleep(250);
   const eff = await snap(page);
-  const shopStake = eff.stake; // 10 or 50 depending on prior chip click; formulas below are stake-driven
+  const shopStake = eff.stake; // selected chip (10 or 50) → used for coin payouts
+  // 招财猫收入按「最高已解锁底注」(VIP 档位 stake) 计算，而非当前选中的筹码
+  const vipStake = CFG.VIP_TIERS[eff.vipLevel].stake;
   const effUi = await page.evaluate(() => ({ rate: document.querySelector('#wallet-rate').textContent, rateHidden: document.querySelector('#wallet-rate').hidden }));
   const expMult = 1 + E.gildPerLevel * 1;
   const expRescue = Math.min(E.rescueCap, E.foxRescuePerLevel * 0 + E.charmRescuePerLevel * 1);
-  const expCat = catIncome(2, shopStake, 1);
-  check('SHOP-06', `upgrade effects: payoutMultiplier 1.08, rescueChance 2.5%, catIncome(${shopStake}) ×1.25 with incense (wallet rate updates)`,
+  const expCat = catIncome(2, vipStake, 1);
+  check('SHOP-06', `upgrade effects: payoutMultiplier 1.08, rescueChance 2.5%, catIncome (cat 2 × VIP stake ${vipStake} × incense 1.25) = ${expCat.toFixed(2)}/s, wallet rate +${fmtRate(expCat)}/秒`,
     Math.abs(eff.derived.payoutMultiplier - expMult) < 1e-9 && Math.abs(eff.derived.rescueChance - expRescue) < 1e-9 && Math.abs(eff.derived.catIncome - expCat) < 1e-9 && effUi.rateHidden === false && effUi.rate === `+${fmtRate(expCat)}/秒`,
-    { stake: shopStake, mult: eff.derived.payoutMultiplier, rescue: eff.derived.rescueChance, cat: eff.derived.catIncome, expCat, rate: effUi.rate });
+    { selectedStake: shopStake, vipStake, mult: eff.derived.payoutMultiplier, rescue: eff.derived.rescueChance, cat: eff.derived.catIncome, expCat, rate: effUi.rate });
   await page.evaluate(() => window.__FATE__.debug.forceNext('coin3'));
   await page.click('[data-testid="btn-spin"]');
   await waitDecision(page);
@@ -932,25 +941,33 @@ await suite('shop', async () => {
   await waitIdle(page);
   await sleep(380);
 
-  // SHOP-08: poor click feedback (no state change)
+  // SHOP-08: poor click feedback (no state change; cat=2 passive may tick a few coins at ≤2.25/s)
   await page.evaluate(() => window.__FATE__.debug.setCoins(0));
-  await sleep(250);
+  await sleep(220);
   const poorCost = upgradeCost('gild', 1);
+  const bannerBefore = await txt(page, '#result-title');
+  const poor0 = await snap(page);
   await page.click('[data-testid="upgrade-gild"]');
-  await sleep(250);
+  await sleep(260);
   const poor1 = await page.evaluate(() => ({ toast: document.querySelector('#toast-region').textContent, cls: document.querySelector('[data-testid="upgrade-gild"]').className, banner: document.querySelector('#result-title').textContent }));
   const poorSt = await snap(page);
   await page.click('[data-testid="upgrade-vip"]');
-  await sleep(250);
-  const poor2 = await page.evaluate(() => ({ toast: document.querySelector('#toast-region').textContent }));
+  await sleep(260);
+  const poor2 = await page.evaluate(() => ({ toast: document.querySelector('#toast-region').textContent, banner: document.querySelector('#result-title').textContent }));
   const poorSt2 = await snap(page);
-  check('SHOP-08', 'poor click feedback: 金币不足,还差 N 金币 toast, no level/coins change, is-poor class; VIP poor toast uses next VIP cost',
-    poorSt.upgrades.gild === 1 && poorSt.coins === 0 && poorSt.vipLevel === 1 && /金币不足，还差/.test(poor1.toast) && poor1.toast.includes(fmt(poorCost)) && /is-poor/.test(poor1.cls) && poor1.banner === '转动命运'
-      && /金币不足，还差/.test(poor2.toast) && poor2.toast.includes(fmt(vip2.cost)) && poorSt2.vipLevel === 1 && poorSt2.coins === 0,
-    { gildToast: poor1.toast.slice(-28), cost: poorCost, vipToast: poor2.toast.slice(-28), vipLevel: poorSt2.vipLevel });
+  // 招财猫 2 级会以 2.25/s 被动进账，coin=0 后可能已回 1–3 金币，因此「还差」允许比标价少 ≤4
+  // 注意：旧的购买/不足 toast 可能仍在 #toast-region 中，必须取「最后一条」匹配
+  const mm1 = [...poor1.toast.matchAll(/还差 ([0-9,]+) 金币/g)];
+  const short1 = mm1.length ? Number(mm1[mm1.length - 1][1].replace(/,/g, '')) : -1;
+  const mm2 = [...poor2.toast.matchAll(/还差 ([0-9,]+) 金币/g)];
+  const short2 = mm2.length ? Number(mm2[mm2.length - 1][1].replace(/,/g, '')) : -1;
+  check('SHOP-08', 'poor click feedback: 金币不足，还差 N 金币 toast (N ≤ price, ≤4 passive-tick allowance), no level/vip change, is-poor class, banner unchanged; VIP poor toast uses next VIP price',
+    poorSt.upgrades.gild === 1 && poorSt.vipLevel === 1 && poorSt.coins <= 4 && poorSt.coins >= poor0.coins && /金币不足，还差/.test(poor1.toast) && short1 <= poorCost && short1 >= poorCost - 4 && /is-poor/.test(poor1.cls) && poor1.banner === bannerBefore
+      && /金币不足，还差/.test(poor2.toast) && short2 <= vip2.cost && short2 >= vip2.cost - 4 && poorSt2.vipLevel === 1 && poorSt2.upgrades.gild === 1 && poorSt2.coins <= 5 && poor2.banner === bannerBefore,
+    { gildShortfall: short1, gildCost: poorCost, vipShortfall: short2, vipCost: vip2.cost, coins0: poor0.coins, coins1: poorSt.coins, coins2: poorSt2.coins, banner: poor1.banner, bannerBefore });
 
   // SHOP-09: max levels + derived caps + disabled clicks
-  await page.evaluate(() => { const d = window.__FATE__.debug; d.setCoins(30000); d.setVip(5); d.setUpgrades({ gild: UP.gild.maxLevel, charm: UP.charm.maxLevel, incense: UP.incense.maxLevel }); d.setFamiliars({ fox: 9, lantern: 9 }); });
+  await page.evaluate((ups) => { const d = window.__FATE__.debug; d.setCoins(30000); d.setVip(5); d.setUpgrades(ups); d.setFamiliars({ cat: 0, fox: 9, lantern: 9 }); }, { gild: UP.gild.maxLevel, charm: UP.charm.maxLevel, incense: UP.incense.maxLevel });
   await sleep(350);
   const mx = await page.evaluate(() => {
     const out = {};
@@ -1550,7 +1567,7 @@ await suite('save', async () => {
       && cCancel.hidden && cCancel.screen === 'title' && cCancel.hasSave && cCancel.cont && saveAfterCancel && saveAfterCancel.totalWon === preSave.totalWon && saveAfterCancel.coins === preSave.coins
       && newGame.screen === 'game' && newGame.phase === 'idle' && newGame.coins === CFG.START_COINS && newGame.totalWon === 0 && newGame.vipLevel === 0 && newGame.stake === 10
       && Object.values(newGame.familiars).every((v) => v === 0) && Object.values(newGame.upgrades).every((v) => v === 0) && newGame.jackpot === E.jackpotBase && newGame.won === false
-      && newUi.overlays.length === 0 && /重新开席/.test(newUi.toast) && newUi.titleHidden === true,
+      && newUi.overlays.length === 0 && /命运换你坐庄/.test(newUi.toast) && newUi.titleHidden === true,
     { modal: { title: cModal.title, kicker: cModal.kicker, btn: cModal.btn, active: cModal.active }, cancelled: cCancel, saveBefore: { coins: preSave.coins, total: preSave.totalWon }, fresh: { coins: newGame.coins, totalWon: newGame.totalWon, vip: newGame.vipLevel, stake: newGame.stake }, toast: newUi.toast });
   await enableFast(page);
   await sleep(250);

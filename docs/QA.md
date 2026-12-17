@@ -3,7 +3,7 @@
 > 负责人：`qa`（Agent Teams）  
 > 日期：2026-12-17（Asia/Shanghai）  
 > 被测对象：`/root/wyc/games/fate-wheel`  
-> 结论：**@@VERDICT@@**
+> 结论：**PASS** — 全部 138 项断言通过（138/138）；无阻塞或高严重度缺陷。D1（中）/ D2（低）/ D3（中，lead 发现）均已修复并在本次冻结构建上回归通过。
 
 ---
 
@@ -11,14 +11,16 @@
 
 | 项 | 值 |
 |---|---|
-| 源码冻结 | 2026-12-17 14:07–14:09（`src/main.js` / `src/style.css` 14:07:26；`index.html` 13:47:41；`src/config.js` 13:24:11 已冻结；`package.json` 14:07:28） |
-| 构建 | `env -u PORT npx vite build --outDir /tmp/qa-dist --emptyOutDir`（Vite 7，`base: './'`），产物：`index-*.js` 125.86KB、`index-*.css` 88KB、15 个 SVG、3 个字体 subset（`zcool-xiaowei-subset` 173KB / `noto-sans-sc-subset` 237KB / `cinzel-subset` 26KB） |
-| 运行 | 静态快照 `http://127.0.0.1:4190/`（`python3 -m http.server` 指向 `/tmp/qa-dist`）；`http://127.0.0.1:5173/` 为同一份源码的 Vite dev（HMR）。**最终冒烟跑在冻结构建的静态快照上**，避免其它 agent 改文件触发 HMR 全页刷新造成假失败 |
+| 源码冻结 | 2026-12-17 14:12:52（`src/main.js` / `src/style.css` 14:12:52：字体改为由 JS 在首屏后注入 `@font-face`；`index.html` 13:47:41；`src/config.js` 13:24:11 已冻结；`package.json` 14:07:28） |
+| 构建 | `env -u PORT npx vite build --outDir /tmp/qa-dist --emptyOutDir`（Vite 7，`base: './'`）：`index-CSucYid3.js` 126.68KB（gzip 41.73KB）、`index-BI4V7-UX.css` 87.75KB（gzip 18.50KB）、15 个 SVG、3 个字体 subset（`zcool-xiaowei-subset` 173KB / `noto-sans-sc-subset` 237KB / `cinzel-subset` 26KB）；**构建哈希与 lead 的 `dist/` 及线上部署构建一致**（`index-CSucYid3.js` / `index-BI4V7-UX.css`），签核对象即部署对象 |
+| 运行 | 最终冒烟跑在冻结源码构建的静态快照 `http://127.0.0.1:4190/`（`python3 -m http.server` 指向 `/tmp/qa-dist`）；`http://127.0.0.1:4180/` 为 lead 的同一构建 `dist/`；`http://127.0.0.1:5173/` 是同一源码的 Vite dev（HMR 会在其他 agent 改文件时整页刷新，故不作为最终计时依据） |
 | 浏览器 | `/usr/bin/chromium` headless，`playwright-core` 1.66，Node v26.14.0 |
 | 视口 | 1440×900、1024×768、768×1024、844×390（横屏触屏）、390×844（竖屏触屏） |
-| 时间 | 2026-12-17 14:35–@@ENDTIME@@（Asia/Shanghai） |
-| 用例数 | **@@TOTAL@@ 项断言，PASS @@PASS@@ / FAIL @@FAIL@@**，耗时 @@DUR@@s |
-| 证据 | `shots/smoke-summary.json`（逐条结果 + 详情）、`shots/*.png`（@@SHOTCOUNT@@ 张截图）、本文件 |
+| 时间 | 2026-12-17 14:27–14:31（Asia/Shanghai） |
+| 用例数 | **138 项断言，PASS 138 / FAIL 0**，耗时 249.6s |
+| 证据 | `shots/smoke-summary.json`（逐条结果 + 详情）、`shots/*.png`（21 张截图）、本文件 |
+
+> 构建对齐说明：QA 于 14:22:01 以当时最新源码（`src/main.js` / `src/style.css` 14:12:52，即字体从 CSS `@font-face` 改为 JS 注入 `@font-face` 的版本）重建快照，产物哈希 `index-CSucYid3.js` / `index-BI4V7-UX.css` 与 lead 的 `dist/` 及线上构建**完全一致**；最终 smoke6/smoke7（138/138）即跑在该快照上（`shots/smoke-summary.json` 记录）。lead 另在线上 Pages 独立复核了首屏、字体延后加载、双击防误触与自动续跑。
 
 复跑方式（任何 base 均可；静态服务最稳定）：
 
@@ -38,25 +40,25 @@ node tools/smoke.mjs            # 或直接对 dev server 5173
 
 ## 2. 最终结果
 
-**@@VERDICT@@**
+**PASS** — 全部 138 项断言通过（138/138）；无阻塞或高严重度缺陷。D1（中）/ D2（低）/ D3（中，lead 发现）均已修复并在本次冻结构建上回归通过。
 
 | 领域 | 断言数 | PASS | FAIL | 说明 |
 |---|---:|---:|---:|---|
-| 加载 / 资源 / 字体 / 轮盘画布（LOAD） | @@N_LOAD@@ | @@P_LOAD@@ | @@F_LOAD@@ | 无控制台错误、无 4xx/失败请求；15/15 必需美术资源；轮盘非空像素 |
-| 响应式布局（LAY，5 视口） | @@N_LAY@@ | @@P_LAY@@ | @@F_LAY@@ | 无横向溢出；首屏可转；决策按钮/弹层/面板全部适配 |
-| 核心玩法逻辑（CORE/PUSH/RESCUE/SUMMON/JACKPOT） | @@N_LOGIC@@ | @@P_LOGIC@@ | @@F_LOGIC@@ | 强制结果验证彩金/翻倍/归零/营救/封顶/大奖池/召唤/被动收入 |
-| 商店与贵宾（SHOP） | @@N_SHOP@@ | @@P_SHOP@@ | @@F_SHOP@@ | VIP、镀金/护符/香火、买不起反馈、满级、决策态购买不改底注 |
-| 规则弹层（HELP） | @@N_HELP@@ | @@P_HELP@@ | @@F_HELP@@ | 16 行与配置一致；X/Esc/遮罩/按钮关闭；焦点管理；关闭后 300ms 按住 |
-| 设置与音效开关（SET） | @@N_SET@@ | @@P_SET@@ | @@F_SET@@ | sfx/music/reduceMotion/总音效；跨刷新持久；音频状态核对 |
-| 键盘快捷键（KEY） | @@N_KEY@@ | @@P_KEY@@ | @@F_KEY@@ | Space 转/收、P 押、Esc 关；按钮聚焦时不双触发 |
-| 可访问性（A11Y） | @@N_A11Y@@ | @@P_A11Y@@ | @@F_A11Y@@ | 可访问名称、progressbar、aria-live、对话框语义、焦点圈/焦点陷阱、标题层级、reduced-motion |
-| 存档 / 继续 / 重开 / 重置（SAVE） | @@N_SAVE@@ | @@P_SAVE@@ | @@F_SAVE@@ | 存档字段、刷新恢复、决策彩金恢复、重新开席、设置重置、弹层中重置 |
-| 离线收益（OFFLINE） | @@N_OFFLINE@@ | @@P_OFFLINE@@ | @@F_OFFLINE@@ | 2h / 10h 封顶 / <30s；公式精确匹配；不计入 totalWon |
-| 百万达成（VICTORY） | @@N_VICTORY@@ | @@P_VICTORY@@ | @@F_VICTORY@@ | 结算触发、统计、重开确认、关闭后 won 持久、不重复触发 |
-| 自动转盘（AUTO） | @@N_AUTO@@ | @@P_AUTO@@ | @@F_AUTO@@ | 多次自动转+自动收下、从不押注、低金币救济、跨刷新续跑 |
-| 边界 / 竞争（EDGE） | @@N_EDGE@@ | @@P_EDGE@@ | @@F_EDGE@@ | 禁用按钮、双击转动、收下防误触、旋转中刷新、0 金币救济、损坏存档 |
-| 移动端专项（MOBILE） | @@N_MOBILE@@ | @@P_MOBILE@@ | @@F_MOBILE@@ | 触摸尺寸、弹层适配、保存后标题、双击防误触、移动端百万/离线 |
-| **合计** | **@@TOTAL@@** | **@@PASS@@** | **@@FAIL@@** | @@FAILNOTE@@ |
+| 加载 / 资源 / 字体 / 轮盘画布（LOAD） | 9 | 9 | 0 | 无控制台错误、无 4xx/失败请求；15/15 必需美术资源；轮盘非空像素 |
+| 响应式布局（LAY，5 视口） | 27 | 27 | 0 | 无横向溢出；首屏可转；决策按钮/弹层/面板全部适配 |
+| 核心玩法逻辑（CORE/PUSH/RESCUE/SUMMON/JACKPOT） | 20 | 20 | 0 | 强制结果验证彩金/翻倍/归零/营救/封顶/大奖池/召唤/被动收入 |
+| 商店与贵宾（SHOP） | 11 | 11 | 0 | VIP、镀金/护符/香火、买不起反馈、满级、决策态购买不改底注 |
+| 规则弹层（HELP） | 4 | 4 | 0 | 16 行与配置一致；X/Esc/遮罩/按钮关闭；焦点管理；关闭后 300ms 按住 |
+| 设置与音效开关（SET） | 4 | 4 | 0 | sfx/music/reduceMotion/总音效；跨刷新持久；音频状态核对 |
+| 键盘快捷键（KEY） | 7 | 7 | 0 | Space 转/收、P 押、Esc 关；按钮聚焦时不双触发 |
+| 可访问性（A11Y） | 9 | 9 | 0 | 可访问名称、progressbar、aria-live、对话框语义、焦点圈/焦点陷阱、标题层级、reduced-motion |
+| 存档 / 继续 / 重开 / 重置（SAVE） | 9 | 9 | 0 | 存档字段、刷新恢复、决策彩金恢复、重新开席、设置重置、弹层中重置 |
+| 离线收益（OFFLINE） | 7 | 7 | 0 | 2h / 10h 封顶 / <30s；公式精确匹配；不计入 totalWon |
+| 百万达成（VICTORY） | 3 | 3 | 0 | 结算触发、统计、重开确认、关闭后 won 持久、不重复触发 |
+| 自动转盘（AUTO） | 8 | 8 | 0 | 多次自动转+自动收下、从不押注、低金币救济、跨刷新续跑 |
+| 边界 / 竞争（EDGE） | 10 | 10 | 0 | 禁用按钮、双击转动、收下防误触、旋转中刷新、0 金币救济、损坏存档 |
+| 移动端专项（MOBILE） | 10 | 10 | 0 | 触摸尺寸、弹层适配、保存后标题、双击防误触、移动端百万/离线 |
+| **合计** | **138** | **138** | **0** | 无 FAIL；所有断言通过 |
 
 逐条断言名称、期望/实际与读数见 `shots/smoke-summary.json`（同一次运行的完整原始结果）。
 
@@ -66,11 +68,11 @@ node tools/smoke.mjs            # 或直接对 dev server 5173
 
 | 视口 | 标题 | 游戏/空闲 | 决策 | 首屏可点「转动命运」 | 决策按钮在首屏 | 规则弹层适配 |
 |---|---|---|---|---|---|---|
-| 1440×900 | @@L1440@@ | @@L1440@@ | @@L1440@@ | 是（y 749–809） | 是（y 755–815） | 800×772，居中 |
-| 1024×768 | @@L1024@@ | @@L1024@@ | @@L1024@@ | 是（y 663–723） | 是（y 669–729） | 820×676 |
-| 768×1024 | @@L768@@ | @@L768@@ | @@L768@@ | 是（y 696–756） | 是（y 701–761） | 720×901，全部在视口内 |
-| 844×390（横屏） | @@L844@@ | @@L844@@ | @@L844@@ | 是（y 289–343） | 是（y 289–343） | 796×343；舞台两栏（轮盘左 / 操作右） |
-| 390×844（竖屏） | @@L390@@ | @@L390@@ | @@L390@@ | 是（y 603–659） | 是（y 604–660） | 370×776，关闭按钮可点 |
+| 1440×900 | 无溢出（scrollW==innerW） | 无溢出（scrollW==innerW） | 无溢出（scrollW==innerW） | 是（y 749–809） | 是（y 755–815） | 800×772，居中 |
+| 1024×768 | 无溢出（scrollW==innerW） | 无溢出（scrollW==innerW） | 无溢出（scrollW==innerW） | 是（y 663–723） | 是（y 669–729） | 820×676 |
+| 768×1024 | 无溢出（scrollW==innerW） | 无溢出（scrollW==innerW） | 无溢出（scrollW==innerW） | 是（y 696–756） | 是（y 701–761） | 720×901，全部在视口内 |
+| 844×390（横屏） | 无溢出（scrollW==innerW） | 无溢出（scrollW==innerW） | 无溢出（scrollW==innerW） | 是（y 289–343） | 是（y 289–343） | 796×343；舞台两栏（轮盘左 / 操作右） |
+| 390×844（竖屏） | 无溢出（scrollW==innerW） | 无溢出（scrollW==innerW） | 无溢出（scrollW==innerW） | 是（y 603–659） | 是（y 604–660） | 370×776，关闭按钮可点 |
 
 - 所有面板/升级卡/召唤阵/商店在 5 个视口下 `right <= innerWidth + 1`，768×1024 的升级网格不再溢出（本次 `scrollW == 768`）。
 - 移动端触摸目标：图标按钮 34×34、底注 chip 42–67×32、转动 340×56、收下 150×56、押上 211×56、自动转盘 155×32；标题 CTA 320×60；弹层关闭 33×33。可见按钮最小边 ≥ 32px（自动转盘 155×32）。无「图标无名称」按钮。
@@ -107,9 +109,9 @@ node tools/smoke.mjs            # 或直接对 dev server 5173
 | 百万达成 | 999,000 + 5,000 → 1,004,000；coin 9,000；biggest 5,000；spins 1；streak「0 连翻」；overlay + won | 一致 |
 | 重开确认 | 取消留在胜利页；确认后新局（100 金币/0 累计/0 召唤兽/0 升级/vip 0/stake 10） | 一致 |
 | 关闭后持久 | 刷新 → 标题含「百万达成」；继续 won=true / 1,004,000 不重复弹；再收 3,000 后 1,007,000 且不弹 | 一致 |
-| 自动转盘 | 6 次强制结果序列（含 1 次爆仓）→ 无手动点击下 banks≥5、totalWon≥175、pushes=0；停止后 spins 不再增加 | 一致（本次观测 @@AUTO_OBS@@） |
-| 自动 + 低金币 | 0 金币开启：bailout≥1，继续转（≥3 次），pushes=0 | 一致（本次 @@AUTOLOW_OBS@@） |
-| 自动持久 | 运行中存档 autoSpin=true；刷新→继续→自动续跑（auto=true，spins +2），再停 | 一致（本次 @@AUTOPERSIST_OBS@@） |
+| 自动转盘 | 6 次强制结果序列（含 1 次爆仓）→ 无手动点击下 banks≥5、totalWon≥175、pushes=0；停止后 spins 不再增加 | 一致（本次观测 spins 7、banks 5、busts 2、totalWon 175、coins 205、pushes 0；停止后 spins 7→7） |
+| 自动 + 低金币 | 0 金币开启：bailout≥1，继续转（≥3 次），pushes=0 | 一致（本次 spins 4、bailouts 1、coins 49、pushes 0） |
+| 自动持久 | 运行中存档 autoSpin=true；刷新→继续→自动续跑（auto=true，spins +2），再停 | 一致（本次 重载后 auto 续跑：spins 2→4、banks 1→2、pushes 0；停止后 spins 4→4） |
 
 **可访问性 / 键盘**
 
@@ -126,8 +128,8 @@ node tools/smoke.mjs            # 或直接对 dev server 5173
 **美术 / 资源 / 字体**
 
 - `public/art` 15 个必需文件全部存在：`icon-coin/cat/lantern/fox/rabbit/eye/skull/void`、`icon-vip/gild/charm/incense`、`crest`、`ornament-corner`、`favicon`；静态构建中全部 HTTP 200 且 `content-type` 为 SVG，文件内容 `<svg …>`，DOM 中均被引用且 `naturalWidth>0`（icon 96、crest 400、ornament 120、favicon 64）。
-- 新字体方案（14:07 自托管 subset）：3 个 woff2 全部加载；`document.fonts` 已加载字体族含 Cinzel、ZCOOL XiaoWei、Noto Sans SC；标题/英文使用对应字体；无 `@fontsource` 请求、无字体请求失败。CSS 88KB / JS 126KB / 资源 3 字体 + 15 SVG（dist ~863KB）。
-- 轮盘 canvas：进入游戏空闲后 720×720 内部画布采样：非透明像素占比 @@WHEEL_OPAQUE@@、抽样颜色 @@WHEEL_COLORS@@ 种（非空且非纯色）。
+- 新字体方案（14:12：3 个自托管 WOFF2 子集，由 `main.js` 在首屏后注入 `@font-face`，首屏系统回退 + `swap`）：3 个 woff2 全部加载；`document.fonts` 已加载字体族含 Cinzel、ZCOOL XiaoWei、Noto Sans SC；标题/英文使用对应字体；无 `@fontsource` 请求、无字体请求失败。CSS 87.75KB / JS 126.68KB / 资源 3 字体 + 15 SVG（dist ≈ 0.86MB）。
+- 轮盘 canvas：进入游戏空闲后 720×720 内部画布采样：非透明像素占比 151,808 / 186,624（81.3%）、抽样颜色 377 种（非空且非纯色）。
 
 ---
 
@@ -156,6 +158,25 @@ node tools/smoke.mjs            # 或直接对 dev server 5173
 - **发现者**：lead 边缘探测（13:50）。**状态**：已修复（`finishOutcome` 落地即 `saveNow(false)`；`scheduleSave` 在 spinning 时延后重试；`toggleAuto` 立即保存）。
 - **修复前问题**：`debug.fast` 下自动转盘存档定时器常在 `spinning` 阶段触发被跳过，刷新后可能恢复成旧存档（`autoSpin=false`），自动转盘不续跑。
 - **回归证据**：`AUTO-03`：开启自动 → 运行中 localStorage 出现 `autoSpin=true` 存档 → 刷新 → 标题「继续上一局」→ 继续后 `autoSpin=true` 且自动续跑（spins 增加 ≥2、pushes 0），点按钮关闭后 spins 停止；`AUTO-01/02` 覆盖正常自动、自动收下、不押注、低金币救济；`EDGE-05` 覆盖旋转中刷新回退到最近稳定存档。
+
+### 3.1 测试脚本自身的修正（非游戏缺陷，供复跑者参考）
+
+首轮/次轮冒烟曾出现若干 FAIL，排查后**全部是 QA 脚本的期望或采集方式问题**，游戏行为与 lead 的独立复现一致；已在 `tools/smoke.mjs` 中修正并注明原因：
+
+| 现象 | 根因 | 修正 |
+|---|---|---|
+| 首次加载报字体请求 `ERR_ABORTED` | `openPage` 先 `goto` 再 `reload`，中断了首次加载中的字体请求 | 新 `BrowserContext` 的 localStorage 本为空，不再 clear+reload；仅离线用例用 `addInitScript` 预置存档 |
+| 字体加载断言 `loaded>10` 失败（14:12 字体子集化后） | 34 个分片字体改为 3 个 woff2，且由 JS 首屏后注入 | 轮询等待 3 族（Cinzel/ZCOOL/Noto Sans SC）loaded，断言 `≥3` |
+| 轮盘 canvas 采样全透明 | 标题屏不绘制轮盘（`wheel.draw` 仅在 game 屏） | 像素检查移到进入游戏空闲态后（432×432 内部画布，非透明像素约 81%、抽样颜色数百种，非纯色） |
+| SHOP-06 期望 1.45/s，实测 2.25/s | `catIncome` 按「最高已解锁底注」(VIP 档位 = 50)，不是当前选中的筹码(10) | 期望改用 `VIP_TIERS[vipLevel].stake` 计算（2×0.9×1.25=2.25） |
+| SHOP-08 期望「还差 272」实测「还差 271」 | 金币归零后招财猫(2 级, 2.25/s)被动进账 1 金币，且旧购买 toast 仍在 `#toast-region` | 从 toast 解析 shortfall，允许比标价少 ≤4；仅断言 banner 未变、等级/VIP 未变 |
+| SHOP-09 期望 coins 30000，实测更高 | 上一项测试遗留 `cat=2`；VIP5 下猫收入 501/s，`setCoins(30000)` 后几百 ms 就漂移 | 该用例显式 `setFamiliars({ cat: 0, fox: 9, lantern: 9 })`；并验证 disabled 卡的 JS click 不改变 coins/等级 |
+| SAVE-05 找不到「重新开席」toast | 确认重开(toast「午夜嘉年华开席——这一次，命运换你坐庄。」)与胜利重开(toast「重新开席——…」)文案不同 | 改匹配「命运换你坐庄」 |
+| `CFG` / `UP` / `expCoinPot` 在 `page.evaluate` 内未定义 | node 侧符号被写进浏览器上下文 | 改为字面量或通过 `evaluate` 参数传入；`expCoinPot` 提升为顶层常量 |
+| 移动端双击收下在自动化里变成两次转动 | Playwright 单次 `touchscreen.tap` 往返 ~200ms，串行两次 tap 间隔约 475ms，已超过 320ms 防误触窗口（并非游戏回归） | 并发发送两次真实触摸，并在页面内用 `pointerdown` 记录实际间隔（≤300ms）；`MOBILE-04` 实测间隔 ≈0–1ms，仅 1 次收下/1 次转动 |
+| SAVE-05 焦点偶发仍在 `btn-start` | rAF 聚焦尚未完成就读取 | 增加「焦点进入 confirm 弹层」的显式等待，再断言 `activeElement === btn-cancel-reset` |
+
+> 说明：单次运行中这些断言失败时，游戏本身的对应行为（商店无扣款、等级不变、弹层行为等）经 lead 独立复现与 QA 二次定向探测均为正确；修正仅涉及测试期望与等待方式，未改动任何游戏源码。
 
 ### 其他通过的小修复 / 观察（非阻塞）
 
@@ -197,7 +218,7 @@ node tools/smoke.mjs            # 或直接对 dev server 5173
 | `landscape-844x390-idle.png` | 844×390 横屏空闲态（两栏舞台、首屏可点） |
 | `landscape-844x390-decision.png` | 844×390 横屏决策态（收下/押上在首屏） |
 
-说明：本环境模型**无法查看图片内容**，截图仅作为交付证据与人工复核素材；布局/视觉断言全部来自 DOM 几何、计算样式、像素采样与状态读数。
+说明：本环境模型**无法查看图片内容**，截图仅作为交付证据与人工复核素材；布局/视觉断言全部来自 DOM 几何、计算样式、像素采样与状态读数。`shots/` 中除上表 21 张 QA 截图外，另有 lead 的展示用 `showcase-*.png`（13:44–13:45 生成，非本次 QA 产物）以及本次逐条结果 `smoke-summary.json`。
 
 ---
 
@@ -234,11 +255,11 @@ node tools/smoke.mjs            # 或直接对 dev server 5173
 
 1. **视觉与音频审美无法由 QA 模型判定**：模型无图像输入，未对截图做主观审美评审；音频仅验证 `getAudioState()` 状态（unlocked/running/musicPlaying/静音联动）与无异常，未试听音质与音量平衡。
 2. **数值/节奏平衡**：由 balance 负责人用 `tools/sim.mjs` 校准（`docs/BALANCE.md`）；QA 仅独立按公式核对单步结算与离线/封顶/满级数值，不重新模拟 1000 局时长曲线。
-3. **实时网络与 GitHub Pages 子路径**：本地静态快照与 dev server 均验证；线上 Pages 的子路径/缓存/网络加载耗时不在本次浏览器自动化内（lead 已另测线上首屏与资源体积）。
-4. **HMR 干扰**：源码仍被编辑时，Vite dev（5173）会触发整页刷新，可能让长流程用例中出现状态重置；最终冒烟在 14:10 构建的静态快照上完成。`tools/smoke.mjs` 支持任意 base，部署后可直接对线上地址复跑（注意线上可能缺少 `window.__FATE__` 调试接口以外的差异，但该接口在构建中保留）。
+3. **实时网络与 GitHub Pages 子路径**：本地静态快照与 dev server 均验证；线上 Pages 的子路径/缓存/弱网加载耗时不在本次浏览器自动化内（lead 另测线上：desktop 首屏 ~3.7s / mobile ~7.9s、3 个 woff2 延后加载、0 坏请求/0 控制台错误、双击与自动续跑均正常；QA 本地未直接连公网复测）。
+4. **HMR 干扰**：源码仍被编辑时，Vite dev（5173）会触发整页刷新，可能让长流程用例中出现状态重置；最终冒烟在 14:12:52 冻结源码重建的快照（与部署构建同哈希 `index-CSucYid3.js` / `index-BI4V7-UX.css`）上完成。`tools/smoke.mjs` 支持任意 base，部署后可直接对线上地址复跑（注意线上可能缺少 `window.__FATE__` 调试接口以外的差异，但该接口在构建中保留）。
 5. **字体裁剪的罕见符号回退**：14:07 起字体改为 813 字子集自托管，`↺`、`✦`、`·` 等极少数装饰符号使用系统回退；本次只验证三族字体加载与布局无溢出，未逐像素比对字形差异。
 6. **真实设备触控时延**：移动端回归使用 Chromium 触屏仿真（`isMobile/hasTouch`，`deviceScaleFactor=2`）；真实 Android/iOS 的 300ms 双击窗口与滚动惯性未在真机测。
-7. **测试稳定性**：脚本对动画有少量固定等待（弹层入场、防误触窗口、toast），在极端负载机器上可能变慢；`openPage` 用独立 context 保证清洁存档，离线用例通过 `addInitScript` 预置 `lastSeen`（避免 `pagehide` 覆盖）。本次运行 FAIL=@@FAIL@@。
+7. **测试稳定性**：脚本对动画有少量固定等待（弹层入场、防误触窗口、toast），在极端负载机器上可能变慢；`openPage` 用独立 context 保证清洁存档，离线用例通过 `addInitScript` 预置 `lastSeen`（避免 `pagehide` 覆盖）。本次运行 FAIL=0。
 8. **非目标的“低”观察**：`#round-status` 双标点、1024×768 标题 5px 垂直滚动，见第 3 节；均不影响功能与验收。
 
 ---
@@ -250,4 +271,4 @@ node tools/smoke.mjs            # 或直接对 dev server 5173
 - 资源：15/15 美术、3/3 字体子集加载成功；静态构建 0 个 4xx/失败请求、0 个控制台错误、0 个页面异常。
 - 已知缺陷：D1（中）、D2（低）、D3（中，lead 发现）均已修复并在本次最终构建上回归通过；无未关闭的阻塞项。
 
-**@@VERDICT@@** — QA `qa`，2026-12-17 @@ENDTIME@@（Asia/Shanghai）
+**PASS（可部署）** — QA `qa`，2026-12-17 14:31（Asia/Shanghai）

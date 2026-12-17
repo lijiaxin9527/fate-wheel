@@ -245,6 +245,8 @@ node tools/smoke.mjs http://127.0.0.1:5173/
 
 ## 验收与文档
 
+> **QA 最终结果：138 / 138 断言通过，0 失败（249.6s，Chromium headless，5 个视口）**；完整报告见 **[docs/QA.md](docs/QA.md)**，逐条读数见 `shots/smoke-summary.json`。QA 签核的构建哈希与线上部署一致（`index-CSucYid3.js` / `index-BI4V7-UX.css`）。
+
 - **[docs/BALANCE.md](docs/BALANCE.md)** — 终稿配置、公式、2000 局模拟、策略对比、目标体检、边界自测、已知风险与调参旋钮。
 - **[docs/QA.md](docs/QA.md)** — 桌面/平板/手机/横屏、逻辑全流程、存档/离线/自动、键盘与焦点、缺陷记录与修复复验。
 - **[docs/AUDIO.md](docs/AUDIO.md)** — WebAudio 总线/增益结构、音效与圆舞曲配方、响度与测试结论。
