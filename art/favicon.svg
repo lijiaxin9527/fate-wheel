@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="命运轮盘">
+  <title>命运轮盘</title>
+  <defs>
+    <radialGradient id="bgG" cx="42%" cy="32%" r="78%">
+      <stop offset="0" stop-color="#2C1F54"/>
+      <stop offset=".5" stop-color="#1A1236"/>
+      <stop offset="1" stop-color="#08050F"/>
+    </radialGradient>
+    <linearGradient id="goldG" x1=".08" y1="0" x2=".92" y2="1">
+      <stop offset="0" stop-color="#FFFBE8"/>
+      <stop offset=".3" stop-color="#FFE6A9"/>
+      <stop offset=".64" stop-color="#E9BC6C"/>
+      <stop offset=".86" stop-color="#C88C43"/>
+      <stop offset="1" stop-color="#A26B30"/>
+    </linearGradient>
+    <linearGradient id="rimG" x1=".1" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#FFF6D8"/>
+      <stop offset=".3" stop-color="#FFE6A9"/>
+      <stop offset=".58" stop-color="#E9BC6C"/>
+      <stop offset=".84" stop-color="#B47A38"/>
+      <stop offset="1" stop-color="#7E5027"/>
+    </linearGradient>
+    <radialGradient id="scleraG" cx="45%" cy="36%" r="72%">
+      <stop offset="0" stop-color="#FFFEFA"/>
+      <stop offset=".58" stop-color="#F8EEDC"/>
+      <stop offset="1" stop-color="#D6B993"/>
+    </radialGradient>
+    <radialGradient id="irisG" cx="38%" cy="34%" r="68%">
+      <stop offset="0" stop-color="#F6EEFF"/>
+      <stop offset=".28" stop-color="#D2B8FF"/>
+      <stop offset=".58" stop-color="#9A70F6"/>
+      <stop offset=".84" stop-color="#5B35B8"/>
+      <stop offset="1" stop-color="#2A165E"/>
+    </radialGradient>
+    <radialGradient id="rubyG" cx="35%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#FFD0BC"/>
+      <stop offset=".45" stop-color="#E0524C"/>
+      <stop offset="1" stop-color="#8E2436"/>
+    </radialGradient>
+    <linearGradient id="rayG" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#D9A85A"/>
+      <stop offset=".5" stop-color="#FFE6A9"/>
+      <stop offset="1" stop-color="#FFF8E0"/>
+    </linearGradient>
+    <path id="ray" d="M32 11.4 L34 17.8 L32 19.4 L30 17.8 Z"/>
+    <path id="star4" d="M0 -10 L2.8 -2.8 L10 0 L2.8 2.8 L0 10 L-2.8 2.8 L-10 0 L-2.8 -2.8 Z"/>
+  </defs>
+
+  <!-- dark rounded badge -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#05030B"/>
+  <rect x="2.6" y="2.6" width="58.8" height="58.8" rx="13.6" fill="url(#bgG)" stroke="#05030B" stroke-width="1.6"/>
+  <rect x="3.8" y="3.8" width="56.4" height="56.4" rx="12.6" fill="none" stroke="url(#rimG)" stroke-width="2.6"/>
+
+  <!-- gold ring + rays -->
+  <circle cx="32" cy="32" r="23.4" fill="none" stroke="#140C20" stroke-width="7.6"/>
+  <circle cx="32" cy="32" r="23.4" fill="none" stroke="url(#rimG)" stroke-width="3.8"/>
+  <g fill="url(#rayG)">
+    <use href="#ray" transform="rotate(22.5 32 32)"/>
+    <use href="#ray" transform="rotate(67.5 32 32)"/>
+    <use href="#ray" transform="rotate(112.5 32 32)"/>
+    <use href="#ray" transform="rotate(157.5 32 32)"/>
+    <use href="#ray" transform="rotate(202.5 32 32)"/>
+    <use href="#ray" transform="rotate(247.5 32 32)"/>
+    <use href="#ray" transform="rotate(292.5 32 32)"/>
+    <use href="#ray" transform="rotate(337.5 32 32)"/>
+  </g>
+  <!-- top jewel -->
+  <circle cx="32" cy="8.8" r="3.5" fill="url(#goldG)" stroke="#140C20" stroke-width="1.4"/>
+  <circle cx="32" cy="8.8" r="1.85" fill="url(#rubyG)"/>
+  <circle cx="31.4" cy="8.2" r=".6" fill="#FFF8E6"/>
+  <!-- bottom drop -->
+  <path d="M32 52.6 L35 56.6 L32 60.6 L29 56.6 Z" fill="url(#goldG)" stroke="#140C20" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="32" cy="56.6" r="1.3" fill="url(#rubyG)"/>
+
+  <!-- all-seeing eye -->
+  <path d="M11 32 C16.4 22.8 23.4 19.6 32 19.6 C40.6 19.6 47.6 22.8 53 32 C47.6 41.2 40.6 44.4 32 44.4 C23.4 44.4 16.4 41.2 11 32 Z" fill="#0D0820"/>
+  <path d="M12.4 32 C17.6 23.6 24 20.8 32 20.8 C40 20.8 46.4 23.6 51.6 32 C46.4 40.4 40 43.2 32 43.2 C24 43.2 17.6 40.4 12.4 32 Z" fill="url(#scleraG)" stroke="#1A1028" stroke-width="6.4" stroke-linejoin="round"/>
+  <path d="M12.4 32 C17.6 23.6 24 20.8 32 20.8 C40 20.8 46.4 23.6 51.6 32 C46.4 40.4 40 43.2 32 43.2 C24 43.2 17.6 40.4 12.4 32 Z" fill="none" stroke="url(#goldG)" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- iris + star pupil -->
+  <circle cx="32" cy="32" r="9.6" fill="#1C0F2E"/>
+  <circle cx="32" cy="32" r="9.1" fill="url(#irisG)"/>
+  <circle cx="32" cy="32" r="6.4" fill="none" stroke="url(#goldG)" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="3.9" fill="#12081F"/>
+  <path d="M32 26.8 L33.4 30.6 L37.2 32 L33.4 33.4 L32 37.2 L30.6 33.4 L26.8 32 L30.6 30.6 Z" fill="#FFF8E0" stroke="#FFE6A9" stroke-width=".8" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="1.8" fill="url(#rubyG)" stroke="#FFE6A9" stroke-width=".5"/>
+  <ellipse cx="27.6" cy="26.6" rx="2.4" ry="1.4" transform="rotate(-32 27.6 26.6)" fill="#FFFFFF" opacity=".88"/>
+  <circle cx="37.8" cy="35.8" r="1" fill="#6FE3D2" opacity=".85"/>
+
+  <!-- tiny sparkles -->
+  <use href="#star4" transform="translate(9.6 16) scale(.26)" fill="#FFF8E6"/>
+  <use href="#star4" transform="translate(54.4 16) scale(.26)" fill="#FFF8E6"/>
+  <use href="#star4" transform="translate(8.8 47.6) scale(.2)" fill="#FFF8E6"/>
+  <use href="#star4" transform="translate(55.2 47.6) scale(.2)" fill="#FFF8E6"/>
+</svg>

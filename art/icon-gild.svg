@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="镀金轮盘">
+  <title>轮盘镀金</title>
+  <defs>
+    <radialGradient id="field" cx="42%" cy="32%" r="80%">
+      <stop offset="0" stop-color="#382858"/>
+      <stop offset=".45" stop-color="#1E1434"/>
+      <stop offset="1" stop-color="#090512"/>
+    </radialGradient>
+    <radialGradient id="tone" cx="50%" cy="46%" r="56%">
+      <stop offset="0" stop-color="#FFD27A" stop-opacity=".42"/>
+      <stop offset=".55" stop-color="#E09A3E" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#E09A3E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFE6A9" stop-opacity=".34"/>
+      <stop offset=".6" stop-color="#E09A3E" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#E09A3E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1=".1" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#FFF6D8"/>
+      <stop offset=".28" stop-color="#FFE6A9"/>
+      <stop offset=".55" stop-color="#E9BC6C"/>
+      <stop offset=".82" stop-color="#B47A38"/>
+      <stop offset="1" stop-color="#7E5027"/>
+    </linearGradient>
+    <linearGradient id="gold" x1=".08" y1="0" x2=".92" y2="1">
+      <stop offset="0" stop-color="#FFFBE8"/>
+      <stop offset=".32" stop-color="#FFE6A9"/>
+      <stop offset=".66" stop-color="#E9BC6C"/>
+      <stop offset=".86" stop-color="#C88C43"/>
+      <stop offset="1" stop-color="#A26B30"/>
+    </linearGradient>
+    <linearGradient id="goldDeep" x1=".08" y1="0" x2=".92" y2="1">
+      <stop offset="0" stop-color="#F4CE86"/>
+      <stop offset=".55" stop-color="#D9A85A"/>
+      <stop offset="1" stop-color="#8A5A2B"/>
+    </linearGradient>
+    <linearGradient id="wineG" x1=".1" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#B02B48"/>
+      <stop offset=".55" stop-color="#7C1F3D"/>
+      <stop offset="1" stop-color="#451327"/>
+    </linearGradient>
+    <linearGradient id="handleG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D8405E"/>
+      <stop offset=".45" stop-color="#9A2140"/>
+      <stop offset="1" stop-color="#4A1024"/>
+    </linearGradient>
+    <linearGradient id="bristleG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFEF2"/>
+      <stop offset=".4" stop-color="#FFE6A9"/>
+      <stop offset=".8" stop-color="#F4C879"/>
+      <stop offset="1" stop-color="#D9A85A"/>
+    </linearGradient>
+    <radialGradient id="ruby" cx="35%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#FFC8B4"/>
+      <stop offset=".42" stop-color="#E0524C"/>
+      <stop offset="1" stop-color="#8E2436"/>
+    </radialGradient>
+    <path id="wGold" d="M37 38 L37 23.8 A14.2 14.2 0 0 1 47.04 27.96 Z" fill="url(#gold)" stroke="#3A1A12" stroke-width="1"/>
+    <path id="wWine" d="M37 38 L37 23.8 A14.2 14.2 0 0 1 47.04 27.96 Z" fill="url(#wineG)" stroke="#3A1A12" stroke-width="1"/>
+    <path id="flameLeaf" d="M0 -3.8 C2.2 -2.4 2.8 -0.8 0 3.8 C-2.8 -0.8 -2.2 -2.4 0 -3.8 Z"/>
+    <path id="spark" d="M0 -4 L1.15 -1.15 L4 0 L1.15 1.15 L0 4 L-1.15 1.15 L-4 0 L-1.15 -1.15 Z"/>
+  </defs>
+
+  <!-- medallion -->
+  <circle cx="48" cy="48" r="45" fill="#05030B" opacity=".55"/>
+  <circle cx="48" cy="48" r="41.5" fill="url(#field)"/>
+  <circle cx="48" cy="48" r="41.5" fill="url(#tone)"/>
+  <circle cx="48" cy="48" r="37.6" fill="none" stroke="#FFE6A9" stroke-opacity=".28" stroke-width="1.1"/>
+  <circle cx="48" cy="48" r="41.3" fill="none" stroke="url(#rim)" stroke-width="3"/>
+  <g fill="#FFF3D0">
+    <circle cx="48" cy="6.7" r="1.35"/><circle cx="68.65" cy="12.23" r="1.35"/><circle cx="83.77" cy="27.35" r="1.35"/>
+    <circle cx="89.3" cy="48" r="1.35"/><circle cx="83.77" cy="68.65" r="1.35"/><circle cx="68.65" cy="83.77" r="1.35"/>
+    <circle cx="48" cy="89.3" r="1.35"/><circle cx="27.35" cy="83.77" r="1.35"/><circle cx="12.23" cy="68.65" r="1.35"/>
+    <circle cx="6.7" cy="48" r="1.35"/><circle cx="12.23" cy="27.35" r="1.35"/><circle cx="27.35" cy="12.23" r="1.35"/>
+  </g>
+
+  <!-- golden aura -->
+  <circle cx="44" cy="46" r="35" fill="url(#halo)"/>
+
+  <!-- roulette wheel: gold/wine wedges -->
+  <circle cx="37" cy="38" r="18" fill="url(#gold)" stroke="#2A1408" stroke-width="2.7"/>
+  <g>
+    <use href="#wGold"/>
+    <use href="#wWine" transform="rotate(45 37 38)"/>
+    <use href="#wGold" transform="rotate(90 37 38)"/>
+    <use href="#wWine" transform="rotate(135 37 38)"/>
+    <use href="#wGold" transform="rotate(180 37 38)"/>
+    <use href="#wWine" transform="rotate(225 37 38)"/>
+    <use href="#wGold" transform="rotate(270 37 38)"/>
+    <use href="#wWine" transform="rotate(315 37 38)"/>
+  </g>
+  <circle cx="37" cy="38" r="14.3" fill="none" stroke="#2A1408" stroke-width="1.3"/>
+  <!-- rim studs -->
+  <g fill="#FFF6D8" stroke="#3A1A12" stroke-width=".7">
+    <circle cx="51.96" cy="44.2" r="1.2"/><circle cx="43.2" cy="52.96" r="1.2"/>
+    <circle cx="30.8" cy="52.96" r="1.2"/><circle cx="22.04" cy="44.2" r="1.2"/>
+    <circle cx="22.04" cy="31.8" r="1.2"/><circle cx="30.8" cy="23.04" r="1.2"/>
+    <circle cx="43.2" cy="23.04" r="1.2"/><circle cx="51.96" cy="31.8" r="1.2"/>
+  </g>
+  <!-- hub -->
+  <circle cx="37" cy="38" r="5.8" fill="url(#gold)" stroke="#2A1408" stroke-width="2"/>
+  <circle cx="37" cy="38" r="4.2" fill="none" stroke="#A26B30" stroke-width="1"/>
+  <circle cx="37" cy="38" r="2.7" fill="url(#ruby)" stroke="#FFE6A9" stroke-width=".8"/>
+  <circle cx="36.2" cy="37.1" r=".75" fill="#FFF8E0"/>
+  <!-- pointer -->
+  <path d="M37 14.4 L41.4 21.2 L32.6 21.2 Z" fill="url(#gold)" stroke="#2A1408" stroke-width="1.9" stroke-linejoin="round"/>
+  <circle cx="37" cy="17.4" r="1.2" fill="url(#ruby)" stroke="#FFE6A9" stroke-width=".5"/>
+
+  <!-- gold paint smear over wheel -->
+  <path d="M40.2 42.2 C45 44.6 49.4 48.4 52.2 53.6" fill="none" stroke="#FFF8DC" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>
+  <path d="M52.2 53.6 C53.4 55.6 55 57.2 57 58.2" fill="none" stroke="#FFF8DC" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+  <circle cx="52.8" cy="50.8" r="2" fill="#FFF6D8" stroke="#C88C43" stroke-width=".7"/>
+  <circle cx="56.4" cy="56.4" r="1.5" fill="#FFF6D8" stroke="#C88C43" stroke-width=".6"/>
+
+  <!-- gilding brush (diagonal) -->
+  <g transform="translate(48.4 48.4) rotate(45)">
+    <!-- handle -->
+    <rect x="13.8" y="-4.1" width="16" height="8.2" rx="4.1" fill="url(#handleG)" stroke="#2A0E18" stroke-width="2.2"/>
+    <path d="M17.4 -1.8 H27.4" stroke="#FFB0C0" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>
+    <circle cx="30" cy="0" r="4.4" fill="url(#gold)" stroke="#2A1408" stroke-width="2.1"/>
+    <circle cx="29" cy="-1.4" r="1" fill="#FFF8E0"/>
+    <rect x="14.6" y="-4.6" width="3" height="9.2" rx="1.3" fill="url(#gold)" stroke="#2A1408" stroke-width="1.2"/>
+    <!-- ferrule -->
+    <rect x="8.6" y="-5.2" width="6.2" height="10.4" rx="2" fill="url(#gold)" stroke="#2A1408" stroke-width="2"/>
+    <path d="M10.8 -3.8 V3.8 M12.8 -4.2 V4.2" stroke="#8A5A2B" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+    <!-- bristles loaded with gold leaf -->
+    <path d="M0.4 0 C1.2 -3.5 4.4 -5.4 9 -5.6 L9 -5.4 L9 5.4 L9 5.6 C4.4 5.4 1.2 3.5 0.4 0 Z" fill="url(#bristleG)" stroke="#6B3F1C" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M8.8 -3.2 C6.2 -2.8 4.4 -1.9 3.2 -1 M8.8 0 C6.6 0 4.6 0 3 0 M8.8 3.2 C6.2 2.8 4.4 1.9 3.2 1" fill="none" stroke="#B47A38" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>
+    <path d="M3.2 -2.6 C2.2 -1.6 1.8 -0.8 1.6 0" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
+  </g>
+
+  <!-- gold leaf flakes -->
+  <g>
+    <use href="#flameLeaf" transform="translate(66.4 23.6) rotate(28) scale(1.1)" fill="url(#gold)" stroke="#2A1408" stroke-width="1.3"/>
+    <use href="#flameLeaf" transform="translate(79.6 47.2) rotate(96) scale(.9)" fill="url(#gold)" stroke="#2A1408" stroke-width="1.3"/>
+    <use href="#flameLeaf" transform="translate(61.6 20.6) rotate(-20) scale(.62)" fill="#FFF6D8" stroke="#C88C43" stroke-width=".9"/>
+    <use href="#flameLeaf" transform="translate(24.4 68.6) rotate(52) scale(.86)" fill="url(#gold)" stroke="#2A1408" stroke-width="1.3"/>
+    <use href="#flameLeaf" transform="translate(17.6 59.6) rotate(116) scale(.58)" fill="#FFF6D8" stroke="#C88C43" stroke-width=".9"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#FFF8E6">
+    <use href="#spark" transform="translate(70.4 30.4) scale(.72)"/>
+    <use href="#spark" transform="translate(20.8 72.4) scale(.56)"/>
+    <use href="#spark" transform="translate(80.4 64.4) scale(.5)"/>
+    <circle cx="76.6" cy="56.6" r="1.15"/>
+    <circle cx="18.6" cy="47.4" r="1.05"/>
+    <circle cx="62.6" cy="15.4" r=".95"/>
+  </g>
+</svg>

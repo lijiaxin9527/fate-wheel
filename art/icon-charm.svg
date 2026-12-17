@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="幸运护符">
+  <title>幸运护符</title>
+  <defs>
+    <radialGradient id="field" cx="42%" cy="32%" r="80%">
+      <stop offset="0" stop-color="#2F3A5C"/>
+      <stop offset=".45" stop-color="#16233A"/>
+      <stop offset="1" stop-color="#070D14"/>
+    </radialGradient>
+    <radialGradient id="tone" cx="50%" cy="46%" r="56%">
+      <stop offset="0" stop-color="#4FE0A0" stop-opacity=".44"/>
+      <stop offset=".55" stop-color="#1FA87C" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#1FA87C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#6FE3B4" stop-opacity=".38"/>
+      <stop offset=".6" stop-color="#1FA87C" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#1FA87C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1=".1" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#FFF6D8"/>
+      <stop offset=".28" stop-color="#FFE6A9"/>
+      <stop offset=".55" stop-color="#E9BC6C"/>
+      <stop offset=".82" stop-color="#B47A38"/>
+      <stop offset="1" stop-color="#7E5027"/>
+    </linearGradient>
+    <linearGradient id="gold" x1=".08" y1="0" x2=".92" y2="1">
+      <stop offset="0" stop-color="#FFF8E0"/>
+      <stop offset=".32" stop-color="#FFE6A9"/>
+      <stop offset=".66" stop-color="#E9BC6C"/>
+      <stop offset=".86" stop-color="#C88C43"/>
+      <stop offset="1" stop-color="#A26B30"/>
+    </linearGradient>
+    <linearGradient id="goldDeep" x1=".08" y1="0" x2=".92" y2="1">
+      <stop offset="0" stop-color="#F4CE86"/>
+      <stop offset=".55" stop-color="#D9A85A"/>
+      <stop offset="1" stop-color="#8A5A2B"/>
+    </linearGradient>
+    <linearGradient id="leafG" x1=".14" y1=".06" x2=".86" y2=".94">
+      <stop offset="0" stop-color="#E8FFF4"/>
+      <stop offset=".26" stop-color="#9AF5CC"/>
+      <stop offset=".52" stop-color="#4FDDAA"/>
+      <stop offset=".78" stop-color="#22B486"/>
+      <stop offset="1" stop-color="#0E6B56"/>
+    </linearGradient>
+    <radialGradient id="ruby" cx="35%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#FFD2BE"/>
+      <stop offset=".42" stop-color="#E0524C"/>
+      <stop offset="1" stop-color="#8E2436"/>
+    </radialGradient>
+    <path id="spark" d="M0 -4 L1.15 -1.15 L4 0 L1.15 1.15 L0 4 L-1.15 1.15 L-4 0 L-1.15 -1.15 Z"/>
+    <g id="leaf">
+      <path d="M48 50 C42.2 45 34.4 39.6 34.2 31 C34 24.4 38.8 20.6 44 21.4 C46 21.7 47.3 23 48 24.6 C48.7 23 50 21.7 52 21.4 C57.2 20.6 62 24.4 61.8 31 C61.6 39.6 53.8 45 48 50 Z" fill="#0A1F1E" stroke="#0A1F1E" stroke-width="5.2" stroke-linejoin="round"/>
+      <path d="M48 50 C42.2 45 34.4 39.6 34.2 31 C34 24.4 38.8 20.6 44 21.4 C46 21.7 47.3 23 48 24.6 C48.7 23 50 21.7 52 21.4 C57.2 20.6 62 24.4 61.8 31 C61.6 39.6 53.8 45 48 50 Z" fill="url(#leafG)" stroke="url(#gold)" stroke-width="2.1" stroke-linejoin="round"/>
+      <path d="M48 46.6 V27.6" fill="none" stroke="#FFF3D0" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
+      <path d="M48 40.6 C44.8 38.8 41.6 35.4 40.2 31.6 M48 40.6 C51.2 38.8 54.4 35.4 55.8 31.6" fill="none" stroke="#FFF3D0" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+      <path d="M38.6 30.4 C38.2 26.8 40.6 23.6 43.6 22.6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".68"/>
+      <path d="M57.6 36.4 C59.6 33.8 60.6 30.4 60 27.4" fill="none" stroke="#0E6B56" stroke-width="1.7" stroke-linecap="round" opacity=".55"/>
+    </g>
+  </defs>
+
+  <!-- medallion -->
+  <circle cx="48" cy="48" r="45" fill="#05030B" opacity=".55"/>
+  <circle cx="48" cy="48" r="41.5" fill="url(#field)"/>
+  <circle cx="48" cy="48" r="41.5" fill="url(#tone)"/>
+  <circle cx="48" cy="48" r="37.6" fill="none" stroke="#FFE6A9" stroke-opacity=".28" stroke-width="1.1"/>
+  <circle cx="48" cy="48" r="41.3" fill="none" stroke="url(#rim)" stroke-width="3"/>
+  <g fill="#FFF3D0">
+    <circle cx="48" cy="6.7" r="1.35"/><circle cx="68.65" cy="12.23" r="1.35"/><circle cx="83.77" cy="27.35" r="1.35"/>
+    <circle cx="89.3" cy="48" r="1.35"/><circle cx="83.77" cy="68.65" r="1.35"/><circle cx="68.65" cy="83.77" r="1.35"/>
+    <circle cx="48" cy="89.3" r="1.35"/><circle cx="27.35" cy="83.77" r="1.35"/><circle cx="12.23" cy="68.65" r="1.35"/>
+    <circle cx="6.7" cy="48" r="1.35"/><circle cx="12.23" cy="27.35" r="1.35"/><circle cx="27.35" cy="12.23" r="1.35"/>
+  </g>
+
+  <!-- emerald aura -->
+  <circle cx="48" cy="52" r="34" fill="url(#halo)"/>
+
+  <!-- top bail ring + clasp -->
+  <circle cx="48" cy="14.2" r="4.3" fill="none" stroke="#1E2A20" stroke-width="4.8"/>
+  <circle cx="48" cy="14.2" r="4.3" fill="none" stroke="url(#gold)" stroke-width="2.4"/>
+  <circle cx="46.6" cy="12.2" r=".9" fill="#FFF8E0"/>
+
+  <!-- four-leaf clover -->
+  <use href="#leaf"/>
+  <use href="#leaf" transform="rotate(90 48 50)"/>
+  <use href="#leaf" transform="rotate(180 48 50)"/>
+  <use href="#leaf" transform="rotate(270 48 50)"/>
+
+  <!-- stem + charm drop -->
+  <path d="M48 77.6 V82.2" stroke="#1A2A22" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M48 77.6 V82.2" stroke="url(#gold)" stroke-width="2.4" stroke-linecap="round"/>
+  <use href="#spark" transform="translate(48 83) scale(.56)" fill="url(#gold)" stroke="#2A1408" stroke-width="1"/>
+
+  <!-- centre jewel setting -->
+  <circle cx="48" cy="50" r="7.6" fill="url(#gold)" stroke="#2A1408" stroke-width="2.2"/>
+  <circle cx="48" cy="50" r="5.9" fill="none" stroke="#A26B30" stroke-width="1.1"/>
+  <circle cx="48" cy="50" r="4.7" fill="url(#ruby)" stroke="#FFE6A9" stroke-width="1"/>
+  <ellipse cx="46.6" cy="48.4" rx="1.7" ry="1.1" transform="rotate(-30 46.6 48.4)" fill="#FFF8E0" opacity=".95"/>
+  <circle cx="49.6" cy="51.8" r=".8" fill="#FFB0A0" opacity=".8"/>
+  <!-- seam studs -->
+  <g fill="#FFE6A9" stroke="#2A1408" stroke-width=".7">
+    <circle cx="41.8" cy="43.8" r="1.35"/><circle cx="54.2" cy="43.8" r="1.35"/>
+    <circle cx="41.8" cy="56.2" r="1.35"/><circle cx="54.2" cy="56.2" r="1.35"/>
+  </g>
+
+  <!-- clasp bead -->
+  <circle cx="48" cy="20.2" r="3.2" fill="url(#gold)" stroke="#2A1408" stroke-width="1.8"/>
+  <circle cx="48" cy="20.2" r="1.4" fill="url(#ruby)"/>
+  <circle cx="47.3" cy="19.5" r=".5" fill="#FFF8E0"/>
+
+  <!-- sparkles -->
+  <g fill="#FFF8E6">
+    <use href="#spark" transform="translate(23.4 29.6) scale(.7)"/>
+    <use href="#spark" transform="translate(72.6 70) scale(.62)"/>
+    <use href="#spark" transform="translate(76.6 31.6) scale(.5)"/>
+    <circle cx="20.6" cy="65" r="1.15"/>
+    <circle cx="67.4" cy="18.6" r="1.05"/>
+    <circle cx="79.4" cy="58.6" r=".95"/>
+    <circle cx="21.4" cy="19.4" r=".95"/>
+  </g>
+</svg>

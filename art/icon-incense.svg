@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="招财香火">
+  <title>招财香火</title>
+  <defs>
+    <radialGradient id="field" cx="42%" cy="32%" r="80%">
+      <stop offset="0" stop-color="#382C58"/>
+      <stop offset=".45" stop-color="#1D1834"/>
+      <stop offset="1" stop-color="#080512"/>
+    </radialGradient>
+    <radialGradient id="tone" cx="50%" cy="46%" r="56%">
+      <stop offset="0" stop-color="#FFC46E" stop-opacity=".42"/>
+      <stop offset=".55" stop-color="#E09A3E" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#E09A3E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="smokeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#6FE3D2" stop-opacity=".34"/>
+      <stop offset=".6" stop-color="#2FA99C" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#2FA99C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1=".1" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#FFF6D8"/>
+      <stop offset=".28" stop-color="#FFE6A9"/>
+      <stop offset=".55" stop-color="#E9BC6C"/>
+      <stop offset=".82" stop-color="#B47A38"/>
+      <stop offset="1" stop-color="#7E5027"/>
+    </linearGradient>
+    <linearGradient id="gold" x1=".08" y1="0" x2=".92" y2="1">
+      <stop offset="0" stop-color="#FFF8E0"/>
+      <stop offset=".32" stop-color="#FFE6A9"/>
+      <stop offset=".66" stop-color="#E9BC6C"/>
+      <stop offset=".86" stop-color="#C88C43"/>
+      <stop offset="1" stop-color="#A26B30"/>
+    </linearGradient>
+    <linearGradient id="bowlG" x1=".14" y1="0" x2=".86" y2="1">
+      <stop offset="0" stop-color="#FFF6D8"/>
+      <stop offset=".26" stop-color="#FFE6A9"/>
+      <stop offset=".52" stop-color="#E9BC6C"/>
+      <stop offset=".76" stop-color="#C88C43"/>
+      <stop offset="1" stop-color="#7A4A22"/>
+    </linearGradient>
+    <linearGradient id="smokeG" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#E4FFFB" stop-opacity=".92"/>
+      <stop offset=".38" stop-color="#6FE3D2" stop-opacity=".8"/>
+      <stop offset=".76" stop-color="#2FA99C" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#1C7E7A" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="stickG" gradientUnits="userSpaceOnUse" x1="38" y1="0" x2="58" y2="0">
+      <stop offset="0" stop-color="#FF8A70"/>
+      <stop offset=".5" stop-color="#E0524C"/>
+      <stop offset="1" stop-color="#9E243C"/>
+    </linearGradient>
+    <radialGradient id="emberG" cx="42%" cy="36%" r="72%">
+      <stop offset="0" stop-color="#FFFBE8"/>
+      <stop offset=".36" stop-color="#FFD27A"/>
+      <stop offset=".72" stop-color="#FF8A70"/>
+      <stop offset="1" stop-color="#E0524C"/>
+    </radialGradient>
+    <radialGradient id="ruby" cx="35%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#FFD2BE"/>
+      <stop offset=".42" stop-color="#E0524C"/>
+      <stop offset="1" stop-color="#8E2436"/>
+    </radialGradient>
+    <radialGradient id="tealG" cx="35%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#E4FFFB"/>
+      <stop offset=".5" stop-color="#6FE3D2"/>
+      <stop offset="1" stop-color="#1C7E7A"/>
+    </radialGradient>
+    <path id="spark" d="M0 -4 L1.15 -1.15 L4 0 L1.15 1.15 L0 4 L-1.15 1.15 L-4 0 L-1.15 -1.15 Z"/>
+    <path id="wisp" d="M-4 0 C-6 -8 -3 -15 2 -18 C6 -20.4 10 -18.6 10.4 -15 C10.8 -12 8 -10 5.4 -10.8 C4 -11.2 3.4 -12.6 4 -14 C2.8 -12.6 2.2 -10 2.6 -7.6 C3.2 -4.6 4.2 -2 4 0 Z"/>
+  </defs>
+
+  <!-- medallion -->
+  <circle cx="48" cy="48" r="45" fill="#05030B" opacity=".55"/>
+  <circle cx="48" cy="48" r="41.5" fill="url(#field)"/>
+  <circle cx="48" cy="48" r="41.5" fill="url(#tone)"/>
+  <circle cx="48" cy="48" r="37.6" fill="none" stroke="#FFE6A9" stroke-opacity=".28" stroke-width="1.1"/>
+  <circle cx="48" cy="48" r="41.3" fill="none" stroke="url(#rim)" stroke-width="3"/>
+  <g fill="#FFF3D0">
+    <circle cx="48" cy="6.7" r="1.35"/><circle cx="68.65" cy="12.23" r="1.35"/><circle cx="83.77" cy="27.35" r="1.35"/>
+    <circle cx="89.3" cy="48" r="1.35"/><circle cx="83.77" cy="68.65" r="1.35"/><circle cx="68.65" cy="83.77" r="1.35"/>
+    <circle cx="48" cy="89.3" r="1.35"/><circle cx="27.35" cy="83.77" r="1.35"/><circle cx="12.23" cy="68.65" r="1.35"/>
+    <circle cx="6.7" cy="48" r="1.35"/><circle cx="12.23" cy="27.35" r="1.35"/><circle cx="27.35" cy="12.23" r="1.35"/>
+  </g>
+
+  <!-- incense smoke -->
+  <circle cx="48" cy="27" r="24" fill="url(#smokeGlow)"/>
+  <g>
+    <use href="#wisp" transform="translate(39.4 36.6) scale(-.92 .92)" fill="url(#smokeG)"/>
+    <use href="#wisp" transform="translate(48 36.4) rotate(4) scale(1.04)" fill="url(#smokeG)"/>
+    <use href="#wisp" transform="translate(55.8 36.6) rotate(12) scale(.86)" fill="url(#smokeG)"/>
+  </g>
+  <!-- smoke curls highlights -->
+  <g fill="none" stroke="#D8FFFA" stroke-linecap="round" opacity=".55">
+    <path d="M37.6 32.2 C36.4 27.4 37.8 23 41 20.4" stroke-width="1.3"/>
+    <path d="M48.4 32 C48.2 27 50.2 22.8 54 20.4" stroke-width="1.4"/>
+    <path d="M58 32.6 C58.8 28.6 60.4 25.4 63 23.4" stroke-width="1.2"/>
+  </g>
+  <!-- floating smoke motes -->
+  <g fill="#B8FFF4">
+    <circle cx="32.4" cy="26.6" r="1.05" opacity=".8"/>
+    <circle cx="65.6" cy="17.6" r=".95" opacity=".8"/>
+    <circle cx="47.2" cy="13.6" r="1.1" opacity=".7"/>
+    <circle cx="55.6" cy="20.6" r=".8" opacity=".7"/>
+    <circle cx="26.6" cy="31.4" r=".8" opacity=".6"/>
+  </g>
+
+  <!-- incense sticks -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M41.6 57.2 L39.8 36.4" stroke="#2A0E18" stroke-width="5"/>
+    <path d="M48 57.2 L48 34.2" stroke="#2A0E18" stroke-width="5"/>
+    <path d="M54.4 57.2 L56.4 36.4" stroke="#2A0E18" stroke-width="4.6"/>
+    <path d="M41.6 57.2 L39.8 36.4" stroke="url(#stickG)" stroke-width="2.9"/>
+    <path d="M48 57.2 L48 34.2" stroke="url(#stickG)" stroke-width="2.9"/>
+    <path d="M54.4 57.2 L56.4 36.4" stroke="url(#stickG)" stroke-width="2.9"/>
+  </g>
+  <!-- embers -->
+  <circle cx="39.8" cy="35.4" r="5.6" fill="#FFD27A" opacity=".28"/>
+  <circle cx="48" cy="33.2" r="6" fill="#FFD27A" opacity=".3"/>
+  <circle cx="56.6" cy="35.4" r="5.6" fill="#FFD27A" opacity=".28"/>
+  <circle cx="39.8" cy="35.6" r="2.5" fill="url(#emberG)" stroke="#7A2A1A" stroke-width=".8"/>
+  <circle cx="48" cy="33.4" r="2.7" fill="url(#emberG)" stroke="#7A2A1A" stroke-width=".8"/>
+  <circle cx="56.6" cy="35.6" r="2.5" fill="url(#emberG)" stroke="#7A2A1A" stroke-width=".8"/>
+  <circle cx="39.2" cy="34.8" r=".7" fill="#FFFBE8"/>
+  <circle cx="47.4" cy="32.6" r=".75" fill="#FFFBE8"/>
+  <circle cx="56" cy="34.8" r=".7" fill="#FFFBE8"/>
+
+  <!-- censer: side handles -->
+  <circle cx="22.8" cy="57.4" r="4.2" fill="none" stroke="#2A1408" stroke-width="5"/>
+  <circle cx="22.8" cy="57.4" r="4.2" fill="none" stroke="url(#gold)" stroke-width="2.8"/>
+  <circle cx="73.2" cy="57.4" r="4.2" fill="none" stroke="#2A1408" stroke-width="5"/>
+  <circle cx="73.2" cy="57.4" r="4.2" fill="none" stroke="url(#gold)" stroke-width="2.8"/>
+
+  <!-- censer: bowl, feet, rim -->
+  <path d="M34.8 75.4 C33.2 78.4 33.4 80.6 35.8 81.8 L40.6 80.8 C39 79.6 38.8 77.8 39.8 75.8 Z" fill="url(#gold)" stroke="#2A1408" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M61.2 75.4 C62.8 78.4 62.6 80.6 60.2 81.8 L55.4 80.8 C57 79.6 57.2 77.8 56.2 75.8 Z" fill="url(#gold)" stroke="#2A1408" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M44 77.6 C43.6 80.2 44.4 82 46 82.9 L50 82.9 C51.6 82 52.4 80.2 52 77.6 Z" fill="url(#gold)" stroke="#2A1408" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M27.6 60 C28.4 68 33.6 74.4 41 76.4 C45.4 77.4 50.6 77.4 55 76.4 C62.4 74.4 67.6 68 68.4 60 Z" fill="url(#bowlG)" stroke="#2A1408" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M31.4 64.6 C33.8 69.4 37.8 72.6 42.4 74.2" fill="none" stroke="#FFF8E0" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>
+  <path d="M64.6 64.6 C62.2 69.4 58.2 72.6 53.6 74.2" fill="none" stroke="#8A5A2B" stroke-width="1.7" stroke-linecap="round" opacity=".6"/>
+  <path d="M60.4 63.4 C62 67.4 62.6 71.4 62 75" fill="none" stroke="#FFF8E0" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
+
+  <!-- bowl coin emblem -->
+  <circle cx="48" cy="68.4" r="5.7" fill="url(#gold)" stroke="#2A1408" stroke-width="1.8"/>
+  <circle cx="48" cy="68.4" r="4.4" fill="none" stroke="#A26B30" stroke-width="1.1"/>
+  <rect x="46.4" y="66.8" width="3.2" height="3.2" fill="#5A1026" stroke="#FFE6A9" stroke-width=".8"/>
+  <path d="M43.8 66.2 C44.8 64.8 46.4 64.2 48 64.2" fill="none" stroke="#FFF8E0" stroke-width="1.3" stroke-linecap="round" opacity=".9"/>
+
+  <!-- censer rim -->
+  <rect x="25.6" y="57.4" width="44.8" height="5.8" rx="2.9" fill="url(#gold)" stroke="#2A1408" stroke-width="2.5"/>
+  <path d="M29.6 59.4 H66.4" stroke="#FFF8E0" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
+  <path d="M29.6 61.6 H66.4" stroke="#8A5A2B" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+  <!-- rim gems -->
+  <circle cx="36.2" cy="60.4" r="1.9" fill="url(#goldDeep)" stroke="#2A1408" stroke-width="1"/>
+  <circle cx="36.2" cy="60.4" r="1.1" fill="url(#tealG)"/>
+  <circle cx="48" cy="60.4" r="2.1" fill="url(#goldDeep)" stroke="#2A1408" stroke-width="1"/>
+  <circle cx="48" cy="60.4" r="1.25" fill="url(#ruby)"/>
+  <circle cx="59.8" cy="60.4" r="1.9" fill="url(#goldDeep)" stroke="#2A1408" stroke-width="1"/>
+  <circle cx="59.8" cy="60.4" r="1.1" fill="url(#tealG)"/>
+
+  <!-- sparkles -->
+  <g fill="#FFF8E6">
+    <use href="#spark" transform="translate(20.4 35.6) scale(.68)"/>
+    <use href="#spark" transform="translate(76.4 49.4) scale(.6)"/>
+    <use href="#spark" transform="translate(79.6 65.4) scale(.46)"/>
+    <circle cx="24.6" cy="24.4" r="1.15"/>
+    <circle cx="74.6" cy="30.4" r="1.05"/>
+    <circle cx="16.4" cy="48.4" r=".95"/>
+    <circle cx="84" cy="55.6" r=".9"/>
+  </g>
+</svg>
