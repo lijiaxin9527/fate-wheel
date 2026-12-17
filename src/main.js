@@ -1,13 +1,6 @@
 // 《命运轮盘：百万召唤》入口：装配引擎、轮盘、粒子、音效、UI 与存档。
 // 所有关键 DOM 钩子见 docs/CONTRACT.md；调试接口挂在 window.__FATE__。
 
-import '@fontsource/zcool-xiaowei/400.css';
-import '@fontsource/cinzel/500.css';
-import '@fontsource/cinzel/600.css';
-import '@fontsource/cinzel/700.css';
-import '@fontsource/noto-sans-sc/400.css';
-import '@fontsource/noto-sans-sc/500.css';
-import '@fontsource/noto-sans-sc/700.css';
 import './style.css';
 
 import {

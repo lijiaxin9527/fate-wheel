@@ -1,3 +1,34 @@
+/* -------------------------------------------------------------------------
+   自托管字体（按本作用字子集化，3 个 woff2；不依赖在线字体 CDN）
+   授权：SIL Open Font License 1.1，全文见 docs/licenses/
+   - ZCOOL XiaoWei：标题 / 展示字（缺省符号回退到 Noto/衬线）
+   - Cinzel：拉丁 / 数字（可变字重 400–900）
+   - Noto Sans SC：中文正文 / UI（可变字重 100–900）
+   ------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'ZCOOL XiaoWei';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/zcool-xiaowei-subset.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('./assets/fonts/cinzel-subset.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./assets/fonts/noto-sans-sc-subset.woff2') format('woff2');
+}
+
 /* =========================================================================
    命运轮盘：百万召唤 — 视觉系统
    暗夜嘉年华 · 秘仪赌场：墨黑、酒红、古董金、青绿与紫罗兰
@@ -29,8 +60,8 @@
   --line-soft: rgba(244, 206, 134, 0.11);
   --line-strong: rgba(244, 206, 134, 0.42);
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-  --font-display: 'ZCOOL XiaoWei', 'Noto Serif SC', 'Songti SC', 'STSong', serif;
-  --font-body: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', sans-serif;
+  --font-display: 'ZCOOL XiaoWei', 'Noto Serif SC', 'Noto Serif CJK SC', 'Songti SC', 'STSong', serif;
+  --font-body: 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', sans-serif;
   --font-num: 'Cinzel', 'Times New Roman', Georgia, serif;
   --radius: 18px;
   --wheel-size: min(48vh, 40vw, 450px);

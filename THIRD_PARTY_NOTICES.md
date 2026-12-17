@@ -8,7 +8,7 @@
 | Cinzel | 拉丁标题 / 数字 | SIL Open Font License 1.1 | `@fontsource/cinzel` |
 | Noto Sans SC | 中文正文 / UI | SIL Open Font License 1.1 | `@fontsource/noto-sans-sc` |
 
-字体文件经 `@fontsource` 打包进 `dist/assets/`（按 unicode-range 分片），仅用于界面排版。SIL OFL 1.1 全文与各字体版权信息见对应 npm 包内的 `LICENSE` 文件：
+字体文件已按本游戏实际用字做**子集化**（仅保留界面所需字符），转换为 woff2 后自托管于 `src/assets/fonts/`，仅用于界面排版；未修改字形设计。SIL OFL 1.1 全文见 `docs/licenses/`（`zcool-xiaowei-OFL.txt`、`cinzel-OFL.txt`、`noto-sans-sc-OFL.txt`），版权信息如下：
 
 - https://github.com/google/fonts/tree/main/ofl/zcoolxiaowei
 - https://github.com/google/fonts/tree/main/ofl/cinzel

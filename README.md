@@ -167,7 +167,7 @@
 **暗夜嘉年华 · 秘仪赌场**：墨黑靛蓝底、酒红帷幕、古董金线、青绿/紫罗兰/玫瑰宝石色；手绘 SVG 图标 + Canvas 轮盘（黄铜轮缘、跑马灯、星芒、纹章中心）+ 全屏粒子（金币雨、彩纸、火花、爆仓烟雾）。没有外部图片素材。
 
 - **图标 / 纹章**：15 个手写 SVG（`public/art/`），统一「镀金护符徽章」家族；`crest.svg` 同时用于标题主视觉与轮盘轮毂。
-- **字体**：中文标题 `ZCOOL XiaoWei`、拉丁/数字 `Cinzel`、正文 `Noto Sans SC`（经 `@fontsource` 本地打包，不依赖在线字体 CDN）。
+- **字体**：中文标题 `ZCOOL XiaoWei`、拉丁/数字 `Cinzel`、正文 `Noto Sans SC`；按本作实际用字子集化后自托管为 3 个 woff2（合计约 420 KB，首屏仅 3 个字体请求），不依赖在线字体 CDN。
 - **声音**：全部由 WebAudio **实时合成**——没有外部音频文件。22 个音效（转盘拨片、金币、召唤、开奖、押注、收下、爆仓、大奖、里程碑、胜利号角等）+ 一段无缝循环的暗夜嘉年华圆舞曲（3/4 拍、音乐盒/低音/轻打击/铺底）。首次用户手势前不会创建/播放音频。
 - **动效**：轮盘缓出旋转 + 逐格拨片、指针弹跳、落点高亮、金币/彩纸/烟雾、漂浮金额、屏幕轻震/大震、卡面召唤脉冲、大奖池呼吸、胜利礼花与旋转光芒。
 - **可访问性**：对比度按 WCAG 检查（正文奶油/酒红、金色按钮深字等）；图标按钮有 `aria-label`；目标条为 `role="progressbar"`；结果通过 `aria-live` 播报；弹层 `role="dialog"`、焦点进入并循环；色觉友好（吉/凶同时用文字、图标与明暗区分）。
@@ -179,7 +179,7 @@
 - **Vite 7 + 原生 ES Modules + Canvas 2D + Web Audio API**（无 React/Vue/Phaser；增量游戏 UI 用原生 DOM 更快、更轻、更好控）。
 - 逻辑与渲染分离：`src/engine.js` 是纯状态机（无 DOM），`src/rules.js` 是共享派生公式；`tools/sim.mjs` 直接驱动同一个引擎，因此模拟与线上规则一致。
 - 存档使用 `localStorage` + 版本号/校验/恢复决策态；音效/音乐/减少动效/自动转盘状态随存档保留。
-- 静态构建（`dist/`，约 24 MB，主要体积是中文/拉丁字体子集），完全客户端运行，无后端。
+- 静态构建（`dist/`，约 0.9 MB：JS 约 126 KB、CSS 约 88 KB、3 个字体子集约 436 KB、15 个 SVG 约 145 KB），完全客户端运行，无后端。字体按用字子集化自托管，首屏只发 3 个 woff2。
 - 资源全部使用相对路径，适配 GitHub Pages 项目页子路径。
 
 ```
@@ -194,6 +194,7 @@ fate-wheel/
 │   ├── fx.js                # 全屏粒子（金币/彩纸/火花/烟雾/光环/浮尘）
 │   ├── audio.js             # WebAudio 合成音效 + 圆舞曲（audio）
 │   ├── art.js               # SVG 图标预加载与回退
+│   ├── assets/fonts/        # 3 个按用字子集化的 woff2（ZCOOL/Cinzel/Noto）
 │   └── style.css            # 视觉系统、响应式、动效、减少动效
 ├── public/art/              # 15 个 SVG 图标/纹章/边角/站点图标（artist）
 ├── tools/
@@ -209,6 +210,7 @@ fate-wheel/
 │   ├── AUDIO.md             # 音频架构/配方/响度/测试
 │   ├── ART.md               # 美术资产说明/调色/预览
 │   ├── CONTRACT.md          # DOM 钩子、调试 API、音效与美术契约
+│   ├── licenses/            # 三款字体的 SIL OFL 1.1 授权全文
 │   └── ART_BRIEF.md / AUDIO_CONTRACT.md
 └── README.md
 ```
@@ -277,7 +279,7 @@ node tools/smoke.mjs http://127.0.0.1:5173/
 - **手绘 SVG 美术**：artist — `public/art/**`、`tools/art-preview.html`、`docs/ART.md`
 - **WebAudio 音效与圆舞曲**：audio — `src/audio.js`、`tools/audio-test.*`、`docs/AUDIO.md`
 - **E2E / 响应式 / 可访问性 QA**：qa — `tools/smoke.mjs`、`shots/**`、`docs/QA.md`
-- **字体**：`ZCOOL XiaoWei`、`Cinzel`、`Noto Sans SC`，经 `@fontsource` 打包；遵循各自 SIL Open Font License。
+- **字体**：`ZCOOL XiaoWei`、`Cinzel`、`Noto Sans SC`，按本作用字子集化后自托管；遵循 SIL Open Font License（全文见 `docs/licenses/`）。
 - **灵感**：感谢「翻倍召唤师」的转盘 + 翻倍赌局带来的核心启发；本作规则、美术、文案、音乐与代码均为原创实现。
 
 > 午夜嘉年华 · 第 13 号摊位 —— 今晚，愿命运欠你一个名字。
