@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>命运轮盘：百万召唤 · 美术资源预览</title>
+<style>
+  :root{
+    --night:#08050F; --deep:#17102A; --wine:#451327; --wine2:#7C1F3D;
+    --gold:#D9A85A; --gold-hi:#FFE6A9; --cream:#F6EAD3; --coral:#E0524C;
+    --teal:#6FE3D2; --violet:#B18CFF; --rose:#FF9DB5; --steel:#A9B8FF;
+    --bg-a:#0B0715; --bg-b:#451327;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--night)}
+  body{
+    margin:0; color:var(--cream); font-family:"Noto Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+    background:
+      radial-gradient(900px 520px at 12% -8%, rgba(124,31,61,.42), transparent 68%),
+      radial-gradient(760px 520px at 92% 2%, rgba(76,49,160,.30), transparent 70%),
+      linear-gradient(180deg,#0B0715 0%, #08050F 46%, #0A0614 100%);
+    min-height:100vh; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1440px; margin:0 auto; padding:38px 28px 70px}
+
+  /* ---------- header ---------- */
+  .mast{display:flex; align-items:center; gap:22px; padding-bottom:24px; margin-bottom:28px; border-bottom:1px solid rgba(255,230,169,.14); position:relative}
+  .mast::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px; background:linear-gradient(90deg, transparent, rgba(255,230,169,.55), transparent)}
+  .mast img{width:76px; height:76px; flex:none; filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+  .mast .eyebrow{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; font-size:11px; letter-spacing:.34em; color:var(--gold); text-transform:uppercase; margin:0 0 6px}
+  .mast h1{margin:0; font-size:clamp(24px,3vw,38px); font-weight:700; letter-spacing:.06em; color:var(--gold-hi); line-height:1.15}
+  .mast p.sub{margin:7px 0 0; color:#B9A9C4; font-size:13.5px; line-height:1.6}
+  .mast p.sub b{color:var(--cream); font-weight:600}
+  .mast .stats{margin-left:auto; text-align:right; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:11px; color:#8E7FA4; line-height:1.8; flex:none}
+  .mast .stats b{color:var(--gold-hi); font-weight:600}
+
+  /* ---------- hero ---------- */
+  .hero{
+    display:grid; grid-template-columns:minmax(280px, 1.15fr) minmax(260px, 1fr); gap:18px; margin-bottom:30px;
+  }
+  .stage{
+    position:relative; border-radius:18px; padding:22px 26px 18px;
+    background:radial-gradient(520px 360px at 50% 42%, #231638 0%, #100A1C 55%, #08050F 100%);
+    border:1px solid rgba(255,230,169,.16);
+    box-shadow:0 24px 60px rgba(0,0,0,.45), inset 0 0 80px rgba(69,19,39,.35);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:300px;
+  }
+  .stage::before,.stage::after{content:""; position:absolute; width:26px; height:26px; border-color:rgba(255,230,169,.55); border-style:solid; pointer-events:none}
+  .stage::before{left:12px; top:12px; border-width:1px 0 0 1px; border-top-left-radius:8px}
+  .stage::after{right:12px; bottom:12px; border-width:0 1px 1px 0; border-bottom-right-radius:8px}
+  .stage .title-mock{display:flex; flex-direction:column; align-items:center; gap:4px}
+  .stage .title-mock img{width:234px; height:234px; filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+  .stage .kicker{font-family:Georgia,serif; letter-spacing:.34em; font-size:11px; color:var(--gold); margin-top:2px}
+  .stage .seg{width:120px; height:1px; margin:7px 0 5px; background:linear-gradient(90deg,transparent,var(--gold),transparent); opacity:.7}
+  .stage .cn-title{font-size:26px; letter-spacing:.24em; color:var(--gold-hi); text-shadow:0 2px 14px rgba(255,200,110,.3)}
+  .stage .cn-title small{font-size:13px; letter-spacing:.3em; color:var(--cream); opacity:.85; margin-left:10px}
+  .cap{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:10.5px; color:#9A8AAC; letter-spacing:.06em; margin-top:12px; text-align:center; line-height:1.7}
+  .cap b{color:var(--gold-hi); font-weight:600}
+
+  .side{display:flex; flex-direction:column; gap:14px; min-width:0}
+  .hub-card{
+    border-radius:18px; padding:16px 20px; display:flex; align-items:center; gap:20px;
+    background:linear-gradient(135deg, rgba(69,19,39,.72), rgba(23,16,42,.9));
+    border:1px solid rgba(255,230,169,.16);
+  }
+  .hub-mock{width:136px; height:136px; flex:none; border-radius:50%; display:flex; align-items:center; justify-content:center; position:relative;
+    background:
+      radial-gradient(circle at 32% 26%, #4A2A46 0%, #2A1430 40%, #150D22 74%, #0A0614 100%);
+    box-shadow:0 0 0 3px #7E5027, 0 0 0 5px #D9A85A, 0 0 0 7px #3A200E, 0 10px 30px rgba(0,0,0,.6), inset 0 0 26px rgba(0,0,0,.7);
+  }
+  .hub-mock::before{content:""; position:absolute; inset:-15px; border-radius:50%; border:1px dashed rgba(255,230,169,.28); pointer-events:none}
+  .hub-mock img{width:86px; height:86px; display:block; filter:drop-shadow(0 2px 8px rgba(0,0,0,.7))}
+  .hub-copy h4{margin:0 0 6px; color:var(--gold-hi); font-size:15.5px; letter-spacing:.08em}
+  .hub-copy p{margin:0 0 8px; color:#B9A9C4; font-size:12.5px; line-height:1.65}
+  .hub-copy code{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:11px; color:var(--gold); background:rgba(255,230,169,.08); padding:1px 6px; border-radius:5px}
+  .fav-card{border-radius:18px; padding:14px 20px; display:flex; align-items:center; gap:20px; background:rgba(18,12,32,.82); border:1px solid rgba(255,230,169,.14)}
+  .fav-row{display:flex; align-items:flex-end; gap:16px}
+  .fav-row figure{margin:0; text-align:center}
+  .fav-row figcaption{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:10px; color:#8E7FA4; margin-top:6px}
+  .fav-row .fav-64{width:64px; height:64px} .fav-row .fav-32{width:32px; height:32px} .fav-row .fav-16{width:16px; height:16px}
+  .fav-copy h4{margin:0 0 4px; color:var(--gold-hi); font-size:15.5px; letter-spacing:.08em}
+  .fav-copy p{margin:0; color:#B9A9C4; font-size:12.5px; line-height:1.65}
+
+  /* ---------- sections ---------- */
+  section.block{margin-top:38px}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin:0 0 14px; padding-bottom:10px; border-bottom:1px solid rgba(255,230,169,.13)}
+  .sec-head .no{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:11px; color:var(--gold); letter-spacing:.22em}
+  .sec-head h2{margin:0; font-size:20px; letter-spacing:.14em; color:var(--gold-hi); font-weight:600}
+  .sec-head p{margin:0 0 0 auto; color:#8E7FA4; font-size:12px; line-height:1.6; text-align:right}
+
+  .card{border-radius:16px; background:rgba(16,11,29,.72); border:1px solid rgba(255,230,169,.11); padding:16px 18px 18px; margin-bottom:14px; box-shadow:0 10px 26px rgba(0,0,0,.22)}
+  .card > header{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:12px}
+  .card h3{margin:0; font-size:16px; letter-spacing:.08em; color:var(--gold-hi); font-weight:600}
+  .card .file{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:11px; color:var(--gold); background:rgba(255,230,169,.07); border:1px solid rgba(255,230,169,.14); padding:1px 7px; border-radius:6px}
+  .card .note{margin:0; color:#A798B5; font-size:12px; line-height:1.6; flex-basis:100%}
+  .panels{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .panel{position:relative; border-radius:12px; padding:20px 10px 8px; border:1px solid rgba(255,255,255,.06)}
+  .panel.a{background:var(--bg-a)}
+  .panel.b{background:var(--bg-b)}
+  .panel .bgname{position:absolute; top:7px; left:12px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:9.5px; letter-spacing:.14em; color:rgba(246,234,211,.5)}
+  .panel .bgname b{color:rgba(255,230,169,.86); font-weight:600}
+  .sizes{display:grid; grid-template-columns:repeat(4, 1fr); align-items:end; justify-items:center; gap:4px}
+  .cell{display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:7px; min-height:72px; width:100%}
+  .cell img{display:block; flex:none}
+  .cell span{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:9px; color:rgba(246,234,211,.42); letter-spacing:.05em}
+
+  /* 28px stress strip */
+  .strip{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px}
+  .strip .panel{display:flex; align-items:center; justify-content:space-between; gap:6px; padding:26px 16px 14px; min-height:86px}
+  .strip .panel img{display:block}
+  .strip .panel .strip-label{position:absolute; top:7px; left:12px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:9.5px; color:rgba(255,230,169,.7); letter-spacing:.12em}
+
+  /* corner + component mocks */
+  .mocks{display:grid; grid-template-columns:1.15fr 1fr; gap:12px}
+  .mock-card{border-radius:14px; background:rgba(16,11,29,.8); border:1px solid rgba(255,230,169,.12); padding:16px 18px}
+  .mock-card h4{margin:0 0 4px; font-size:13px; color:var(--gold-hi); letter-spacing:.1em}
+  .mock-card p{margin:0 0 12px; color:#9A8AAC; font-size:11.5px; line-height:1.6}
+  .corner-panel{position:relative; border-radius:12px; padding:40px 46px; min-height:190px;
+    background:radial-gradient(420px 260px at 50% 30%, #241638, #120B20 70%, #0A0614);
+    border:1px solid rgba(255,230,169,.16); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; text-align:center; overflow:hidden}
+  .corner-panel .c{position:absolute; width:72px; height:72px; opacity:.95; pointer-events:none}
+  .corner-panel .c.tl{left:4px; top:4px}
+  .corner-panel .c.tr{right:4px; top:4px; transform:scaleX(-1)}
+  .corner-panel .c.bl{left:4px; bottom:4px; transform:scaleY(-1)}
+  .corner-panel .c.br{right:4px; bottom:4px; transform:scale(-1,-1)}
+  .corner-panel .cp-k{font-family:Georgia,serif; letter-spacing:.32em; font-size:10px; color:var(--gold)}
+  .corner-panel .cp-t{font-size:19px; letter-spacing:.18em; color:var(--gold-hi)}
+  .corner-panel .cp-s{font-size:11.5px; color:#B9A9C4; letter-spacing:.08em}
+  .corner-panel .cp-rule{width:74px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); opacity:.7}
+  .divider-note{margin-top:10px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:10px; color:#8E7FA4; line-height:1.7}
+
+  /* footer */
+  footer{margin-top:44px; padding-top:18px; border-top:1px solid rgba(255,230,169,.13); display:flex; flex-wrap:wrap; gap:10px 30px; align-items:flex-start; justify-content:space-between; color:#8E7FA4; font-size:11.5px; line-height:1.8}
+  footer code{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:10.5px; color:var(--gold); background:rgba(255,230,169,.07); border:1px solid rgba(255,230,169,.12); padding:1px 6px; border-radius:5px}
+  footer .legend{display:flex; gap:14px; flex-wrap:wrap}
+  footer .legend i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; vertical-align:-1px}
+
+  @media (max-width:1080px){
+    .hero{grid-template-columns:1fr}
+    .panels{grid-template-columns:1fr}
+    .strip{grid-template-columns:1fr}
+    .mocks{grid-template-columns:1fr}
+    .mast{flex-wrap:wrap}
+    .mast .stats{margin-left:0; text-align:left}
+  }
+  @media (max-width:560px){
+    .wrap{padding:22px 14px 48px}
+    .sizes{grid-template-columns:repeat(4, 1fr)}
+    .cell img{max-width:100%; height:auto}
+    .stage{padding:18px 10px 14px}
+    .stage .title-mock img{width:180px; height:180px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ masthead ============ -->
+  <header class="mast">
+    <img data-art="crest.svg" src="../public/art/crest.svg" alt="命运轮盘纹章">
+    <div>
+      <p class="eyebrow">Fortune's Wheel · Midnight Carnival · Art Pack Preview</p>
+      <h1>命运轮盘：百万召唤 · 美术资源预览</h1>
+      <p class="sub">15 件手写 SVG：<b>轮盘 / 召唤兽 8 图标</b> · <b>摊位升级 4 图标</b> · <b>纹章 crest</b> · <b>角落卷草</b> · <b>favicon</b>。全部透明底、无文字/无外链/无 emoji、无滤镜。</p>
+    </div>
+    <div class="stats">
+      <div>assets <b>15</b> · icons <b>12</b></div>
+      <div>sizes <b>28 / 48 / 96 / 160</b> px</div>
+      <div>bg <b>#0B0715</b> &amp; <b>#451327</b></div>
+    </div>
+  </header>
+
+  <!-- ============ hero: title + hub + favicon ============ -->
+  <section class="hero" aria-label="标题屏与轮盘中心使用预览">
+    <div class="stage">
+      <div class="title-mock">
+        <img data-art="crest.svg" src="../public/art/crest.svg" alt="crest.svg 234px">
+      </div>
+      <div class="kicker">MIDNIGHT CARNIVAL</div>
+      <div class="seg"></div>
+      <div class="cn-title">命运轮盘<small>百万召唤</small></div>
+      <div class="cap">crest.svg · <b>234 px</b>（标题屏尺度）· 透明底，落在任意深色背景上</div>
+    </div>
+    <div class="side">
+      <div class="hub-card">
+        <div class="hub-mock"><img data-art="crest.svg" src="../public/art/crest.svg" alt="crest.svg 86px hub"></div>
+        <div class="hub-copy">
+          <h4>轮盘中心章 · 86 px</h4>
+          <p>整枚 crest 缩到 86 px 时的效果。中心眼盘（约 45 px 直径）+ 金芒 + 紫晶瞳仍可辨；外圈月牙、跑马灯、月桂、铃铛、卷草读作金边花饰。</p>
+          <p><code>crest.svg</code> 400×400；中心眼盘半径约 105/200，可整枚缩放或裁中心盘单独用。</p>
+        </div>
+      </div>
+      <div class="fav-card">
+        <div class="fav-row">
+          <figure><img class="fav-64" data-art="favicon.svg" src="../public/art/favicon.svg" alt="favicon 64"><figcaption>64</figcaption></figure>
+          <figure><img class="fav-32" data-art="favicon.svg" src="../public/art/favicon.svg" alt="favicon 32"><figcaption>32</figcaption></figure>
+          <figure><img class="fav-16" data-art="favicon.svg" src="../public/art/favicon.svg" alt="favicon 16"><figcaption>16</figcaption></figure>
+        </div>
+        <div class="fav-copy">
+          <h4>favicon.svg · 64×64</h4>
+          <p>深底金边圆角徽章 + 金环 + 全视之眼；16 px 仍保留「深底金边 + 亮眼 + 紫瞳」。用于 <code>&lt;link rel="icon"&gt;</code> 与顶栏小标。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 28px strip ============ -->
+  <section class="block" aria-label="28px 压力测试">
+    <div class="sec-head">
+      <span class="no">00 / STRESS</span>
+      <h2>28 px 压力条</h2>
+      <p>全部 12 图标 + crest + favicon + corner 同屏 28 px，检查家族一致性与辨识度</p>
+    </div>
+    <div class="strip">
+      <div class="panel a"><span class="strip-label">ON #0B0715</span><div class="strip-row" data-sizes="28"></div></div>
+      <div class="panel b"><span class="strip-label">ON #451327</span><div class="strip-row" data-sizes="28"></div></div>
+    </div>
+  </section>
+
+  <!-- sections injected by script -->
+  <div id="sections"></div>
+
+  <!-- ============ corner usage mock ============ -->
+  <section class="block" aria-label="角落卷草使用示例">
+    <div class="sec-head">
+      <span class="no">06 / USAGE</span>
+      <h2>角落卷草 · 面板四角示例</h2>
+      <p>ornament-corner.svg 只需在四角分别 rotate / mirror，即可包住面板</p>
+    </div>
+    <div class="mocks">
+      <div class="mock-card">
+        <h4>卷草包角示例</h4>
+        <p>左上为原图；其余三角由同一文件镜像/旋转。透明底、金线为主，适合面板、弹层、塔罗牌背。</p>
+        <div class="corner-panel">
+          <img class="c tl" data-art="ornament-corner.svg" src="../public/art/ornament-corner.svg" alt="">
+          <img class="c tr" data-art="ornament-corner.svg" src="../public/art/ornament-corner.svg" alt="">
+          <img class="c bl" data-art="ornament-corner.svg" src="../public/art/ornament-corner.svg" alt="">
+          <img class="c br" data-art="ornament-corner.svg" src="../public/art/ornament-corner.svg" alt="">
+          <div class="cp-k">LUCKY No. 13</div>
+          <div class="cp-t">今晚，赢够一百万</div>
+          <div class="cp-rule"></div>
+          <div class="cp-s">示例面板 · 仅用于展示卷草包角效果</div>
+        </div>
+      </div>
+      <div class="mock-card">
+        <h4>家族 DNA</h4>
+        <p>所有图标共享同一枚「镀金护符圆章」：深靛圆底 + 金珠描边 + 左上暖金高光 + 右下深色收边；内嵌珠宝色主形。图标主形均为大块面 + 深色粗描边，28 px 时只剩剪影也能认。</p>
+        <p>金色区间 <code>#FFE6A9 → #E9BC6C → #C88C43 → #7A4A22</code>；圆环 41.3 / 96，主形安全区 ≤ r36；crest 400×400、corner 120×120、favicon 64×64，其余全部 96×96。</p>
+        <p class="divider-note">本页为本地预览工具，不随游戏上线；图片均引用 <code>../public/art/*.svg</code>。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <div><b style="color:var(--cream)">打开方式</b>：直接双击本文件；或项目根目录 <code>python3 -m http.server 8080</code> → <code>http://127.0.0.1:8080/tools/art-preview.html</code>；Vite dev 下若 <code>../public/art/</code> 不可用会自动回退到 <code>../art/</code>。</div>
+      <div style="margin-top:6px">本页无外部字体 / 图片 / 脚本依赖（仅系统字体 + <code>public/art/*.svg</code>）。所有资源透明底，唯一深色底是盾章/徽章自身与 <code>favicon.svg</code> 的圆角深底。</div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#0B0715"></i>夜墨 #0B0715</span>
+      <span><i style="background:#451327"></i>酒红 #451327</span>
+      <span><i style="background:#FFE6A9"></i>亮金 #FFE6A9</span>
+      <span><i style="background:#E0524C"></i>珊瑚红 #E0524C</span>
+      <span><i style="background:#6FE3D2"></i>青绿 #6FE3D2</span>
+      <span><i style="background:#B18CFF"></i>紫罗兰 #B18CFF</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- asset manifest ---- */
+  var GROUPS = [
+    {
+      id: "brand", no: "01 / BRAND", title: "纹章与品牌", note: "crest 为主视觉与轮盘中心章；favicon 为站点小标；ornament-corner 可旋转用于四角",
+      items: [
+        { name: "crest.svg", label: "命运轮盘纹章", note: "400×400；中心全视之眼太阳轮（紫晶瞳 + 金芒 + 星芒瞳 + 红宝石冠/垂饰）、外圈 16 颗跑马灯（金/珊瑚/青/紫）、顶部月牙抱星、小丑铃铛、月桂、卷草与红宝石卷轴底座。标题屏 234px / 轮盘中心 86px。" },
+        { name: "favicon.svg", label: "站点图标", note: "64×64；深底圆角徽章 + 金环 + 8 金芒 + 深缝眼（奶白巩膜 / 紫晶虹膜 / 金星瞳），顶部红宝石、底部金色吊坠。" },
+        { name: "ornament-corner.svg", label: "角落卷草纹", note: "120×120 左上角；金色 L 边 + 双卷草臂 + 角花（红宝石/青绿宝珠）+ 对角收尾星。镜像/旋转后可包面板四角。" }
+      ]
+    },
+    {
+      id: "wheel", no: "02 / WHEEL & FAMILIARS", title: "轮盘与召唤兽", note: "轮盘 16 格（金币 / 召唤 / 命运之眼 / 凶格）与召唤阵、结果图标共用；28px 起可辨",
+      items: [
+        { name: "icon-coin.svg", label: "命运金币", note: "厚金币（错位厚度）+ 内圈珠边 + 浮雕八芒星 + 红宝石圆心；暖金主色，28px 最稳。" },
+        { name: "icon-cat.svg", label: "招财猫", note: "琥珀金猫首 + 酒红内耳/项圈 + 眯眼笑 + 红宝石额饰 + 举爪持金币 + 金铃与红飘带。" },
+        { name: "icon-lantern.svg", label: "灯灵", note: "金环金盖提灯 + 青绿发光灯罩 + 黑青大眼笑脸 + 底部金坠红穗；青绿主色、自带辉光。" },
+        { name: "icon-fox.svg", label: "白狐", note: "奶白狐面 + 玫瑰内耳 + 金瞳竖瞳 + 紫罗兰额印/玫瑰面纹 + 六尾玫瑰-紫罗兰尾扇 + 金线胡须。" },
+        { name: "icon-rabbit.svg", label: "发条兔", note: "钢蓝机械兔首 + 黄铜耳箍/额齿轮 + 青绿发光圆眼 + 兔牙 + 右侧黄铜发条钥匙 + 颈下黄铜齿轮。" },
+        { name: "icon-eye.svg", label: "命运之眼", note: "金色太阳芒 + 金框杏眼 + 紫晶虹膜 + 金星瞳孔 + 红宝石中心；顶部金冠红宝石、底部红宝石垂坠与青绿宝珠、四角金翼。最华丽图标。" },
+        { name: "icon-skull.svg", label: "诅咒", note: "紫罗兰尖角兜帽（金珠帽尖）+ 骨白骷髅 + 血红发光眼窝 + 金框红宝石额钻 + 五齿咧嘴 + 血红面纹 + 金耳环。" },
+        { name: "icon-void.svg", label: "空门", note: "冷紫/青倾斜吸积盘 + 黑洞事件视界 + 盘内暗门/旋涡 + 左上金月牙 + 星点与吸入弧线；被吞入的星芒。" }
+      ]
+    },
+    {
+      id: "upgrades", no: "03 / UPGRADES", title: "摊位升级", note: "右侧升级卡：贵宾手环 / 轮盘镀金 / 幸运护符 / 招财香火",
+      items: [
+        { name: "icon-vip.svg", label: "贵宾手环", note: "三峰金冠 + 红丝绒冠胆 + 三颗宝石金冠带（红宝石/青绿宝珠）+ 冠尖珍珠 + 金扣红蝴蝶结与飘带。" },
+        { name: "icon-gild.svg", label: "轮盘镀金", note: "金/酒红八格轮盘（金指针 + 红宝石轴心 + 金钉）+ 右下斜向金箔刷（红木柄/金箍/蘸金刷毛）+ 金色涂抹与金叶片。" },
+        { name: "icon-charm.svg", label: "幸运护符", note: "金环挂扣 + 四叶祖母绿/翡翠心形叶（金脉/高光）+ 金托红宝石花心 + 四角金钉 + 金梗垂星。" },
+        { name: "icon-incense.svg", label: "招财香火", note: "青绿三缕香烟 + 三炷红香（金/珊瑚火头）+ 金香炉（双环耳、三足、铜钱纹、红宝石/青绿宝珠炉沿）。" }
+      ]
+    }
+  ];
+  var SIZES = [28, 48, 96, 160];
+
+  /* ---- base-path fallback for Vite dev (public/ is served at /art/) ---- */
+  window.__artBase = "../public/art/";
+  (function probe(){
+    var im = new Image();
+    im.onerror = function(){
+      window.__artBase = "../art/";
+      document.querySelectorAll("img[data-art]").forEach(function(el){
+        el.src = window.__artBase + el.getAttribute("data-art");
+      });
+    };
+    im.src = "../public/art/crest.svg";
+  })();
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function art(name){ return window.__artBase + name; }
+
+  /* ---- 28px strip ---- */
+  var stripNames = [
+    "icon-coin.svg","icon-cat.svg","icon-lantern.svg","icon-fox.svg","icon-rabbit.svg","icon-eye.svg","icon-skull.svg","icon-void.svg",
+    "icon-vip.svg","icon-gild.svg","icon-charm.svg","icon-incense.svg","crest.svg","favicon.svg","ornament-corner.svg"
+  ];
+  document.querySelectorAll(".strip-row").forEach(function(row){
+    row.style.display = "flex"; row.style.alignItems = "center"; row.style.justifyContent = "space-between"; row.style.gap = "4px"; row.style.width = "100%";
+    row.innerHTML = stripNames.map(function(n){
+      return '<img src="' + art(n) + '" data-art="' + n + '" width="28" height="28" alt="' + esc(n) + '" title="' + esc(n) + '">';
+    }).join("");
+  });
+
+  /* ---- asset cards ---- */
+  function sizeCells(name){
+    return SIZES.map(function(s){
+      return '<div class="cell"><img src="' + art(name) + '" data-art="' + name + '" width="' + s + '" height="' + s + '" alt="' + esc(name) + ' @ ' + s + 'px"><span>' + s + ' px</span></div>';
+    }).join("");
+  }
+  var html = "";
+  GROUPS.forEach(function(g){
+    html += '<section class="block" id="' + g.id + '" aria-label="' + esc(g.title) + '">';
+    html += '<div class="sec-head"><span class="no">' + esc(g.no) + '</span><h2>' + esc(g.title) + '</h2><p>' + esc(g.note) + '</p></div>';
+    g.items.forEach(function(it){
+      html += '<article class="card">';
+      html += '<header><h3>' + esc(it.label) + '</h3><code class="file">' + esc(it.name) + '</code><p class="note">' + esc(it.note) + '</p></header>';
+      html += '<div class="panels">';
+      html += '<div class="panel a"><span class="bgname">ON <b>#0B0715</b> · 夜墨</span><div class="sizes">' + sizeCells(it.name) + '</div></div>';
+      html += '<div class="panel b"><span class="bgname">ON <b>#451327</b> · 酒红</span><div class="sizes">' + sizeCells(it.name) + '</div></div>';
+      html += '</div></article>';
+    });
+    html += '</section>';
+  });
+  document.getElementById("sections").innerHTML = html;
+
+  /* Any late-created images should follow the fallback base too (cards are created after probe result usually resolves; keep safe). */
+  document.addEventListener("error", function(e){
+    var t = e.target;
+    if (t && t.tagName === "IMG" && t.getAttribute("data-art") && !t.dataset.retried){
+      t.dataset.retried = "1";
+      window.__artBase = "../art/";
+      t.src = window.__artBase + t.getAttribute("data-art");
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>

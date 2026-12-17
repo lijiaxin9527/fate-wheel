@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#08050f" />
+    <title>命运轮盘：百万召唤 — 午夜嘉年华的增量赌盘</title>
+    <meta
+      name="description"
+      content="《命运轮盘：百万召唤》是一款以午夜嘉年华大转盘为核心的增量游戏：转动命运、押上彩金再翻倍、唤醒四只召唤兽、升级摊位，今晚累计赢取 1,000,000 金币。虚拟金币，仅供娱乐。"
+    />
+    <link rel="icon" type="image/svg+xml" href="./art/favicon.svg" />
+    <link rel="preload" as="image" href="./art/crest.svg" />
+  </head>
+  <body>
+    <div id="app" data-screen="title">
+      <!-- 全屏粒子 / 金币雨 / 彩纸 -->
+      <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+      <!-- 氛围背景 -->
+      <div class="ambient" aria-hidden="true">
+        <div class="ambient__glow ambient__glow--warm"></div>
+        <div class="ambient__glow ambient__glow--wine"></div>
+        <div class="ambient__glow ambient__glow--teal"></div>
+        <div class="ambient__curtain"></div>
+        <div class="ambient__stars"></div>
+        <div class="ambient__vignette"></div>
+        <div class="ambient__grain"></div>
+        <div class="ambient__frame">
+          <img class="frame-corner frame-corner--tl" src="./art/ornament-corner.svg" alt="" onerror="this.remove()" />
+          <img class="frame-corner frame-corner--tr" src="./art/ornament-corner.svg" alt="" onerror="this.remove()" />
+          <img class="frame-corner frame-corner--bl" src="./art/ornament-corner.svg" alt="" onerror="this.remove()" />
+          <img class="frame-corner frame-corner--br" src="./art/ornament-corner.svg" alt="" onerror="this.remove()" />
+        </div>
+      </div>
+
+      <!-- ===================== 标题屏 ===================== -->
+      <section class="title-screen" id="title-screen" data-testid="title-screen" aria-label="命运轮盘：百万召唤">
+        <div class="title-poster">
+          <div class="title-topline">
+            <span class="title-rule"></span>
+            <span class="title-eyebrow">MIDNIGHT CARNIVAL</span>
+            <span class="title-diamond" aria-hidden="true">✦</span>
+            <span class="title-eyebrow-cn">午夜嘉年华 · 第 13 号摊位</span>
+            <span class="title-rule"></span>
+          </div>
+
+          <div class="title-crest-stage" id="title-crest-stage">
+            <div class="title-crest-glow" aria-hidden="true"></div>
+            <div class="title-crest-ring" aria-hidden="true"></div>
+            <div class="title-crest-fallback" aria-hidden="true">
+              <div class="crest-fallback-orbit crest-fallback-orbit--outer"></div>
+              <div class="crest-fallback-orbit crest-fallback-orbit--inner"></div>
+              <img src="./art/icon-eye.svg" alt="" draggable="false" onerror="this.style.display='none'" />
+              <span class="crest-fallback-star crest-fallback-star--n">✦</span>
+              <span class="crest-fallback-star crest-fallback-star--e">✦</span>
+              <span class="crest-fallback-star crest-fallback-star--s">✦</span>
+              <span class="crest-fallback-star crest-fallback-star--w">✦</span>
+            </div>
+            <img class="title-crest" src="./art/crest.svg" alt="" draggable="false" onerror="this.closest('.title-crest-stage').classList.add('is-fallback'); this.remove();" />
+          </div>
+
+          <div class="title-lockup">
+            <h1 class="title-cn">命运轮盘</h1>
+            <div class="title-sub-row">
+              <span class="title-sub-rule" aria-hidden="true"></span>
+              <span class="title-sub-diamond" aria-hidden="true">◆</span>
+              <span class="title-cn-sub">百万召唤</span>
+              <span class="title-sub-diamond" aria-hidden="true">◆</span>
+              <span class="title-sub-rule" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="title-en">FORTUNE'S WHEEL <i>·</i> A MILLION NIGHT</div>
+
+          <p class="title-story">
+            传说，只要在这张轮盘上赢够一百万，<br class="br-wide" />
+            就能把被命运收走的东西赎回来。
+          </p>
+
+          <div class="title-goal">
+            <span class="title-goal-kicker">今晚目标</span>
+            <span class="title-goal-sep" aria-hidden="true"></span>
+            <span class="title-goal-text">累计赢取 <b>1,000,000</b> 金币</span>
+            <span class="title-goal-coin" aria-hidden="true">✦</span>
+          </div>
+
+          <div class="title-actions">
+            <button class="btn btn-ghost btn-continue" id="btn-continue" data-testid="btn-continue" type="button" hidden>
+              <span class="btn-continue-main">继续上一局</span>
+              <span class="btn-continue-sub" id="continue-sub"></span>
+            </button>
+            <button class="btn btn-primary btn-hero" id="btn-start" data-testid="btn-start" type="button">
+              <span class="btn-shine" aria-hidden="true"></span>
+              <span class="btn-hero-text">
+                <span class="btn-hero-main">入席开赌</span>
+                <span class="btn-hero-sub">ENTER THE WHEEL</span>
+              </span>
+              <span class="btn-hero-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="btn btn-link" id="btn-rules-title" data-testid="btn-rules-title" type="button">先看规则</button>
+          </div>
+
+          <div class="title-steps" aria-label="玩法速览">
+            <div class="title-step">
+              <span class="step-no">壹</span>
+              <span class="step-text"><b>选底注</b> 转动命运</span>
+            </div>
+            <div class="title-step">
+              <span class="step-no">贰</span>
+              <span class="step-text"><b>吉格翻倍</b> 凶格归零</span>
+            </div>
+            <div class="title-step">
+              <span class="step-no">叁</span>
+              <span class="step-text"><b>赢够一百万</b> 收手离场</span>
+            </div>
+          </div>
+
+          <p class="title-foot">虚拟金币 · 仅供娱乐 · 不涉及任何真实货币</p>
+        </div>
+      </section>
+
+      <!-- ===================== 游戏主界面 ===================== -->
+      <main class="game-screen" id="game-screen" data-testid="game-screen" hidden>
+        <header class="topbar" data-testid="topbar">
+          <div class="brand">
+            <img class="brand-mark" src="./art/favicon.svg" alt="" onerror="this.style.display='none'" />
+            <div class="brand-text">
+              <span class="brand-cn">命运轮盘</span>
+              <span class="brand-en">FORTUNE'S WHEEL</span>
+            </div>
+            <span class="brand-venue">第 13 号摊位</span>
+          </div>
+
+          <div class="goal">
+            <div class="goal-top">
+              <span class="goal-left">
+                <span class="goal-rank" id="rank-label">见习赌徒</span>
+                <span class="goal-caption">累计赢取</span>
+              </span>
+              <span class="goal-numbers">
+                <b data-testid="total-won" id="total-won">0</b>
+                <span class="goal-target"> / 1,000,000</span>
+              </span>
+            </div>
+            <div
+              class="goal-bar"
+              data-testid="goal-bar"
+              id="goal-bar"
+              role="progressbar"
+              aria-label="累计赢取进度"
+              aria-valuemin="0"
+              aria-valuemax="1000000"
+              aria-valuenow="0"
+            >
+              <div class="goal-fill" id="goal-fill"></div>
+              <div class="goal-spark" id="goal-spark"></div>
+              <span class="goal-tick" style="left: 25%"></span>
+              <span class="goal-tick" style="left: 50%"></span>
+              <span class="goal-tick" style="left: 75%"></span>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <div class="wallet" title="金币余额">
+              <span class="wallet-icon"><img src="./art/icon-coin.svg" alt="" onerror="this.style.display='none'" /></span>
+              <div class="wallet-text">
+                <span class="wallet-label">金币</span>
+                <strong data-testid="coins" id="coins">100</strong>
+              </div>
+              <span class="wallet-rate" id="wallet-rate" hidden>+0/秒</span>
+            </div>
+            <button class="icon-btn" id="btn-sound" data-testid="btn-sound" type="button" aria-label="音效开关" aria-pressed="true" title="音效：开">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 9.4h3.2L12 5.4v13.2l-4.8-4H4z" />
+                <path class="sound-wave" d="M15.4 9.1a4.2 4.2 0 0 1 0 5.8" />
+                <path class="sound-wave" d="M18 6.6a7.6 7.6 0 0 1 0 10.8" />
+                <path class="sound-slash" d="M4.5 4.5l15 15" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="btn-help" data-testid="btn-help" type="button" aria-label="规则说明" title="规则说明">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9.5 9.2a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.2.9-1.2 1.8" />
+                <circle cx="12" cy="16.7" r="0.9" fill="currentColor" stroke="none" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="btn-settings" data-testid="btn-settings" type="button" aria-label="设置" title="设置">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3.1" />
+                <path d="M19.2 13.4a7.8 7.8 0 0 0 .05-2.8l1.5-1.15-1.8-3.1-1.75.7a7.6 7.6 0 0 0-2.4-1.4L14.6 3.8h-3.9l-.2 1.85a7.6 7.6 0 0 0-2.4 1.4l-1.75-.7-1.8 3.1 1.5 1.15a7.8 7.8 0 0 0 .05 2.8l-1.55 1.2 1.8 3.1 1.8-.7a7.6 7.6 0 0 0 2.35 1.35l.2 1.85h3.9l.2-1.85a7.6 7.6 0 0 0 2.35-1.35l1.8.7 1.8-3.1z" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="game-grid">
+          <!-- 左栏：召唤阵 + 手记 -->
+          <aside class="panel roster-panel" aria-label="召唤阵">
+            <div class="panel-head">
+              <div class="panel-title-wrap">
+                <span class="panel-kicker">FAMILIARS</span>
+                <h2 class="panel-title">召唤阵</h2>
+              </div>
+              <span class="panel-note">转到召唤格 · 唤醒升级</span>
+            </div>
+            <div class="roster-list" id="roster-list"></div>
+            <div class="tip-card" id="tip-card">
+              <span class="tip-mark" aria-hidden="true">✦</span>
+              <div class="tip-body">
+                <span class="tip-title">摊主耳语</span>
+                <p id="roster-tip">押上彩金再转：吉格翻倍、凶格归零；连翻 4 次封顶自动收下。</p>
+              </div>
+            </div>
+            <div class="ledger" id="ledger">
+              <div class="ledger-head">
+                <span>今夜手记</span>
+                <span class="ledger-orn" aria-hidden="true">✦ ✦ ✦</span>
+              </div>
+              <div class="ledger-grid">
+                <div class="ledger-cell"><span>已转</span><b id="stat-spins">0</b></div>
+                <div class="ledger-cell"><span>最高彩金</span><b id="stat-biggest">0</b></div>
+                <div class="ledger-cell"><span>连翻纪录</span><b id="stat-streak">0</b></div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- 中央：轮盘与操作 -->
+          <section class="stage" aria-label="命运轮盘">
+            <div class="stage-head">
+              <div class="mode-pill" id="mode-pill" data-phase="idle">
+                <span class="mode-dot" aria-hidden="true"></span>
+                <span class="mode-label" data-testid="phase-label" id="phase-label">等待转动</span>
+                <span class="mode-divider" aria-hidden="true">✦</span>
+                <span class="mode-sub" id="mode-sub">选好底注，转动命运</span>
+              </div>
+              <div class="stage-jackpot" title="命运大奖池：每次付费转动蓄能，转到命运之眼全数赢走">
+                <img src="./art/icon-eye.svg" alt="" onerror="this.style.display='none'" />
+                <span>大奖池</span>
+                <b data-testid="stage-jackpot" id="stage-jackpot">40</b>
+              </div>
+            </div>
+
+            <div class="wheel-area">
+              <div class="wheel-halo" aria-hidden="true"></div>
+              <div class="wheel-aura" id="wheel-aura" aria-hidden="true"></div>
+              <div class="wheel-side wheel-side--left" aria-hidden="true">
+                <span class="wheel-side-cn">吉</span>
+                <span class="wheel-side-en">FORTUNE</span>
+              </div>
+              <div class="wheel-wrap" id="wheel-wrap">
+                <canvas
+                  class="wheel-canvas"
+                  id="wheel-canvas"
+                  data-testid="wheel-canvas"
+                  width="720"
+                  height="720"
+                  role="img"
+                  aria-label="16 格命运轮盘：金币格、四只召唤兽、命运之眼、空门与诅咒"
+                ></canvas>
+                <div class="wheel-pointer" id="wheel-pointer" data-testid="wheel-pointer" aria-hidden="true">
+                  <svg viewBox="0 0 64 92" width="100%" height="100%" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="ptrGold" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#FFF3C8" />
+                        <stop offset="0.42" stop-color="#F1C778" />
+                        <stop offset="1" stop-color="#A36827" />
+                      </linearGradient>
+                      <linearGradient id="ptrGem" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#FF9E8C" />
+                        <stop offset="1" stop-color="#8B1D36" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M32 90 L5 38 L15 29 L32 46 L49 29 L59 38 Z" fill="url(#ptrGold)" stroke="#35200F" stroke-width="2.2" stroke-linejoin="round" />
+                    <circle cx="32" cy="27" r="17" fill="url(#ptrGold)" stroke="#35200F" stroke-width="2.2" />
+                    <circle cx="32" cy="27" r="11" fill="#260F1C" stroke="#FFE7B0" stroke-width="1.8" />
+                    <circle cx="32" cy="27" r="6" fill="url(#ptrGem)" />
+                    <path d="M32 8 L34.3 16 L32 14.8 L29.7 16 Z" fill="#FFEAB8" />
+                    <circle cx="32" cy="27" r="1.9" fill="#FFF6DE" />
+                  </svg>
+                </div>
+              </div>
+              <div class="wheel-side wheel-side--right" aria-hidden="true">
+                <span class="wheel-side-cn">凶</span>
+                <span class="wheel-side-en">FATE</span>
+              </div>
+            </div>
+
+            <div class="result-banner" id="result-banner" data-testid="result-banner" data-kind="idle" role="status">
+              <span class="result-icon" id="result-icon" aria-hidden="true"></span>
+              <div class="result-text">
+                <strong class="result-title" id="result-title">转动命运</strong>
+                <span class="result-sub" id="result-sub">吉格赢彩金 · 凶格失底注</span>
+              </div>
+            </div>
+
+            <div class="pot-strip" id="pot-card" data-testid="pot-card" data-active="false">
+              <div class="pot-main">
+                <div class="pot-label">
+                  <span class="pot-diamond" aria-hidden="true">◆</span>
+                  本轮彩金
+                  <span class="pot-hint" id="pot-hint">转动后赢取的彩金会先放在这里</span>
+                </div>
+                <div class="pot-amount">
+                  <span class="pot-coin" aria-hidden="true">✦</span>
+                  <strong data-testid="pot-value" id="pot-value">0</strong>
+                </div>
+              </div>
+              <div class="pot-side">
+                <div class="pot-streak-label">连翻 <b id="push-streak-text">0</b> / <span id="max-push-text">4</span></div>
+                <div class="push-pips" data-testid="push-pips" id="push-pips" aria-hidden="true"></div>
+                <div class="pot-streak-note" id="pot-streak-note">封顶自动收下</div>
+              </div>
+            </div>
+
+            <div class="stake-row" data-testid="stake-row" id="stake-row" role="group" aria-label="选择底注"></div>
+
+            <div class="actions" id="actions">
+              <button class="btn btn-spin" id="btn-spin" data-testid="btn-spin" type="button">
+                <span class="btn-shine" aria-hidden="true"></span>
+                <span class="btn-spin-inner">
+                  <span class="btn-main">转动命运</span>
+                  <span class="btn-sub" id="spin-sub">底注 10 · 空格键</span>
+                </span>
+              </button>
+
+              <div class="decision-actions" id="decision-actions" hidden>
+                <button class="btn btn-bank" id="btn-bank" data-testid="btn-bank" type="button">
+                  <span class="btn-shine" aria-hidden="true"></span>
+                  <span class="btn-decision-inner">
+                    <span class="btn-main">收下彩金</span>
+                    <span class="btn-sub" id="bank-sub">落袋为安</span>
+                  </span>
+                </button>
+                <button class="btn btn-push" id="btn-push" data-testid="btn-push" type="button">
+                  <span class="btn-shine" aria-hidden="true"></span>
+                  <span class="btn-decision-inner">
+                    <span class="btn-main"><span class="push-flame" aria-hidden="true">✦</span> 押上彩金再转</span>
+                    <span class="btn-sub" id="push-sub">吉格翻倍 · 凶格归零</span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="spin-waiting" id="spin-waiting" hidden>
+                <span class="waiting-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span id="waiting-text">命运正在转动…</span>
+              </div>
+            </div>
+
+            <div class="helper-row">
+              <button class="auto-toggle" id="btn-auto" data-testid="btn-auto" type="button" aria-pressed="false" aria-disabled="true" title="召唤发条兔后解锁自动转盘">
+                <span class="auto-switch" aria-hidden="true"><i></i></span>
+                <span class="auto-label">自动转盘</span>
+                <small class="auto-hint" id="auto-hint">召唤发条兔解锁</small>
+              </button>
+              <div class="push-legend" id="push-legend">
+                <span class="legend-item"><i class="legend-dot legend-dot--good"></i>吉格 <b>翻倍</b></span>
+                <span class="legend-item"><i class="legend-dot legend-dot--bad"></i>凶格 <b>归零</b></span>
+                <span class="legend-sep" aria-hidden="true">/</span>
+                <span class="legend-item">封顶 <b>×16</b></span>
+              </div>
+              <div class="hotkey-hint"><kbd>空格</kbd> 转动 / 收下 <kbd>P</kbd> 再转</div>
+            </div>
+            <div class="sr-only" data-testid="round-status" id="round-status" aria-live="polite" role="status"></div>
+          </section>
+
+          <!-- 右栏：大奖池 + 摊位升级 -->
+          <aside class="panel shop-panel" aria-label="摊位升级">
+            <div class="panel-head">
+              <div class="panel-title-wrap">
+                <span class="panel-kicker">UPGRADES</span>
+                <h2 class="panel-title">摊位升级</h2>
+              </div>
+              <span class="panel-note">花掉金币 · 不影响累计</span>
+            </div>
+
+            <div class="jackpot-card" id="jackpot-card">
+              <div class="jackpot-glow" aria-hidden="true"></div>
+              <div class="jackpot-orb" aria-hidden="true">
+                <img src="./art/icon-eye.svg" alt="" onerror="this.style.display='none'" />
+              </div>
+              <div class="jackpot-main">
+                <div class="jackpot-head">
+                  <span class="jackpot-title">命运大奖池</span>
+                  <span class="jackpot-tag">JACKPOT</span>
+                </div>
+                <div class="jackpot-value">
+                  <span class="jackpot-coin" aria-hidden="true">✦</span>
+                  <b data-testid="jackpot-pool" id="jackpot-pool">60</b>
+                </div>
+                <div class="jackpot-sub" id="jackpot-sub">本次转动蓄能 +1 · 命运之眼全数赢走</div>
+              </div>
+            </div>
+
+            <div class="upgrade-list" id="upgrade-list"></div>
+
+            <div class="odds-card" aria-label="轮盘基础概率">
+              <div class="odds-cell"><span>吉格</span><b id="odds-good">10 / 16</b></div>
+              <div class="odds-cell"><span>凶格</span><b id="odds-bad">6 / 16</b></div>
+              <div class="odds-cell"><span>命运之眼</span><b>1 / 16</b></div>
+              <div class="odds-cell"><span>连翻封顶</span><b>×16</b></div>
+            </div>
+            <div class="house-note">
+              <span class="house-note-mark" aria-hidden="true">“</span>
+              <p>轮盘不记仇，只记账。<br />见好就收，是这行最贵的手艺。</p>
+              <span class="house-note-by">—— 摊主 · 第 13 号摊位</span>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="game-foot">
+          <span>午夜嘉年华 · 第 13 号摊位</span>
+          <span class="game-foot-dot" aria-hidden="true">✦</span>
+          <span>虚拟金币，仅供娱乐；转盘无情，见好就收。</span>
+        </footer>
+      </main>
+
+      <!-- ===================== 规则弹层 ===================== -->
+      <div class="overlay" id="help-modal" data-testid="help-modal" hidden>
+        <div class="modal modal--help" role="dialog" aria-modal="true" aria-labelledby="help-title">
+          <img class="modal-corner modal-corner--tl" src="./art/ornament-corner.svg" alt="" onerror="this.remove()" />
+          <img class="modal-corner modal-corner--tr" src="./art/ornament-corner.svg" alt="" onerror="this.remove()" />
+          <img class="modal-corner modal-corner--bl" src="./art/ornament-corner.svg" alt="" onerror="this.remove()" />
+          <img class="modal-corner modal-corner--br" src="./art/ornament-corner.svg" alt="" onerror="this.remove()" />
+          <button class="modal-close" id="btn-close-help" data-testid="btn-close-help" type="button" aria-label="关闭规则">×</button>
+          <div class="modal-head">
+            <span class="modal-kicker">HOW TO PLAY</span>
+            <h2 class="modal-title" id="help-title">赌局规则</h2>
+            <p class="modal-lede">别急着押注。先看清轮盘上的吉与凶，再决定今晚怎么赢够一百万。</p>
+          </div>
+          <div class="modal-body">
+            <div class="rule-grid">
+              <article class="rule-card">
+                <span class="rule-no">壹</span>
+                <h3>选底注，转动命运</h3>
+                <p>每转一次先扣底注。转到<strong>金币格</strong>赢取对应倍数彩金；转到<strong>召唤格</strong>唤醒一只召唤兽，并得到 0.8 倍底注彩金（该兽满级后翻倍）；转到<strong>命运之眼</strong>，赢走整个大奖池，外加 2 倍底注。</p>
+              </article>
+              <article class="rule-card">
+                <span class="rule-no">贰</span>
+                <h3>凶格：底注打水漂</h3>
+                <p><strong>空门</strong>与<strong>诅咒</strong>是凶格。普通转动落到凶格，本局底注有去无回；若已押上彩金，则彩金全部归零。</p>
+              </article>
+              <article class="rule-card">
+                <span class="rule-no">叁</span>
+                <h3>收下，或押上再转</h3>
+                <p>赢到彩金后，可以<strong>收下</strong>落袋为安；也可以<strong>押上彩金再转</strong>：转到吉格，彩金<strong>×2</strong>；转到凶格，彩金<strong>归零</strong>。最多连翻 4 次，封顶自动收下。</p>
+              </article>
+              <article class="rule-card">
+                <span class="rule-no">肆</span>
+                <h3>召唤兽与摊位</h3>
+                <p>召唤兽由对应召唤格唤醒并升级：招财猫产被动金币、灯灵加彩金、白狐让你逢凶化吉、发条兔解锁自动转盘并加速奖池蓄能。贵宾手环解锁更高底注；三项升级永久生效。</p>
+              </article>
+              <article class="rule-card">
+                <span class="rule-no">伍</span>
+                <h3>逢凶化吉</h3>
+                <p>每次落到凶格时，白狐与幸运护符会按合计概率尝试把结果改成随机一个吉格（不含命运之眼）。改判后的彩金与召唤照常结算。</p>
+              </article>
+              <article class="rule-card">
+                <span class="rule-no">陆</span>
+                <h3>赢够一百万</h3>
+                <p><strong>累计赢取</strong>只统计你落袋的彩金总和；买升级花掉金币不会扣进度。累计达到 <strong>1,000,000</strong>，即达成「百万」目标，可继续留在嘉年华。</p>
+              </article>
+            </div>
+
+            <div class="wheel-table-wrap">
+              <div class="wheel-table-head">
+                <div>
+                  <span class="modal-kicker">THE WHEEL</span>
+                  <h3 class="wheel-table-title">轮盘一览</h3>
+                </div>
+                <div class="wheel-odds" id="wheel-odds"></div>
+              </div>
+              <div class="rules-wheel-list" data-testid="rules-wheel-list" id="rules-wheel-list"></div>
+              <p class="wheel-table-note">
+                以上为未计「逢凶化吉」的基础概率。每次转动等概率落在 16 格之一；实际凶格概率会因白狐与幸运护符而降低。大奖池每次付费转动按底注蓄能，命中后重置为底池。
+              </p>
+            </div>
+
+            <div class="rule-tip">
+              <span class="rule-tip-mark" aria-hidden="true">✦</span>
+              <p>金币不足最低底注时，摊主会塞给你 20 金币救济金，不让任何人空手离场。救济金不计入累计赢取。</p>
+            </div>
+          </div>
+          <div class="modal-foot">
+            <button class="btn btn-primary btn-m" id="btn-help-go" type="button">知道了，去转盘</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== 设置弹层 ===================== -->
+      <div class="overlay" id="settings-modal" data-testid="settings-modal" hidden>
+        <div class="modal modal--settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+          <img class="modal-corner modal-corner--tl" src="./art/ornament-corner.svg" alt="" onerror="this.remove()" />
+          <img class="modal-corner modal-corner--tr" src="./art/ornament-corner.svg" alt="" onerror="this.remove()" />
+          <img class="modal-corner modal-corner--bl" src="./art/ornament-corner.svg" alt="" onerror="this.remove()" />
+          <img class="modal-corner modal-corner--br" src="./art/ornament-corner.svg" alt="" onerror="this.remove()" />
+          <button class="modal-close" id="btn-close-settings" data-testid="btn-close-settings" type="button" aria-label="关闭设置">×</button>
+          <div class="modal-head">
+            <span class="modal-kicker">SETTINGS</span>
+            <h2 class="modal-title" id="settings-title">摊位设置</h2>
+            <p class="modal-lede">声音由浏览器实时合成，没有外部音频文件。进度会自动存在这台设备上。</p>
+          </div>
+          <div class="modal-body">
+            <div class="settings-list">
+              <button class="switch-row" id="toggle-sfx" data-testid="toggle-sfx" type="button" role="switch" aria-checked="true">
+                <span class="switch-info"><span class="switch-name">音效</span><span class="switch-desc">转盘拨片、金币、召唤与开奖提示</span></span>
+                <span class="switch-ui" aria-hidden="true"><i></i></span>
+              </button>
+              <button class="switch-row" id="toggle-music" data-testid="toggle-music" type="button" role="switch" aria-checked="true">
+                <span class="switch-info"><span class="switch-name">背景音乐</span><span class="switch-desc">午夜嘉年华的旧圆舞曲，循环播放</span></span>
+                <span class="switch-ui" aria-hidden="true"><i></i></span>
+              </button>
+              <button class="switch-row" id="toggle-motion" data-testid="toggle-motion" type="button" role="switch" aria-checked="false">
+                <span class="switch-info"><span class="switch-name">减少动效</span><span class="switch-desc">减弱粒子、轮盘旋转与屏幕晃动（晕动敏感时开启）</span></span>
+                <span class="switch-ui" aria-hidden="true"><i></i></span>
+              </button>
+            </div>
+
+            <div class="settings-save">
+              <div class="settings-save-text">
+                <span class="settings-save-title">存档</span>
+                <span class="settings-save-desc" id="save-desc">进度自动保存在本机浏览器。累计赢取、金币、召唤兽与升级都会保留。</span>
+              </div>
+              <button class="btn btn-danger btn-m" id="btn-reset-save" data-testid="btn-reset-save" type="button">重置存档</button>
+            </div>
+
+            <p class="settings-footnote">快捷键：<kbd>空格</kbd> 转动 / 收下，<kbd>P</kbd> 押上再转，<kbd>Esc</kbd> 关闭弹层。<br />本作仅为娱乐，所有金币均为虚拟，不可兑换任何真实财物。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== 确认弹层 ===================== -->
+      <div class="overlay overlay--confirm" id="confirm-modal" data-testid="confirm-modal" hidden>
+        <div class="modal modal--confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
+          <div class="confirm-emblem" aria-hidden="true">✦</div>
+          <span class="modal-kicker" id="confirm-kicker">CLEAR THE TABLE</span>
+          <h2 class="modal-title" id="confirm-title">重新开席？</h2>
+          <p class="modal-lede" id="confirm-desc">当前的金币、累计赢取、召唤兽与升级都会被清空，且无法恢复。</p>
+          <div class="confirm-actions">
+            <button class="btn btn-ghost btn-m" id="btn-cancel-reset" data-testid="btn-cancel-reset" type="button">再想想</button>
+            <button class="btn btn-danger-solid btn-m" id="btn-confirm-reset" data-testid="btn-confirm-reset" type="button">确认重开</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== 百万达成 ===================== -->
+      <div class="overlay overlay--victory" id="victory-overlay" data-testid="victory-overlay" hidden>
+        <div class="victory-rays" aria-hidden="true"></div>
+        <div class="victory-panel" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+          <img class="victory-corner victory-corner--tl" src="./art/ornament-corner.svg" alt="" onerror="this.remove()" />
+          <img class="victory-corner victory-corner--tr" src="./art/ornament-corner.svg" alt="" onerror="this.remove()" />
+          <img class="victory-corner victory-corner--bl" src="./art/ornament-corner.svg" alt="" onerror="this.remove()" />
+          <img class="victory-corner victory-corner--br" src="./art/ornament-corner.svg" alt="" onerror="this.remove()" />
+          <div class="victory-crest" aria-hidden="true">
+            <img src="./art/crest.svg" alt="" onerror="this.style.display='none'" />
+          </div>
+          <span class="victory-kicker">A MILLION NIGHT · 百万达成</span>
+          <h2 class="victory-title" id="victory-title">你把名字<br />赎了回来</h2>
+          <p class="victory-story">
+            午夜嘉年华的灯为你亮了一整夜。<br />
+            累计赢取 <b>1,000,000</b> 金币——从今夜起，命运欠你一个名字。
+          </p>
+          <div class="victory-stats" id="victory-stats">
+            <div class="victory-stat"><span>累计赢取</span><b id="victory-total">1,000,000</b></div>
+            <div class="victory-stat"><span>当前金币</span><b id="victory-coins">0</b></div>
+            <div class="victory-stat"><span>最高单局</span><b id="victory-biggest">0</b></div>
+            <div class="victory-stat"><span>连翻纪录</span><b id="victory-streak">0</b></div>
+            <div class="victory-stat"><span>转盘次数</span><b id="victory-spins">0</b></div>
+            <div class="victory-stat"><span>命中大奖</span><b id="victory-jackpots">0</b></div>
+          </div>
+          <div class="victory-actions">
+            <button class="btn btn-primary btn-m" id="btn-close-victory" data-testid="btn-close-victory" type="button">继续留在嘉年华</button>
+            <button class="btn btn-ghost btn-m" id="btn-replay-victory" data-testid="btn-replay-victory" type="button">重新开始</button>
+          </div>
+          <p class="victory-foot">手气正旺？你可以继续转盘、补全召唤阵，或者把今晚的故事讲给别人听。</p>
+        </div>
+      </div>
+
+      <!-- ===================== 离线收益 ===================== -->
+      <div class="overlay" id="offline-modal" data-testid="offline-modal" hidden>
+        <div class="modal modal--offline" role="dialog" aria-modal="true" aria-labelledby="offline-title">
+          <div class="offline-cat" aria-hidden="true">
+            <img src="./art/icon-cat.svg" alt="" onerror="this.style.display='none'" />
+          </div>
+          <span class="modal-kicker">WELCOME BACK</span>
+          <h2 class="modal-title" id="offline-title">招财猫替你守了会儿摊</h2>
+          <p class="modal-lede" id="offline-text">你离开的这段时间，招财猫一直在替你招呼客人。</p>
+          <div class="offline-gain">
+            <span class="offline-gain-label">离线收益</span>
+            <strong>+<span id="offline-gain">0</span></strong>
+            <span class="offline-gain-unit">金币</span>
+          </div>
+          <p class="offline-note" id="offline-note">离线收益按招财猫 35% 的效率结算，最多累计 4 小时；不计入累计赢取。</p>
+          <button class="btn btn-primary btn-m" id="btn-continue-offline" data-testid="btn-continue-offline" type="button">收下，继续今晚的赌局</button>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div class="toast-region" id="toast-region" data-testid="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+      <noscript>
+        <div class="noscript">这张命运轮盘需要 JavaScript 才能转动。请在浏览器中启用后再来。</div>
+      </noscript>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

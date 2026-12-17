@@ -1,0 +1,388 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="命运轮盘纹章">
+  <title>命运轮盘纹章</title>
+  <defs>
+    <radialGradient id="fieldG" cx="44%" cy="36%" r="78%">
+      <stop offset="0" stop-color="#34245E"/>
+      <stop offset=".46" stop-color="#1C133A"/>
+      <stop offset="1" stop-color="#0A0616"/>
+    </radialGradient>
+    <radialGradient id="bandG" cx="50%" cy="46%" r="60%">
+      <stop offset="0" stop-color="#401A3A"/>
+      <stop offset=".5" stop-color="#2A1232"/>
+      <stop offset=".85" stop-color="#170D24"/>
+      <stop offset="1" stop-color="#0E091A"/>
+    </radialGradient>
+    <linearGradient id="rimG" x1=".08" y1="0" x2=".92" y2="1">
+      <stop offset="0" stop-color="#FFF6D8"/>
+      <stop offset=".24" stop-color="#FFE6A9"/>
+      <stop offset=".5" stop-color="#F4CE86"/>
+      <stop offset=".72" stop-color="#D9A85A"/>
+      <stop offset=".9" stop-color="#9C6A2E"/>
+      <stop offset="1" stop-color="#7E5027"/>
+    </linearGradient>
+    <linearGradient id="goldG" x1=".08" y1="0" x2=".92" y2="1">
+      <stop offset="0" stop-color="#FFFBE8"/>
+      <stop offset=".3" stop-color="#FFE6A9"/>
+      <stop offset=".62" stop-color="#E9BC6C"/>
+      <stop offset=".85" stop-color="#C88C43"/>
+      <stop offset="1" stop-color="#A26B30"/>
+    </linearGradient>
+    <linearGradient id="goldDeepG" x1=".08" y1="0" x2=".92" y2="1">
+      <stop offset="0" stop-color="#F4CE86"/>
+      <stop offset=".5" stop-color="#D9A85A"/>
+      <stop offset="1" stop-color="#8A5A2B"/>
+    </linearGradient>
+    <linearGradient id="rayG" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#C88C43"/>
+      <stop offset=".35" stop-color="#F4CE86"/>
+      <stop offset=".72" stop-color="#FFE6A9"/>
+      <stop offset="1" stop-color="#FFF8E0"/>
+    </linearGradient>
+    <linearGradient id="leafG" x1=".1" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#FFF6D0"/>
+      <stop offset=".3" stop-color="#FFE6A9"/>
+      <stop offset=".66" stop-color="#E9BC6C"/>
+      <stop offset=".9" stop-color="#C88C43"/>
+      <stop offset="1" stop-color="#9C6A2E"/>
+    </linearGradient>
+    <linearGradient id="moonG" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFEF6"/>
+      <stop offset=".34" stop-color="#FFF0C8"/>
+      <stop offset=".68" stop-color="#F4CE86"/>
+      <stop offset=".9" stop-color="#D9A85A"/>
+      <stop offset="1" stop-color="#B47A38"/>
+    </linearGradient>
+    <radialGradient id="scleraG" cx="45%" cy="36%" r="72%">
+      <stop offset="0" stop-color="#FFFEFA"/>
+      <stop offset=".55" stop-color="#F8EEDC"/>
+      <stop offset=".85" stop-color="#EBD5B4"/>
+      <stop offset="1" stop-color="#C9A673"/>
+    </radialGradient>
+    <radialGradient id="irisG" cx="38%" cy="34%" r="68%">
+      <stop offset="0" stop-color="#F6EEFF"/>
+      <stop offset=".26" stop-color="#D2B8FF"/>
+      <stop offset=".56" stop-color="#9A70F6"/>
+      <stop offset=".82" stop-color="#5B35B8"/>
+      <stop offset="1" stop-color="#2A165E"/>
+    </radialGradient>
+    <radialGradient id="rubyG" cx="35%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#FFD0BC"/>
+      <stop offset=".45" stop-color="#E0524C"/>
+      <stop offset="1" stop-color="#8E2436"/>
+    </radialGradient>
+    <radialGradient id="tealG" cx="35%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#E4FFFB"/>
+      <stop offset=".5" stop-color="#6FE3D2"/>
+      <stop offset="1" stop-color="#1C7E7A"/>
+    </radialGradient>
+    <radialGradient id="violetG" cx="35%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#F4ECFF"/>
+      <stop offset=".5" stop-color="#B18CFF"/>
+      <stop offset="1" stop-color="#6E4BE0"/>
+    </radialGradient>
+    <radialGradient id="bulbGold" cx="38%" cy="32%" r="76%">
+      <stop offset="0" stop-color="#FFFEF6"/>
+      <stop offset=".34" stop-color="#FFF0C0"/>
+      <stop offset=".66" stop-color="#FFD98E"/>
+      <stop offset=".88" stop-color="#E3B163"/>
+      <stop offset="1" stop-color="#B47A38"/>
+    </radialGradient>
+    <radialGradient id="bellG" cx="36%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#FFFEF4"/>
+      <stop offset=".34" stop-color="#FFE6A9"/>
+      <stop offset=".72" stop-color="#E3B163"/>
+      <stop offset="1" stop-color="#9C6A2E"/>
+    </radialGradient>
+    <linearGradient id="ribbonG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D8405E"/>
+      <stop offset=".5" stop-color="#A02444"/>
+      <stop offset="1" stop-color="#5A1026"/>
+    </linearGradient>
+    <radialGradient id="eyeGlow" cx="50%" cy="48%" r="50%">
+      <stop offset="0" stop-color="#B18CFF" stop-opacity=".3"/>
+      <stop offset=".6" stop-color="#7C5CE0" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#7C5CE0" stop-opacity="0"/>
+    </radialGradient>
+
+    <path id="star4" d="M0 -10 L2.8 -2.8 L10 0 L2.8 2.8 L0 10 L-2.8 2.8 L-10 0 L-2.8 -2.8 Z"/>
+    <path id="rayLong" d="M200 101.5 L206.2 138 L200 144 L193.8 138 Z"/>
+    <path id="rayShort" d="M200 113.5 L204.6 138 L200 144 L195.4 138 Z"/>
+    <circle id="bulbBase" r="8.8" fill="#160D22" stroke="#0A0614" stroke-width="1.6"/>
+
+    <g id="laurelLeaf">
+      <path d="M0 0 C5 -6.2 14 -7.8 23 -1.4 C15 4.8 6 5.2 0 0 Z" fill="url(#leafG)" stroke="#3A200E" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M3.4 -0.2 C9 -1.6 15 -1.8 21 -1.2" fill="none" stroke="#7A4A22" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>
+    </g>
+
+    <g id="flourish">
+      <path d="M84 150 C64 140 44 130 40 112 C37 98 47 86 60 86 C71 86 77 96 73 106 C69 113 59 113 56 105" fill="none" stroke="#140C20" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M84 150 C64 140 44 130 40 112 C37 98 47 86 60 86 C71 86 77 96 73 106 C69 113 59 113 56 105" fill="none" stroke="url(#goldG)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M82 146 C65 137.4 47.6 128.8 43.6 114" fill="none" stroke="#FFF8E0" stroke-width="2" stroke-linecap="round" opacity=".72"/>
+      <use href="#laurelLeaf" transform="translate(60 126) rotate(-128) scale(.84)"/>
+      <use href="#laurelLeaf" transform="translate(48 107) rotate(-32) scale(.72)"/>
+      <use href="#laurelLeaf" transform="translate(67 93) rotate(-66) scale(.62)"/>
+    </g>
+
+    <g id="laurel">
+      <path d="M140.5 363.5 A174 174 0 0 1 31.2 242.1" fill="none" stroke="#140C20" stroke-width="11.5" stroke-linecap="round"/>
+      <path d="M140.5 363.5 A174 174 0 0 1 31.2 242.1" fill="none" stroke="url(#goldG)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M134 356 A174 174 0 0 1 40 252" fill="none" stroke="#FFF8E0" stroke-width="1.6" stroke-linecap="round" opacity=".62"/>
+      <path d="M31.2 242.1 C24 232.6 21 220.6 25.4 211.4 C29.4 203 39.4 198.4 47.4 202.4 C54.4 206 56.4 215.4 51 221.4 C46.2 226.8 37.4 224.4 35.4 217.4 C34 212.6 38.4 208.4 43.4 210" fill="none" stroke="#140C20" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M31.2 242.1 C24 232.6 21 220.6 25.4 211.4 C29.4 203 39.4 198.4 47.4 202.4 C54.4 206 56.4 215.4 51 221.4 C46.2 226.8 37.4 224.4 35.4 217.4 C34 212.6 38.4 208.4 43.4 210" fill="none" stroke="url(#goldG)" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M29 232.4 C26.4 224 26.4 216 30.2 209.6" fill="none" stroke="#FFF8E0" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+      <use href="#laurelLeaf" transform="translate(123.7 356.4) rotate(238) scale(1.02)"/>
+      <use href="#laurelLeaf" transform="translate(123.7 356.4) rotate(176) scale(0.86)"/>
+      <use href="#laurelLeaf" transform="translate(105.2 345.9) rotate(245) scale(1.02)"/>
+      <use href="#laurelLeaf" transform="translate(105.2 345.9) rotate(183) scale(0.86)"/>
+      <use href="#laurelLeaf" transform="translate(88.2 333.3) rotate(252) scale(1.02)"/>
+      <use href="#laurelLeaf" transform="translate(88.2 333.3) rotate(190) scale(0.86)"/>
+      <use href="#laurelLeaf" transform="translate(72.7 318.7) rotate(259) scale(1.02)"/>
+      <use href="#laurelLeaf" transform="translate(72.7 318.7) rotate(197) scale(0.86)"/>
+      <use href="#laurelLeaf" transform="translate(59.2 302.3) rotate(266) scale(1.02)"/>
+      <use href="#laurelLeaf" transform="translate(59.2 302.3) rotate(204) scale(0.86)"/>
+      <use href="#laurelLeaf" transform="translate(47.8 284.4) rotate(273) scale(1.02)"/>
+      <use href="#laurelLeaf" transform="translate(47.8 284.4) rotate(211) scale(0.86)"/>
+      <use href="#laurelLeaf" transform="translate(38.7 265.2) rotate(280) scale(1.02)"/>
+      <use href="#laurelLeaf" transform="translate(38.7 265.2) rotate(218) scale(0.86)"/>
+      <use href="#laurelLeaf" transform="translate(32.7 248) rotate(286) scale(1.02)"/>
+      <use href="#laurelLeaf" transform="translate(32.7 248) rotate(224) scale(0.86)"/>
+    </g>
+
+    <g id="bell">
+      <path d="M0 -2 C-4.4 -9.2 -13 -10 -14.6 -3.6 C-15.8 1 -11 4.8 -6 2.4 C-3.4 1.2 -1.2 0 0 -2 Z" fill="url(#ribbonG)" stroke="#2A0E18" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M0 -2 C4.4 -9.2 13 -10 14.6 -3.6 C15.8 1 11 4.8 6 2.4 C3.4 1.2 1.2 0 0 -2 Z" fill="url(#ribbonG)" stroke="#2A0E18" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M-9.6 -5.6 C-11.6 -4.6 -12.8 -2.4 -12.6 -0.2" fill="none" stroke="#FF9DB5" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+      <circle cx="0" cy="-1.4" r="4" fill="url(#bellG)" stroke="#2A1408" stroke-width="2"/>
+      <circle cx="0" cy="5" r="3.4" fill="none" stroke="#2A1408" stroke-width="5.2"/>
+      <circle cx="0" cy="5" r="3.4" fill="none" stroke="url(#goldG)" stroke-width="2.6"/>
+      <path d="M-11.4 17 C-11.4 8 -6.2 3.2 0 3.2 C6.2 3.2 11.4 8 11.4 17 Z" fill="url(#bellG)" stroke="#2A1408" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M-11.4 17 H11.4" stroke="#2A1408" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M-8.8 15.4 H8.8" stroke="#FFF8E0" stroke-width="1.7" stroke-linecap="round" opacity=".85"/>
+      <path d="M-5.8 10.8 C-4.2 7.4 -1.8 5.8 1 5.8" fill="none" stroke="#FFF8E0" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+      <path d="M-6.8 17 C-6.8 21.6 -3.8 23.4 0 23.8" fill="none" stroke="#8A5A2B" stroke-width="2.1" opacity=".7" stroke-linecap="round"/>
+      <circle cx="0" cy="20.8" r="3.2" fill="url(#bellG)" stroke="#2A1408" stroke-width="2"/>
+      <circle cx="-1" cy="19.8" r=".9" fill="#FFF8E0"/>
+    </g>
+  </defs>
+
+  <!-- ============ outer ornaments (behind the wheel) ============ -->
+  <use href="#flourish"/>
+  <use href="#flourish" transform="translate(400 0) scale(-1 1)"/>
+  <use href="#laurel"/>
+  <use href="#laurel" transform="translate(400 0) scale(-1 1)"/>
+
+  <!-- bottom scroll cartouche -->
+  <g>
+    <g fill="none" stroke="#140C20" stroke-width="4.4" stroke-linecap="round"/>
+    <g fill="none" stroke="#140C20" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M188 382 C174 389 158 389 148 381 C140 374 142 363 151 360 C159 358 166 365 163 372 C161 377 154 377 152 372"/>
+      <path d="M212 382 C226 389 242 389 252 381 C260 374 258 363 249 360 C241 358 234 365 237 372 C239 377 246 377 248 372"/>
+    </g>
+    <g fill="none" stroke="url(#goldG)" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M188 382 C174 389 158 389 148 381 C140 374 142 363 151 360 C159 358 166 365 163 372 C161 377 154 377 152 372"/>
+      <path d="M212 382 C226 389 242 389 252 381 C260 374 258 363 249 360 C241 358 234 365 237 372 C239 377 246 377 248 372"/>
+    </g>
+    <path d="M177 385 C168 386.6 159 384 153 378.6" fill="none" stroke="#FFF8E0" stroke-width="1.8" stroke-linecap="round" opacity=".68"/>
+    <path d="M223 385 C232 386.6 241 384 247 378.6" fill="none" stroke="#FFF8E0" stroke-width="1.8" stroke-linecap="round" opacity=".68"/>
+    <use href="#laurelLeaf" transform="translate(158 371) rotate(146) scale(.66)"/>
+    <use href="#laurelLeaf" transform="translate(242 371) rotate(34) scale(.66)"/>
+    <use href="#laurelLeaf" transform="translate(170 388) rotate(158) scale(.54)"/>
+    <use href="#laurelLeaf" transform="translate(230 388) rotate(22) scale(.54)"/>
+    <!-- jewel diamond -->
+    <path d="M200 358 L214.5 378 L200 398 L185.5 378 Z" fill="#140C20" stroke="#140C20" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M200 358 L214.5 378 L200 398 L185.5 378 Z" fill="url(#goldG)" stroke="#2A1408" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M200 366 L208 378 L200 390 L192 378 Z" fill="url(#rubyG)" stroke="#FFE6A9" stroke-width="1.8"/>
+    <ellipse cx="197.2" cy="373" rx="2.8" ry="1.7" transform="rotate(-32 197.2 373)" fill="#FFF8E6" opacity=".92"/>
+    <circle cx="200" cy="358.6" r="2.8" fill="url(#bulbGold)" stroke="#2A1408" stroke-width="1.4"/>
+    <circle cx="200" cy="397.2" r="2.8" fill="url(#bulbGold)" stroke="#2A1408" stroke-width="1.4"/>
+  </g>
+
+  <!-- ============ the wheel ============ -->
+  <circle cx="200" cy="200" r="152" fill="#08050F" opacity=".94"/>
+  <circle cx="200" cy="200" r="149" fill="url(#bandG)"/>
+  <!-- outer rim -->
+  <circle cx="200" cy="200" r="148.6" fill="none" stroke="#140C20" stroke-width="12.5"/>
+  <circle cx="200" cy="200" r="148.6" fill="none" stroke="url(#rimG)" stroke-width="7"/>
+  <circle cx="200" cy="200" r="145" fill="none" stroke="#FFF6D8" stroke-width="1.5" opacity=".42"/>
+  <!-- rim ticks (between bulbs) -->
+  <g fill="none" stroke="#FFE6A9" stroke-width="2.8" stroke-linecap="round" opacity=".78">
+    <path d="M338 200 L345 200"/><path d="M327.5 252.8 L334 255.5"/><path d="M297.6 297.6 L302.5 302.5"/><path d="M252.8 327.5 L255.5 334"/>
+    <path d="M200 338 L200 345"/><path d="M147.2 327.5 L144.5 334"/><path d="M102.4 297.6 L97.5 302.5"/><path d="M72.5 252.8 L66 255.5"/>
+    <path d="M62 200 L55 200"/><path d="M72.5 147.2 L66 144.5"/><path d="M102.4 102.4 L97.5 97.5"/><path d="M147.2 72.5 L144.5 66"/>
+    <path d="M200 62 L200 55"/><path d="M252.8 72.5 L255.5 66"/><path d="M297.6 102.4 L302.5 97.5"/><path d="M327.5 147.2 L334 144.5"/>
+  </g>
+  <!-- inner gold dots -->
+  <g fill="#FFE6A9" opacity=".85">
+    <circle cx="312.8" cy="222.4" r="2.4"/><circle cx="295.6" cy="263.9" r="2.4"/><circle cx="263.9" cy="295.6" r="2.4"/><circle cx="222.4" cy="312.8" r="2.4"/>
+    <circle cx="177.6" cy="312.8" r="2.4"/><circle cx="136.1" cy="295.6" r="2.4"/><circle cx="104.4" cy="263.9" r="2.4"/><circle cx="87.2" cy="222.4" r="2.4"/>
+    <circle cx="87.2" cy="177.6" r="2.4"/><circle cx="104.4" cy="136.1" r="2.4"/><circle cx="136.1" cy="104.4" r="2.4"/><circle cx="177.6" cy="87.2" r="2.4"/>
+    <circle cx="222.4" cy="87.2" r="2.4"/><circle cx="263.9" cy="104.4" r="2.4"/><circle cx="295.6" cy="136.1" r="2.4"/><circle cx="312.8" cy="177.6" r="2.4"/>
+  </g>
+  <!-- marquee bulbs -->
+  <g>
+    <g transform="translate(327.5 225.4)"><use href="#bulbBase"/><circle r="7.2" fill="url(#bulbGold)"/><circle cx="-2.2" cy="-2.4" r="2" fill="#FFFFFF" opacity=".88"/></g>
+    <g transform="translate(308.1 272.2)"><use href="#bulbBase"/><circle r="7.2" fill="url(#rubyG)"/><circle cx="-2.2" cy="-2.4" r="1.9" fill="#FFFFFF" opacity=".8"/></g>
+    <g transform="translate(272.2 308.1)"><use href="#bulbBase"/><circle r="7.2" fill="url(#bulbGold)"/><circle cx="-2.2" cy="-2.4" r="2" fill="#FFFFFF" opacity=".88"/></g>
+    <g transform="translate(225.4 327.5)"><use href="#bulbBase"/><circle r="7.2" fill="url(#tealG)"/><circle cx="-2.2" cy="-2.4" r="1.9" fill="#FFFFFF" opacity=".8"/></g>
+    <g transform="translate(174.6 327.5)"><use href="#bulbBase"/><circle r="7.2" fill="url(#bulbGold)"/><circle cx="-2.2" cy="-2.4" r="2" fill="#FFFFFF" opacity=".88"/></g>
+    <g transform="translate(127.8 308.1)"><use href="#bulbBase"/><circle r="7.2" fill="url(#violetG)"/><circle cx="-2.2" cy="-2.4" r="1.9" fill="#FFFFFF" opacity=".8"/></g>
+    <g transform="translate(91.9 272.2)"><use href="#bulbBase"/><circle r="7.2" fill="url(#bulbGold)"/><circle cx="-2.2" cy="-2.4" r="2" fill="#FFFFFF" opacity=".88"/></g>
+    <g transform="translate(72.5 225.4)"><use href="#bulbBase"/><circle r="7.2" fill="url(#rubyG)"/><circle cx="-2.2" cy="-2.4" r="1.9" fill="#FFFFFF" opacity=".8"/></g>
+    <g transform="translate(72.5 174.6)"><use href="#bulbBase"/><circle r="7.2" fill="url(#rubyG)"/><circle cx="-2.2" cy="-2.4" r="1.9" fill="#FFFFFF" opacity=".8"/></g>
+    <g transform="translate(91.9 127.8)"><use href="#bulbBase"/><circle r="7.2" fill="url(#bulbGold)"/><circle cx="-2.2" cy="-2.4" r="2" fill="#FFFFFF" opacity=".88"/></g>
+    <g transform="translate(127.8 91.9)"><use href="#bulbBase"/><circle r="7.2" fill="url(#violetG)"/><circle cx="-2.2" cy="-2.4" r="1.9" fill="#FFFFFF" opacity=".8"/></g>
+    <g transform="translate(174.6 72.5)"><use href="#bulbBase"/><circle r="7.2" fill="url(#bulbGold)"/><circle cx="-2.2" cy="-2.4" r="2" fill="#FFFFFF" opacity=".88"/></g>
+    <g transform="translate(225.4 72.5)"><use href="#bulbBase"/><circle r="7.2" fill="url(#bulbGold)"/><circle cx="-2.2" cy="-2.4" r="2" fill="#FFFFFF" opacity=".88"/></g>
+    <g transform="translate(272.2 91.9)"><use href="#bulbBase"/><circle r="7.2" fill="url(#rubyG)"/><circle cx="-2.2" cy="-2.4" r="1.9" fill="#FFFFFF" opacity=".8"/></g>
+    <g transform="translate(308.1 127.8)"><use href="#bulbBase"/><circle r="7.2" fill="url(#bulbGold)"/><circle cx="-2.2" cy="-2.4" r="2" fill="#FFFFFF" opacity=".88"/></g>
+    <g transform="translate(327.5 174.6)"><use href="#bulbBase"/><circle r="7.2" fill="url(#tealG)"/><circle cx="-2.2" cy="-2.4" r="1.9" fill="#FFFFFF" opacity=".8"/></g>
+  </g>
+
+  <!-- ============ central medallion ============ -->
+  <circle cx="200" cy="200" r="106.5" fill="#0A0614"/>
+  <circle cx="200" cy="200" r="105.5" fill="url(#fieldG)"/>
+  <circle cx="200" cy="200" r="96" fill="url(#eyeGlow)"/>
+
+  <!-- sun rays -->
+  <g fill="url(#rayG)" stroke="#6B3F1C" stroke-width="1.3" stroke-linejoin="round">
+    <use href="#rayLong"/>
+    <use href="#rayLong" transform="rotate(45 200 200)"/>
+    <use href="#rayLong" transform="rotate(90 200 200)"/>
+    <use href="#rayLong" transform="rotate(135 200 200)"/>
+    <use href="#rayLong" transform="rotate(180 200 200)"/>
+    <use href="#rayLong" transform="rotate(225 200 200)"/>
+    <use href="#rayLong" transform="rotate(270 200 200)"/>
+    <use href="#rayLong" transform="rotate(315 200 200)"/>
+    <use href="#rayShort" transform="rotate(22.5 200 200)"/>
+    <use href="#rayShort" transform="rotate(67.5 200 200)"/>
+    <use href="#rayShort" transform="rotate(112.5 200 200)"/>
+    <use href="#rayShort" transform="rotate(157.5 200 200)"/>
+    <use href="#rayShort" transform="rotate(202.5 200 200)"/>
+    <use href="#rayShort" transform="rotate(247.5 200 200)"/>
+    <use href="#rayShort" transform="rotate(292.5 200 200)"/>
+    <use href="#rayShort" transform="rotate(337.5 200 200)"/>
+  </g>
+
+  <!-- medallion rim: dark under + gold -->
+  <circle cx="200" cy="200" r="105" fill="none" stroke="#140C20" stroke-width="13.5"/>
+  <circle cx="200" cy="200" r="105" fill="none" stroke="url(#rimG)" stroke-width="7.6"/>
+  <circle cx="200" cy="200" r="100.6" fill="none" stroke="#FFF6D8" stroke-width="1.5" opacity=".45"/>
+  <g fill="#FFF3D0">
+    <circle cx="200" cy="97.5" r="2.4"/><circle cx="238.2" cy="104.8" r="2.4"/><circle cx="270.4" cy="126.6" r="2.4"/><circle cx="290.8" cy="159.6" r="2.4"/>
+    <circle cx="297.4" cy="200" r="2.4"/><circle cx="290.8" cy="240.4" r="2.4"/><circle cx="270.4" cy="273.4" r="2.4"/><circle cx="238.2" cy="295.2" r="2.4"/>
+    <circle cx="200" cy="302.5" r="2.4"/><circle cx="161.8" cy="295.2" r="2.4"/><circle cx="129.6" cy="273.4" r="2.4"/><circle cx="109.2" cy="240.4" r="2.4"/>
+    <circle cx="102.6" cy="200" r="2.4"/><circle cx="109.2" cy="159.6" r="2.4"/><circle cx="129.6" cy="126.6" r="2.4"/><circle cx="161.8" cy="104.8" r="2.4"/>
+  </g>
+
+  <!-- eye shadow + sclera -->
+  <path d="M123 199 C142 164 168 155 200 155 C232 155 258 164 277 199 C258 234 232 243 200 243 C168 243 142 234 123 199 Z" fill="#0D0820"/>
+  <path d="M128 199 C146 168 170 160 200 160 C230 160 254 168 272 199 C254 230 230 238 200 238 C170 238 146 230 128 199 Z" fill="url(#scleraG)" stroke="#1A1028" stroke-width="11.5" stroke-linejoin="round"/>
+  <path d="M128 199 C146 168 170 160 200 160 C230 160 254 168 272 199 C254 230 230 238 200 238 C170 238 146 230 128 199 Z" fill="none" stroke="url(#goldG)" stroke-width="6" stroke-linejoin="round"/>
+  <!-- sclera shading -->
+  <path d="M133 195 C142 175 159 165 180 160.6 C160 166.6 144 177.6 133 195 Z" fill="#B18CFF" opacity=".3"/>
+  <path d="M267 203 C258 222 241 232 221 236.4 C241 230.4 257 218.4 267 203 Z" fill="#7C1F3D" opacity=".24"/>
+
+  <!-- iris -->
+  <circle cx="200" cy="199" r="30.4" fill="#1C0F2E"/>
+  <circle cx="200" cy="199" r="29.2" fill="url(#irisG)"/>
+  <circle cx="200" cy="199" r="23.6" fill="none" stroke="url(#goldG)" stroke-width="2.8"/>
+  <circle cx="200" cy="199" r="22.2" fill="none" stroke="#2A1660" stroke-width="1.3" opacity=".7" stroke-dasharray="1.6 3.6"/>
+  <circle cx="200" cy="199" r="13.8" fill="#12081F"/>
+  <path d="M200 181 L204 195 L218 199 L204 203 L200 217 L196 203 L182 199 L196 195 Z" fill="#FFF8E0" stroke="#FFE6A9" stroke-width="1.3" stroke-linejoin="round"/>
+  <circle cx="200" cy="199" r="4.9" fill="url(#rubyG)" stroke="#FFE6A9" stroke-width="1.2"/>
+  <circle cx="198.6" cy="197.4" r="1.25" fill="#FFF8E6"/>
+  <path d="M179 190 A29.2 29.2 0 0 1 199 170" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity=".55"/>
+  <ellipse cx="184.4" cy="181" rx="8.6" ry="5" transform="rotate(-32 184.4 181)" fill="#FFFFFF" opacity=".88"/>
+  <circle cx="179" cy="193.4" r="2.3" fill="#FFFFFF" opacity=".55"/>
+  <circle cx="214.4" cy="211.4" r="2.3" fill="#6FE3D2" opacity=".85"/>
+
+  <!-- eye-corner gold wings -->
+  <g fill="url(#goldG)" stroke="#2A1408" stroke-width="3.2" stroke-linejoin="round">
+    <path d="M136 198 C122 191 112 180 110 166 C120 168 131 176 139 188 Z"/>
+    <path d="M264 198 C278 191 288 180 290 166 C280 168 269 176 261 188 Z"/>
+    <path d="M136 211 C124 217 116 225 112 234 C120 234 129 229 138 221 Z"/>
+    <path d="M264 211 C276 217 284 225 288 234 C280 234 271 229 262 221 Z"/>
+  </g>
+  <g fill="#FFF8E0" opacity=".7">
+    <circle cx="118" cy="180" r="1.8"/><circle cx="282" cy="180" r="1.8"/>
+    <circle cx="120" cy="226" r="1.6"/><circle cx="280" cy="226" r="1.6"/>
+  </g>
+
+  <!-- tiara above eye -->
+  <path d="M171 161 L177 139 L187.6 148 L200 120.6 L212.4 148 L223 139 L229 161 Z" fill="#140C20" stroke="#140C20" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M171 161 L177 139 L187.6 148 L200 120.6 L212.4 148 L223 139 L229 161 Z" fill="url(#goldG)" stroke="#2A1408" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M177.6 142.6 L180.4 151.4" stroke="#FFF8E0" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>
+  <circle cx="200" cy="145.6" r="7.8" fill="url(#goldDeepG)" stroke="#2A1408" stroke-width="2.6"/>
+  <circle cx="200" cy="145.6" r="5.2" fill="url(#rubyG)" stroke="#FFE6A9" stroke-width="1.2"/>
+  <ellipse cx="198.2" cy="143.6" rx="1.6" ry="1" transform="rotate(-30 198.2 143.6)" fill="#FFF8E6" opacity=".92"/>
+  <circle cx="183.8" cy="152" r="3.2" fill="url(#tealG)" stroke="#2A1408" stroke-width="1.2"/>
+  <circle cx="216.2" cy="152" r="3.2" fill="url(#tealG)" stroke="#2A1408" stroke-width="1.2"/>
+  <circle cx="200" cy="122" r="3.9" fill="url(#bulbGold)" stroke="#2A1408" stroke-width="1.7"/>
+  <circle cx="199.1" cy="120.9" r="1" fill="#FFFFFF"/>
+
+  <!-- pendant below eye -->
+  <path d="M176 254 C164 255 154 263 154 275 C154 285 166 291 174 285.6 C180 281.2 179 271.6 171.6 270.4 C166.4 269.6 163 274.6 165.4 279" fill="none" stroke="#140C20" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M176 254 C164 255 154 263 154 275 C154 285 166 291 174 285.6 C180 281.2 179 271.6 171.6 270.4 C166.4 269.6 163 274.6 165.4 279" fill="none" stroke="url(#goldG)" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M224 254 C236 255 246 263 246 275 C246 285 234 291 226 285.6 C220 281.2 221 271.6 228.4 270.4 C233.6 269.6 237 274.6 234.6 279" fill="none" stroke="#140C20" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M224 254 C236 255 246 263 246 275 C246 285 234 291 226 285.6 C220 281.2 221 271.6 228.4 270.4 C233.6 269.6 237 274.6 234.6 279" fill="none" stroke="url(#goldG)" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M164 270 C162 274 162.6 279 166 283" fill="none" stroke="#FFF8E0" stroke-width="1.7" stroke-linecap="round" opacity=".7"/>
+  <path d="M236 270 C238 274 237.4 279 234 283" fill="none" stroke="#FFF8E0" stroke-width="1.7" stroke-linecap="round" opacity=".7"/>
+  <circle cx="200" cy="244" r="4.4" fill="none" stroke="#140C20" stroke-width="6.2"/>
+  <circle cx="200" cy="244" r="4.4" fill="none" stroke="url(#goldG)" stroke-width="3.2"/>
+  <path d="M200 248 C211 259 214 272 200 286 C186 272 189 259 200 248 Z" fill="#140C20" stroke="#140C20" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M200 248 C211 259 214 272 200 286 C186 272 189 259 200 248 Z" fill="url(#rubyG)" stroke="url(#goldG)" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="195" cy="263.6" rx="3.2" ry="2" transform="rotate(-32 195 263.6)" fill="#FFF8E6" opacity=".9"/>
+  <ellipse cx="206" cy="276.6" rx="1.7" ry="1" transform="rotate(-32 206 276.6)" fill="#FFB0A0" opacity=".7"/>
+  <circle cx="200" cy="290.6" r="3.6" fill="url(#bulbGold)" stroke="#2A1408" stroke-width="1.8"/>
+  <circle cx="199.2" cy="289.6" r=".9" fill="#FFFFFF"/>
+
+  <!-- inner stars -->
+  <g fill="#FFF8E6">
+    <use href="#star4" transform="translate(136 146) scale(.56)"/>
+    <use href="#star4" transform="translate(264 146) scale(.56)"/>
+    <use href="#star4" transform="translate(150 250) scale(.42)"/>
+    <use href="#star4" transform="translate(250 250) scale(.42)"/>
+    <circle cx="120" cy="218" r="2.2" opacity=".8"/>
+    <circle cx="280" cy="218" r="2.2" opacity=".8"/>
+  </g>
+
+  <!-- ============ jester bells ============ -->
+  <use href="#bell" transform="translate(148 64)"/>
+  <use href="#bell" transform="translate(252 64)"/>
+
+  <!-- ============ crescent moon + star ============ -->
+  <g>
+    <path d="M171.05 30.25 A33 33 0 1 0 229 30.25 A29 29 0 0 1 171.05 30.25 Z" fill="#140C20" stroke="#140C20" stroke-width="13" stroke-linejoin="round"/>
+    <path d="M171.05 30.25 A33 33 0 1 0 229 30.25 A29 29 0 0 1 171.05 30.25 Z" fill="url(#moonG)" stroke="#FFE6A9" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M180 66.6 C189 73.6 211 73.6 220 66.6" fill="none" stroke="#C88C43" stroke-width="3.4" stroke-linecap="round" opacity=".55"/>
+    <ellipse cx="184.6" cy="59.4" rx="7.6" ry="4" transform="rotate(-40 184.6 59.4)" fill="#FFFFFF" opacity=".82"/>
+    <circle cx="192" cy="67" r="2.2" fill="#FFFFFF" opacity=".62"/>
+    <!-- star cradled in the moon -->
+    <use href="#star4" transform="translate(200 37.6) scale(1.5)" fill="#140C20" stroke="#140C20" stroke-width="9" stroke-linejoin="round"/>
+    <use href="#star4" transform="translate(200 37.6) scale(1.5)" fill="url(#bulbGold)" stroke="#FFE6A9" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="200" cy="37.6" r="4.3" fill="url(#rubyG)" stroke="#FFE6A9" stroke-width="1.3"/>
+    <circle cx="198.8" cy="36.3" r="1.1" fill="#FFF8E6"/>
+    <!-- flanking stars -->
+    <use href="#star4" transform="translate(160 34) scale(.58)" fill="#FFF8E6"/>
+    <use href="#star4" transform="translate(240 34) scale(.58)" fill="#FFF8E6"/>
+  </g>
+
+  <!-- ============ outer sparkles ============ -->
+  <g fill="#FFF8E6">
+    <use href="#star4" transform="translate(68 66) scale(.6)"/>
+    <use href="#star4" transform="translate(332 66) scale(.6)"/>
+    <use href="#star4" transform="translate(52 318) scale(.48)"/>
+    <use href="#star4" transform="translate(348 318) scale(.48)"/>
+    <use href="#star4" transform="translate(27 200) scale(.4)"/>
+    <use href="#star4" transform="translate(373 200) scale(.4)"/>
+    <use href="#star4" transform="translate(103 352) scale(.36)"/>
+    <use href="#star4" transform="translate(297 352) scale(.36)"/>
+    <circle cx="90" cy="54" r="2.4"/>
+    <circle cx="310" cy="54" r="2.4"/>
+    <circle cx="38" cy="298" r="2.2"/>
+    <circle cx="362" cy="298" r="2.2"/>
+    <circle cx="42" cy="186" r="1.9"/>
+    <circle cx="358" cy="186" r="1.9"/>
+    <circle cx="200" cy="9" r="2.2"/>
+  </g>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="角落卷草纹">
+  <title>角落卷草纹</title>
+  <defs>
+    <linearGradient id="goldG" x1=".08" y1="0" x2=".92" y2="1">
+      <stop offset="0" stop-color="#FFFBE8"/>
+      <stop offset=".28" stop-color="#FFE6A9"/>
+      <stop offset=".58" stop-color="#E9BC6C"/>
+      <stop offset=".82" stop-color="#C88C43"/>
+      <stop offset="1" stop-color="#9C6A2E"/>
+    </linearGradient>
+    <linearGradient id="goldDeepG" x1=".08" y1="0" x2=".92" y2="1">
+      <stop offset="0" stop-color="#F4CE86"/>
+      <stop offset=".5" stop-color="#D9A85A"/>
+      <stop offset="1" stop-color="#8A5A2B"/>
+    </linearGradient>
+    <radialGradient id="rubyG" cx="35%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#FFD0BC"/>
+      <stop offset=".45" stop-color="#E0524C"/>
+      <stop offset="1" stop-color="#8E2436"/>
+    </radialGradient>
+    <radialGradient id="tealG" cx="35%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#E4FFFB"/>
+      <stop offset=".5" stop-color="#6FE3D2"/>
+      <stop offset="1" stop-color="#1C7E7A"/>
+    </radialGradient>
+    <path id="star4" d="M0 -10 L2.8 -2.8 L10 0 L2.8 2.8 L0 10 L-2.8 2.8 L-10 0 L-2.8 -2.8 Z"/>
+    <g id="leaf">
+      <path d="M0 0 C5 -7 14 -8.6 23 -2 C15 5 6 5.6 0 0 Z" fill="url(#goldG)" stroke="#3A200E" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M3.4 -0.2 C9 -1.8 15 -2 21 -1.6" fill="none" stroke="#7A4A22" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <g id="cornerArt">
+      <!-- main scroll arm sweeping along the top edge -->
+      <path d="M38 23 C50 14.6 67 11.4 81.6 15.4 C92.6 18.6 99 28.4 95 36.6 C91.4 43.4 82.8 44 79 38.6 C75.8 33.8 78.6 27 85 26.2" fill="none" stroke="#160D1C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M38 23 C50 14.6 67 11.4 81.6 15.4 C92.6 18.6 99 28.4 95 36.6 C91.4 43.4 82.8 44 79 38.6 C75.8 33.8 78.6 27 85 26.2" fill="none" stroke="url(#goldG)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M42 22.6 C53 15.4 67 12.8 80 16.4" fill="none" stroke="#FFFBE8" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+      <!-- small secondary curl -->
+      <path d="M44 34.6 C56 36 68 40.6 76 48.6 C82.4 55 82.6 64 75.6 66.8 C70 69 64.6 63 68 58 C70.4 54.4 76.4 55.4 77.6 60.4" fill="none" stroke="#160D1C" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M44 34.6 C56 36 68 40.6 76 48.6 C82.4 55 82.6 64 75.6 66.8 C70 69 64.6 63 68 58 C70.4 54.4 76.4 55.4 77.6 60.4" fill="none" stroke="url(#goldG)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <use href="#leaf" transform="translate(56 14.6) rotate(-8) scale(.66)"/>
+      <use href="#leaf" transform="translate(76 15.4) rotate(24) scale(.56)"/>
+      <use href="#leaf" transform="translate(84 49.4) rotate(64) scale(.54)"/>
+      <use href="#leaf" transform="translate(64 34.4) rotate(70) scale(.5)"/>
+      <circle cx="97.6" cy="42.6" r="2.4" fill="url(#goldG)" stroke="#2A1408" stroke-width="1.1"/>
+      <circle cx="69.4" cy="69.4" r="2.2" fill="url(#goldG)" stroke="#2A1408" stroke-width="1.1"/>
+    </g>
+  </defs>
+
+  <!-- corner border lines -->
+  <path d="M116 11.6 L46 11.6 C26.6 11.6 11.6 26.6 11.6 46 L11.6 116" fill="none" stroke="#160D1C" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M116 11.6 L46 11.6 C26.6 11.6 11.6 26.6 11.6 46 L11.6 116" fill="none" stroke="url(#goldG)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M111 15.8 L46 15.8 C30 15.8 15.8 30 15.8 46 L15.8 111" fill="none" stroke="#FFFBE8" stroke-width="1.5" stroke-linecap="round" opacity=".72"/>
+  <path d="M108 21.6 L48 21.6 C33 21.6 21.6 33 21.6 48 L21.6 108" fill="none" stroke="url(#goldDeepG)" stroke-width="2.2" stroke-linecap="round" opacity=".9" stroke-dasharray="0.1 6.2"/>
+  <!-- end dots -->
+  <circle cx="114.6" cy="11.6" r="2.8" fill="url(#goldG)" stroke="#2A1408" stroke-width="1.2"/>
+  <circle cx="11.6" cy="114.6" r="2.8" fill="url(#goldG)" stroke="#2A1408" stroke-width="1.2"/>
+  <circle cx="99.4" cy="11.6" r="2.1" fill="url(#goldG)" stroke="#2A1408" stroke-width="1"/>
+  <circle cx="11.6" cy="99.4" r="2.1" fill="url(#goldG)" stroke="#2A1408" stroke-width="1"/>
+
+  <!-- arm scrolls: top arm + mirrored left arm across the diagonal -->
+  <use href="#cornerArt"/>
+  <use href="#cornerArt" transform="matrix(0 1 1 0 0 0)"/>
+
+  <!-- corner rosette -->
+  <g>
+    <circle cx="31" cy="31" r="12.4" fill="#120B1E" stroke="#160D1C" stroke-width="5"/>
+    <circle cx="31" cy="31" r="12.4" fill="none" stroke="url(#goldG)" stroke-width="3.8"/>
+    <use href="#star4" transform="translate(31 31) scale(1.06)" fill="url(#goldG)" stroke="#2A1408" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="31" cy="31" r="4.6" fill="url(#rubyG)" stroke="#FFE6A9" stroke-width="1.5"/>
+    <ellipse cx="29.6" cy="29.4" rx="1.7" ry="1.1" transform="rotate(-32 29.6 29.4)" fill="#FFF8E6" opacity=".92"/>
+    <circle cx="38.8" cy="38.8" r="2.6" fill="url(#tealG)" stroke="#2A1408" stroke-width="1.1"/>
+    <circle cx="23.2" cy="23.2" r="2.6" fill="url(#tealG)" stroke="#2A1408" stroke-width="1.1"/>
+    <circle cx="38.8" cy="23.2" r="2.2" fill="url(#goldG)" stroke="#2A1408" stroke-width="1"/>
+    <circle cx="23.2" cy="38.8" r="2.2" fill="url(#goldG)" stroke="#2A1408" stroke-width="1"/>
+  </g>
+
+  <!-- diagonal finial -->
+  <use href="#star4" transform="translate(97 97) scale(.6)" fill="url(#goldG)" stroke="#2A1408" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="97" cy="97" r="2.8" fill="url(#rubyG)" stroke="#FFE6A9" stroke-width="1"/>
+  <use href="#star4" transform="translate(88 88) scale(.3)" fill="#FFF8E6"/>
+  <use href="#star4" transform="translate(106 106) scale(.26)" fill="#FFF8E6"/>
+  <circle cx="105.6" cy="84.6" r="2" fill="url(#goldG)" stroke="#2A1408" stroke-width="1"/>
+  <circle cx="84.6" cy="105.6" r="2" fill="url(#goldG)" stroke="#2A1408" stroke-width="1"/>
+</svg>

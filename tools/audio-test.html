@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>音频试听台 · 命运轮盘：百万召唤</title>
+  <style>
+    :root {
+      --ink: #08050f;
+      --ink-2: #0e091b;
+      --panel: #17102a;
+      --panel-2: #1d1436;
+      --wine: #451327;
+      --gold: #f4ce86;
+      --gold-hi: #ffe6a9;
+      --cream: #f6ead3;
+      --coral: #e0524c;
+      --teal: #6fe3d2;
+      --violet: #b18cff;
+      --muted: #a79bbd;
+      --line: rgba(244, 206, 134, 0.22);
+      --line-soft: rgba(246, 234, 211, 0.1);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(1200px 700px at 50% -10%, #2a1238 0%, rgba(23, 16, 42, 0) 62%),
+        radial-gradient(900px 500px at 108% 8%, rgba(69, 19, 39, 0.75) 0%, rgba(8, 5, 15, 0) 64%),
+        radial-gradient(700px 520px at -8% 72%, rgba(111, 227, 210, 0.09) 0%, rgba(8, 5, 15, 0) 60%),
+        var(--ink);
+      color: var(--cream);
+      font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      padding: 28px 18px 64px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 22px; }
+    .eyebrow {
+      font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase;
+      color: var(--gold); opacity: 0.82; margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-hi);
+      text-shadow: 0 2px 18px rgba(244, 206, 134, 0.28);
+    }
+    .sub { margin: 8px auto 0; max-width: 660px; color: var(--muted); font-size: 13px; }
+    .rule {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin: 16px auto 0; color: var(--gold); opacity: 0.65; font-size: 12px;
+    }
+    .rule::before, .rule::after {
+      content: ""; height: 1px; width: 96px;
+      background: linear-gradient(90deg, transparent, var(--line));
+    }
+    .rule::after { transform: scaleX(-1); }
+    .grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 16px; align-items: start; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(29, 20, 54, 0.96), rgba(17, 11, 32, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 16px 15px;
+      box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 230, 169, 0.06);
+    }
+    .card + .card { margin-top: 16px; }
+    .card h2 {
+      margin: 0 0 11px;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      font-weight: 700;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .card h2::before { content: "◆"; font-size: 9px; color: var(--coral); }
+    .card h2 small { font-weight: 400; letter-spacing: 0.02em; color: var(--muted); font-size: 11px; margin-left: auto; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      font: inherit;
+      color: var(--cream);
+      background: linear-gradient(180deg, #241940, #1a1230);
+      border: 1px solid rgba(244, 206, 134, 0.32);
+      border-radius: 10px;
+      padding: 8px 13px;
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:hover { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(244, 206, 134, 0.18), 0 8px 22px -14px rgba(244, 206, 134, 0.6); }
+    button:active { transform: translateY(1px) scale(0.99); }
+    button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+    button.primary {
+      background: linear-gradient(180deg, #ffdf9e, #eebf6d);
+      color: #2a1608;
+      border-color: #ffe6a9;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    button.primary:hover { box-shadow: 0 10px 26px -12px rgba(255, 230, 169, 0.75); }
+    button.wine {
+      background: linear-gradient(180deg, #5e1c33, #3d1022);
+      border-color: rgba(224, 82, 76, 0.55);
+      color: #ffd9c9;
+    }
+    button.ghost { background: transparent; border-color: var(--line-soft); color: var(--muted); }
+    button.on { border-color: var(--teal); color: var(--teal); background: linear-gradient(180deg, rgba(111, 227, 210, 0.16), rgba(111, 227, 210, 0.05)); box-shadow: inset 0 0 0 1px rgba(111, 227, 210, 0.12); }
+    button.off { border-color: rgba(224, 82, 76, 0.5); color: #ffb4ae; background: linear-gradient(180deg, rgba(224, 82, 76, 0.16), rgba(224, 82, 76, 0.04)); }
+    .sfx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 7px; }
+    .sfx-grid button { padding: 8px 6px; font-size: 12.5px; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sfx-grid button .zh { display: block; font-size: 10px; color: var(--muted); margin-top: 1px; letter-spacing: 0.02em; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip {
+      font-size: 11.5px; padding: 3px 9px; border-radius: 999px;
+      border: 1px solid var(--line-soft); background: rgba(8, 5, 15, 0.55);
+      color: var(--muted);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .chip i { width: 7px; height: 7px; border-radius: 50%; background: #5a4d72; display: inline-block; }
+    .chip.good { color: var(--teal); border-color: rgba(111, 227, 210, 0.35); }
+    .chip.good i { background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+    .chip.warn { color: var(--gold-hi); border-color: rgba(244, 206, 134, 0.4); }
+    .chip.warn i { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+    .chip.bad { color: #ffb4ae; border-color: rgba(224, 82, 76, 0.4); }
+    .chip.bad i { background: var(--coral); }
+    pre {
+      margin: 0;
+      background: rgba(5, 3, 10, 0.72);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-family: ui-monospace, "SFMono-Regular", "JetBrains Mono", Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: #d8f5ee;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .meters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .meter { background: rgba(5, 3, 10, 0.55); border: 1px solid var(--line-soft); border-radius: 10px; padding: 8px 10px; }
+    .meter .label { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+    .meter .label b { color: var(--gold-hi); font-family: ui-monospace, monospace; font-weight: 600; }
+    .meter .track { height: 7px; border-radius: 99px; background: rgba(246, 234, 211, 0.08); overflow: hidden; }
+    .meter .fill { height: 100%; width: 0%; border-radius: 99px; transition: width 0.08s linear; }
+    .meter.peak .fill { background: linear-gradient(90deg, var(--teal), var(--gold), var(--coral)); }
+    .meter.rms .fill { background: linear-gradient(90deg, var(--violet), var(--teal)); }
+    .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: 11.5px; color: var(--muted); }
+    .meta b { color: var(--cream); font-family: ui-monospace, monospace; font-weight: 500; }
+    #log {
+      height: 148px; overflow: auto; margin-top: 10px;
+      background: rgba(5, 3, 10, 0.55); border: 1px solid var(--line-soft); border-radius: 10px;
+      padding: 8px 10px; font-family: ui-monospace, monospace; font-size: 11px; line-height: 1.6; color: #c9bfe0;
+    }
+    #log .t { color: var(--gold); opacity: 0.8; margin-right: 6px; }
+    #log .err { color: #ffb4ae; }
+    #log .ok { color: var(--teal); }
+    .note {
+      margin-top: 16px; font-size: 12px; color: var(--muted);
+      border-left: 2px solid rgba(244, 206, 134, 0.4); padding: 2px 0 2px 12px;
+    }
+    .note code {
+      font-family: ui-monospace, monospace; font-size: 11px;
+      background: rgba(244, 206, 134, 0.1); color: var(--gold-hi);
+      padding: 1px 5px; border-radius: 4px;
+    }
+    .hint { font-size: 11px; color: var(--muted); margin-top: 8px; }
+    .foot { text-align: center; font-size: 11px; color: #776b91; margin-top: 22px; letter-spacing: 0.08em; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Midnight Carnival · Audio Bench</div>
+      <h1>音频试听台</h1>
+      <p class="sub">《命运轮盘：百万召唤》程序化音频自测页 —— 纯 WebAudio 合成，无外部音频文件。点击任意按钮即可首次解锁音频；所有状态实时取自 <code>getAudioState()</code>。</p>
+      <div class="rule">FORTUNE'S WHEEL</div>
+    </header>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h2>主控 <small>首次点击会自动 unlockAudio()</small></h2>
+          <div class="row">
+            <button class="primary" id="btn-unlock" data-action="unlock">解锁音频 · Unlock</button>
+            <button id="btn-music-start" data-action="music-start">▶ 开始音乐</button>
+            <button id="btn-music-stop" data-action="music-stop">■ 停止音乐</button>
+            <button class="ghost" id="btn-check" data-action="check">刷新状态</button>
+          </div>
+          <div class="row" style="margin-top: 10px;">
+            <button id="btn-toggle-audio" data-action="toggle-audio" aria-pressed="true">总开关 enabled</button>
+            <button id="btn-toggle-sfx" data-action="toggle-sfx" aria-pressed="true">音效 sfx</button>
+            <button id="btn-toggle-music" data-action="toggle-music" aria-pressed="true">音乐 music</button>
+          </div>
+          <div class="hint">建议顺序：解锁 → 开始音乐 → 逐个点音效。关闭「总开关」会静音全部输出并停止音乐；恢复时按当前 sfx/music 状态恢复。音乐为 D 小调 3/4 拍圆舞曲，20 小节 = 40.0 s 无缝循环。</div>
+        </div>
+
+        <div class="card">
+          <h2>音效 <small>SFX · 单调 / 带 pitch / 连发</small></h2>
+          <div class="sfx-grid" id="sfx-grid"></div>
+          <div class="row" style="margin-top: 12px;">
+            <button class="wine" id="btn-burst-tick" data-action="burst-tick">tick 连打 ×60</button>
+            <button class="wine" id="btn-burst-hover" data-action="burst-hover">hover 轻触 ×20</button>
+            <button class="wine" id="btn-burst-all" data-action="burst-all">全部音效快速连发 ×3</button>
+            <button class="wine" id="btn-burst-big" data-action="burst-big">大奖叠播（goal + jackpot…）</button>
+          </div>
+          <div class="hint">tick 用于轮盘逐格拨片音；连打测试验证限并发与限幅（不会爆音/堆爆）。未知音效名与非法 opts 均会静默忽略。</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>状态 <small>getAudioState() · 实时</small></h2>
+          <div class="chips" id="chips">
+            <span class="chip" id="chip-unlocked"><i></i>unlocked</span>
+            <span class="chip" id="chip-enabled"><i></i>enabled</span>
+            <span class="chip" id="chip-sfx"><i></i>sfx</span>
+            <span class="chip" id="chip-music"><i></i>music</span>
+            <span class="chip" id="chip-musicPlaying"><i></i>musicPlaying</span>
+            <span class="chip" id="chip-ctxState"><i></i>ctxState</span>
+          </div>
+          <pre id="state-json">加载中…</pre>
+          <div class="meters">
+            <div class="meter peak">
+              <div class="label"><span>输出峰值 Peak</span><b id="val-peak">— dBFS</b></div>
+              <div class="track"><div class="fill" id="bar-peak"></div></div>
+            </div>
+            <div class="meter rms">
+              <div class="label"><span>输出均方根 RMS</span><b id="val-rms">— dBFS</b></div>
+              <div class="track"><div class="fill" id="bar-rms"></div></div>
+            </div>
+          </div>
+          <div class="meta" id="debug-meta">
+            <span>探测节点：<b id="meta-debug">—</b></span>
+            <span>音乐传送带：<b id="meta-transport">—</b></span>
+            <span>SFX 活跃声部：<b id="meta-sfx">—</b></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>日志 <small>最近 80 条</small></h2>
+          <div id="log" role="log" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      自动化自测：在项目根目录运行 <code>node tools/audio-test.mjs</code>（Playwright + Chromium，无头）。脚本会验证模块加载、未解锁静默、unlock、全部 22 个音效、快速连发/叠播、音乐开关与静音状态、无 AudioContext 环境降级、输出峰值（不削波）与音乐响度；手动试听此页可配合浏览器开发者工具观察。设计说明与实测数据见 <code>docs/AUDIO.md</code>。
+    </div>
+    <div class="foot">命运轮盘：百万召唤 · 音频自测页 · 纯 WebAudio 合成</div>
+  </div>
+
+  <script>
+    // 测试页启用内部探针（AnalyserNode + 传送带/并发信息），仅影响本页
+    window.__FATE_AUDIO_DEBUG__ = true;
+  </script>
+  <script type="module">
+    import * as audio from '../src/audio.js';
+
+    const SFX_META = [
+      ['start', '入席/继续'], ['click', '普通按钮'], ['deny', '金币不足'], ['spin', '开始转动'],
+      ['tick', '逐格拨片'], ['land-coin', '落金币格'], ['land-summon', '落召唤格'], ['land-jackpot', '落命运之眼'],
+      ['land-trap', '落凶格'], ['push', '押上再转'], ['bank', '收下彩金'], ['bust', '爆仓'],
+      ['summon', '召唤兽升级'], ['jackpot', '赢走大奖池'], ['buy', '购买升级'], ['vip', '贵宾手环'],
+      ['milestone', '里程碑'], ['goal', '百万达成'], ['bailout', '救济金'], ['auto-on', '自动转盘 开'],
+      ['auto-off', '自动转盘 关'], ['hover', '悬浮轻触'],
+    ];
+
+    const $ = (sel) => document.querySelector(sel);
+    const logEl = $('#log');
+    const dbg = () => window.__fateAudioDebug || null;
+
+    function log(msg, cls = '') {
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8) + '.' + String(now.getMilliseconds()).padStart(3, '0');
+      const line = document.createElement('div');
+      if (cls) line.className = cls;
+      const t = document.createElement('span');
+      t.className = 't';
+      t.textContent = ts;
+      line.appendChild(t);
+      line.appendChild(document.createTextNode(msg));
+      logEl.appendChild(line);
+      while (logEl.children.length > 80) logEl.removeChild(logEl.firstChild);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    // ---------- 构建音效按钮 ----------
+    const grid = $('#sfx-grid');
+    for (const [name, zh] of SFX_META) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.action = 'sfx-' + name;
+      b.dataset.sfx = name;
+      b.title = `playSfx('${name}')`;
+      b.innerHTML = `${name}<span class="zh">${zh}</span>`;
+      b.addEventListener('click', () => doPlay(name));
+      grid.appendChild(b);
+    }
+
+    // ---------- 解锁 / 播放 / 切换 ----------
+    async function ensureUnlocked() {
+      const st = audio.getAudioState();
+      if (st.unlocked) return true;
+      const ok = await audio.unlockAudio();
+      log(ok ? 'unlockAudio() → true（AudioContext running）' : 'unlockAudio() → false（未取得音频焦点，稍后重试）', ok ? 'ok' : 'err');
+      renderState();
+      return ok;
+    }
+
+    async function doPlay(name, opts) {
+      try {
+        await ensureUnlocked();
+        const st = audio.getAudioState();
+        const before = dbg() ? dbg().getSfxActive().total || 0 : 0;
+        audio.playSfx(name, opts);
+        const after = dbg() ? dbg().getSfxActive().total || 0 : 0;
+        if (!st.enabled || !st.sfx) log(`playSfx('${name}') → 已静默（enabled=${st.enabled}, sfx=${st.sfx}）`);
+        else if (after === before && after > 0) log(`playSfx('${name}') → 已触发（并发已满或最小间隔内，被安全丢弃）`);
+        else log(`playSfx('${name}'${opts ? ' ' + JSON.stringify(opts) : ''}) → 已触发`);
+      } catch (e) {
+        log(`playSfx('${name}') 抛错：${e && e.message}`, 'err');
+      }
+      renderState();
+    }
+
+    function toggleButton(btn, on, label) {
+      btn.classList.toggle('on', !!on);
+      btn.classList.toggle('off', !on);
+      btn.setAttribute('aria-pressed', String(!!on));
+      btn.textContent = `${label}：${on ? '开' : '关'}`;
+    }
+
+    $('#btn-unlock').addEventListener('click', async () => {
+      const ok = await audio.unlockAudio();
+      log(ok ? 'unlockAudio() → true' : 'unlockAudio() → false', ok ? 'ok' : 'err');
+      renderState();
+    });
+    $('#btn-check').addEventListener('click', () => { renderState(); log('getAudioState() 已刷新'); });
+    $('#btn-music-start').addEventListener('click', async () => {
+      await ensureUnlocked();
+      audio.startMusic();
+      log('startMusic() 已请求');
+      renderState();
+    });
+    $('#btn-music-stop').addEventListener('click', () => {
+      audio.stopMusic();
+      log('stopMusic() 已请求');
+      renderState();
+    });
+    $('#btn-toggle-audio').addEventListener('click', () => {
+      const next = !audio.getAudioState().enabled;
+      audio.setAudioEnabled(next);
+      log(`setAudioEnabled(${next})`);
+      renderState();
+    });
+    $('#btn-toggle-sfx').addEventListener('click', () => {
+      const next = !audio.getAudioState().sfx;
+      audio.setSfxEnabled(next);
+      log(`setSfxEnabled(${next})`);
+      renderState();
+    });
+    $('#btn-toggle-music').addEventListener('click', () => {
+      const next = !audio.getAudioState().music;
+      audio.setMusicEnabled(next);
+      log(`setMusicEnabled(${next})`);
+      renderState();
+    });
+
+    // ---------- 连发测试 ----------
+    async function burstTicks() {
+      await ensureUnlocked();
+      if (!audio.getAudioState().sfx || !audio.getAudioState().enabled) { log('tick 连打：当前已静音，忽略', 'err'); return; }
+      for (let i = 0; i < 60; i++) {
+        setTimeout(() => audio.playSfx('tick', { rate: 0.9 + (i % 5) * 0.05, volume: 0.9 }), i * 22);
+      }
+      log('tick 连打 ×60（约 1.3 s，rate 0.9–1.1）');
+    }
+    async function burstHover() {
+      await ensureUnlocked();
+      for (let i = 0; i < 20; i++) setTimeout(() => audio.playSfx('hover'), i * 18);
+      log('hover 轻触 ×20（约 0.36 s，最小间隔 28 ms）');
+    }
+    async function burstAll() {
+      await ensureUnlocked();
+      const names = dbg() ? dbg().sfxNames : SFX_META.map((x) => x[0]);
+      for (let k = 0; k < 3; k++) {
+        for (const n of names) setTimeout(() => audio.playSfx(n), k * 32);
+      }
+      log(`全部音效快速连发 ×3（${names.length * 3} 次调用 / 约 300 ms）`);
+    }
+    async function burstBig() {
+      await ensureUnlocked();
+      audio.playSfx('goal');
+      audio.playSfx('jackpot');
+      audio.playSfx('land-jackpot');
+      audio.playSfx('land-jackpot');
+      audio.playSfx('bust');
+      log('大奖叠播：goal + jackpot + land-jackpot ×2 + bust');
+    }
+    $('#btn-burst-tick').addEventListener('click', burstTicks);
+    $('#btn-burst-hover').addEventListener('click', burstHover);
+    $('#btn-burst-all').addEventListener('click', burstAll);
+    $('#btn-burst-big').addEventListener('click', burstBig);
+
+    // ---------- 状态渲染 ----------
+    const chipEls = {};
+    for (const id of ['unlocked', 'enabled', 'sfx', 'music', 'musicPlaying', 'ctxState']) {
+      chipEls[id] = $('#chip-' + id);
+    }
+    function setChip(id, value, text) {
+      const el = chipEls[id];
+      if (!el) return;
+      el.classList.remove('good', 'warn', 'bad');
+      let cls = 'good';
+      if (id === 'unlocked' || id === 'musicPlaying') cls = value ? 'good' : 'bad';
+      else if (id === 'ctxState') cls = value === 'running' ? 'good' : (value === 'unavailable' ? 'bad' : 'warn');
+      else if (id === 'enabled' || id === 'sfx' || id === 'music') cls = value ? 'good' : 'warn';
+      el.classList.add(cls);
+      el.lastChild.textContent = text || String(value);
+    }
+    let lastState = null;
+    function renderState() {
+      const s = audio.getAudioState();
+      lastState = s;
+      setChip('unlocked', s.unlocked, `unlocked: ${s.unlocked}`);
+      setChip('enabled', s.enabled, `enabled: ${s.enabled}`);
+      setChip('sfx', s.sfx, `sfx: ${s.sfx}`);
+      setChip('music', s.music, `music: ${s.music}`);
+      setChip('musicPlaying', s.musicPlaying, `musicPlaying: ${s.musicPlaying}`);
+      setChip('ctxState', s.ctxState, `ctxState: ${s.ctxState}`);
+      $('#state-json').textContent = JSON.stringify(s, null, 2);
+      toggleButton($('#btn-toggle-audio'), s.enabled, '总开关 enabled');
+      toggleButton($('#btn-toggle-sfx'), s.sfx, '音效 sfx');
+      toggleButton($('#btn-toggle-music'), s.music, '音乐 music');
+      const d = dbg();
+      if (d) {
+        $('#meta-debug').textContent = '已启用（__fateAudioDebug）';
+        const tr = d.getTransport();
+        const loop = d.constants.loopLen;
+        const rel = tr.running && tr.loopStart != null ? (audio.getAudioState().ctxState === 'running' ? 'running' : '—') : 'stopped';
+        $('#meta-transport').textContent = `${rel} · loop ${loop}s · tracked ${tr.trackedSources}`;
+        const act = d.getSfxActive();
+        const names = Object.keys(act).filter((k) => k !== 'total');
+        $('#meta-sfx').textContent = `${act.total || 0}${names.length ? ' (' + names.slice(0, 5).join(', ') + (names.length > 5 ? '…' : '') + ')' : ''}`;
+      } else {
+        $('#meta-debug').textContent = '未启用（正常游戏模式）';
+        $('#meta-transport').textContent = '—';
+        $('#meta-sfx').textContent = '—';
+      }
+      return s;
+    }
+
+    // ---------- 电平表 ----------
+    let peakHold = 0;
+    let rmsSmooth = 0;
+    function tickMeter() {
+      const d = dbg();
+      const an = d && d.getAnalyser ? d.getAnalyser() : null;
+      if (an && audio.getAudioState().ctxState === 'running') {
+        const buf = new Float32Array(an.fftSize);
+        an.getFloatTimeDomainData(buf);
+        let p = 0, sum = 0;
+        for (let i = 0; i < buf.length; i++) { const v = buf[i]; const a = v < 0 ? -v : v; if (a > p) p = a; sum += v * v; }
+        const rms = Math.sqrt(sum / buf.length);
+        peakHold = Math.max(p, peakHold * 0.86);
+        rmsSmooth = rmsSmooth * 0.72 + rms * 0.28;
+        const toDb = (x) => (x <= 1e-6 ? -60 : Math.max(-60, 20 * Math.log10(x)));
+        const pDb = toDb(peakHold), rDb = toDb(rmsSmooth);
+        $('#val-peak').textContent = (pDb <= -60 ? '-∞' : pDb.toFixed(1)) + ' dBFS';
+        $('#val-rms').textContent = (rDb <= -60 ? '-∞' : rDb.toFixed(1)) + ' dBFS';
+        $('#bar-peak').style.width = Math.max(0, Math.min(100, ((pDb + 60) / 60) * 100)) + '%';
+        $('#bar-rms').style.width = Math.max(0, Math.min(100, ((rDb + 60) / 60) * 100)) + '%';
+      } else {
+        peakHold = 0; rmsSmooth = 0;
+        $('#val-peak').textContent = '— dBFS';
+        $('#val-rms').textContent = '— dBFS';
+        $('#bar-peak').style.width = '0%';
+        $('#bar-rms').style.width = '0%';
+      }
+      requestAnimationFrame(tickMeter);
+    }
+
+    setInterval(renderState, 160);
+    renderState();
+    tickMeter();
+    log('音频试听台就绪：未解锁前不会创建 AudioContext / 播放任何声音。');
+    log('点击「解锁音频」或任意音效按钮开始。');
+
+    // 供 Playwright 自测脚本使用（非游戏接口）
+    window.__audioTest = {
+      api: audio,
+      sfxNames: SFX_META.map((x) => x[0]),
+      state: () => audio.getAudioState(),
+      debug: () => dbg(),
+      log,
+    };
+  </script>
+</body>
+</html>
